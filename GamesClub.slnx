@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="GamesClub.Tests/GamesClub.Tests.csproj" />
+  <Project Path="GamesClubClient/GamesClubClient.csproj" />
+  <Project Path="GamesClubShared/GamesClubShared.csproj" />
+  <Project Path="GamesClub_BeL/GamesClub_BeL.csproj" />
+  <Project Path="GamesClub_DataAL/GamesClub_DataAL.csproj" />
+  <Project Path="GamesClub_PL/GamesClub_PL.csproj" />
+</Solution>
