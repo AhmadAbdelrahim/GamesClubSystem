@@ -1,4 +1,5 @@
-﻿namespace GamesClub.Screens
+﻿
+namespace GamesClub_PL
 {
     partial class ucControlPanel
     {

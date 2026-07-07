@@ -6,7 +6,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
-namespace GamesClub.Screens
+namespace GamesClub_PL
 {
     public partial class ucPlayRooms : UserControl
     {

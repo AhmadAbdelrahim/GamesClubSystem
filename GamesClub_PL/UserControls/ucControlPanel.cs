@@ -7,7 +7,7 @@ using System.Globalization;
 using System.Text;
 using System.Windows.Forms;
 
-namespace GamesClub.Screens
+namespace GamesClub_PL
 {
     public partial class ucControlPanel : UserControl
     {

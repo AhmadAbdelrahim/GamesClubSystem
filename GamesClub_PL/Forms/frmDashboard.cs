@@ -1,10 +1,8 @@
-﻿using GamesClub.Helpers;
-using GamesClub.Screens;
+﻿using GamesClub_PL.Helpers;
+//using GamesClub_PL.Screens;
 using GamesClubShared;
 using System.Data;
 using System.Globalization;
-using static GamesClub.Helpers.enScreenType;
-
 
 namespace GamesClub_PL
 {

@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GamesClub.Tests\GamesClub.Tests.csproj" />
+    <ProjectReference Include="..\GamesClub_BeL\GamesClub_BeL.csproj" />
+    <ProjectReference Include="..\GamesClub_PL\GamesClub_PL.csproj" />
+  </ItemGroup>
+
+</Project>

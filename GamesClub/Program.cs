@@ -1,8 +1,9 @@
+using GamesClub_PL;
 using System.Text;
 
-namespace GamesClub_PL
+namespace GamesClub
 {
-    internal static class Program
+    public static class Program
     {
         /// <summary>
         ///  The main entry point for the application.
@@ -30,10 +31,10 @@ namespace GamesClub_PL
             //Application.Run(new Form1());
             //Application.Run(new frmLogin());
             //Application.Run(new frmDashboard());
-            
-            
+
+
             using var mainForm = new frmDashboard();
-            try{ Application.Run(mainForm); }
+            try { Application.Run(mainForm); }
             finally { mainForm.Dispose(); }
         }
 
@@ -69,7 +70,7 @@ namespace GamesClub_PL
         }
 
         private static void LogError(Exception ex)
-        {          
+        {
             try
             {
                 var logPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GamesClub", "Logs");

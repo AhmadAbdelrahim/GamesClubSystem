@@ -1,7 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
@@ -45,7 +44,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GamesClubShared\GamesClubShared.csproj" />
-    <ProjectReference Include="..\GamesClub_BeL\GamesClub_BeL.csproj" />
   </ItemGroup>
 	
 	<!-- ✅ نسخ ملفات الإعدادات عند البناء -->

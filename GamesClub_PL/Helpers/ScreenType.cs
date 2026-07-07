@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace GamesClub.Helpers
+namespace GamesClub_PL.Helpers
 {
     /// <summary>أنواع شاشات التطبيق</summary>
 

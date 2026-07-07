@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net8.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -29,8 +29,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\GamesClubShared\GamesClubShared.csproj" />
-    <ProjectReference Include="..\GamesClub\GamesClub.csproj" />
+    <ProjectReference Include="F:\Projects\GamesClub\GamesClubShared\GamesClubShared.csproj" />
   </ItemGroup>
 
   <ItemGroup>

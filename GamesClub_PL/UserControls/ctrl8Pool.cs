@@ -1,7 +1,7 @@
 ﻿
 using System.Data;
 using GamesClubShared;
-using GamesClub.Properties;
+using GamesClub_PL.Properties;
 
 namespace GamesClub_PL
 {

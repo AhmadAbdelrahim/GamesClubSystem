@@ -2,10 +2,10 @@
 using Xunit;
 using System.Collections.Generic;
 using System.Text;
-using GamesClub;              // ✅ إضافة هذا
-using GamesClubShared;
+using GamesClubShared;              // ✅ إضافة هذا
+using GamesClub_PL;
 
-namespace GamesClub_PL
+namespace GamesClub.Tests
 {
     /// <summary>
     /// اختبارات الأمان — التأكد من عدم وجود SQL Injection

@@ -12,7 +12,7 @@ namespace GamesClub_PL
     // ══════════════════════════════════════
     // clsNetworkServer.cs — جانب المدير
     // ══════════════════════════════════════
-    internal class clsNetworkServer : IDisposable
+    public class clsNetworkServer : IDisposable
     {
         private readonly int _port;
         private readonly int _heartbeatInterval;

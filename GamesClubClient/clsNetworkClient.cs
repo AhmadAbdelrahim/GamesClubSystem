@@ -1,5 +1,4 @@
 ﻿
-using GamesClub;
 using GamesClubShared;
 using System.Diagnostics;
 using System.Net.Sockets;

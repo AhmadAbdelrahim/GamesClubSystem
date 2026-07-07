@@ -1,4 +1,4 @@
-﻿using GamesClub.Properties;
+﻿using GamesClub_PL.Properties;
 
 namespace GamesClub_PL
 {
