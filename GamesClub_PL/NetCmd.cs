@@ -1,5 +1,5 @@
 ﻿
-namespace GamesClubShared
+namespace GamesClub_PL
 {
     public static class NetCmd
     {

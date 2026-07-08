@@ -212,7 +212,7 @@ namespace GamesClub_PL
             btnBack.FlatStyle = FlatStyle.Flat;
             btnBack.Font = new Font("Segoe UI", 10F);
             btnBack.ForeColor = Color.White;
-            btnBack.Image =  Resources.Arrow_big_right_24;
+            btnBack.Image = Resources.Arrow_big_right_24;
             btnBack.Location = new Point(1206, 10);
             btnBack.Name = "btnBack";
             btnBack.Size = new Size(50, 32);

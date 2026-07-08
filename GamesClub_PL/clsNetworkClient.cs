@@ -6,7 +6,7 @@ using System.Text.Json;
 
 
 
-namespace GamesClubClient
+namespace GamesClub_PL
 {
     // ══════════════════════════════════════
     // clsNetworkClient.cs — جانب الجهاز الطرفي

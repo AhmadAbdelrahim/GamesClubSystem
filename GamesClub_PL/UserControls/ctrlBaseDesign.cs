@@ -1,7 +1,9 @@
 ﻿// ════════════════════════════════════════
 // كلاس وسيط للـ Designer فقط
 // ════════════════════════════════════════
-namespace GamesClubShared
+using System.ComponentModel;
+
+namespace GamesClub_PL
 {
     /// <summary>
     /// كلاس وسيط — يتيح للـ Designer رسم الأبناء
@@ -9,7 +11,11 @@ namespace GamesClubShared
     /// clsBaseDesign = concrete ← يُرسم
     /// ctrl8Pool يرث من هنا ← Designer يعمل ✅
     /// </summary>
-    public class clsBaseDesign : ctrlBaseGame
+
+    // ✅ الأصح — وأضف الـ Attributes
+    //[ToolboxItem(false)]                // ✅ ما يظهرش هو نفسه في Toolbox
+    [DesignerCategory("UserControl")]  // ✅ يُعرَّف كـ UserControl
+    public class ctrlBaseDesign : ctrlBaseGame
     {
         // ✅ تنفيذ كل abstract بشكل فارغ
         // الـ Designer يحتاج instance — هذا الكلاس يوفره

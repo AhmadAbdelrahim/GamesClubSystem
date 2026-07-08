@@ -1,11 +1,10 @@
-﻿namespace GamesClub_PL.UserControls
+﻿namespace GamesClub_PL
 {
     partial class uc8Pool
     {
         /// <summary> 
         /// Required designer variable.
         /// </summary>
-        private System.ComponentModel.IContainer components = null;
 
         /// <summary> 
         /// Clean up any resources being used.
@@ -30,11 +29,11 @@
         {
             components = new System.ComponentModel.Container();
             grpTable = new GroupBox();
-            lblName = new Label();
-            btnStartStop = new Button();
-            timer1 = new System.Windows.Forms.Timer(components);
-            lblTime = new Label();
             toolStripTextBox1 = new ToolStrip();
+            btnStartStop = new Button();
+            lblTime = new Label();
+            lblName = new Label();
+            timer1 = new System.Windows.Forms.Timer(components);
             grpTable.SuspendLayout();
             SuspendLayout();
             // 
@@ -45,43 +44,13 @@
             grpTable.Controls.Add(lblTime);
             grpTable.Controls.Add(lblName);
             grpTable.Location = new Point(4, 5);
-            grpTable.Margin = new Padding(4, 4, 4, 4);
+            grpTable.Margin = new Padding(4);
             grpTable.Name = "grpTable";
-            grpTable.Padding = new Padding(4, 4, 4, 4);
+            grpTable.Padding = new Padding(4);
             grpTable.Size = new Size(350, 314);
             grpTable.TabIndex = 0;
             grpTable.TabStop = false;
-            grpTable.Text = "grpTable";
-            // 
-            // lblName
-            // 
-            lblName.AutoSize = true;
-            lblName.Location = new Point(30, 67);
-            lblName.Margin = new Padding(4, 0, 4, 0);
-            lblName.Name = "lblName";
-            lblName.Size = new Size(69, 21);
-            lblName.TabIndex = 0;
-            lblName.Text = "lblName";
-            // 
-            // btnStartStop
-            // 
-            btnStartStop.Location = new Point(107, 208);
-            btnStartStop.Margin = new Padding(4, 4, 4, 4);
-            btnStartStop.Name = "btnStartStop";
-            btnStartStop.Size = new Size(136, 52);
-            btnStartStop.TabIndex = 1;
-            btnStartStop.Text = "btnStartStop";
-            btnStartStop.UseVisualStyleBackColor = true;
-            // 
-            // lblTime
-            // 
-            lblTime.AutoSize = true;
-            lblTime.Location = new Point(30, 132);
-            lblTime.Margin = new Padding(4, 0, 4, 0);
-            lblTime.Name = "lblTime";
-            lblTime.Size = new Size(61, 21);
-            lblTime.TabIndex = 0;
-            lblTime.Text = "lblTime";
+            grpTable.Text = "Table";
             // 
             // toolStripTextBox1
             // 
@@ -91,13 +60,43 @@
             toolStripTextBox1.TabIndex = 2;
             toolStripTextBox1.Text = "toolStripTextBox1";
             // 
+            // btnStartStop
+            // 
+            btnStartStop.Location = new Point(107, 208);
+            btnStartStop.Margin = new Padding(4);
+            btnStartStop.Name = "btnStartStop";
+            btnStartStop.Size = new Size(136, 52);
+            btnStartStop.TabIndex = 1;
+            btnStartStop.Text = "Start/Stop";
+            btnStartStop.UseVisualStyleBackColor = true;
+            // 
+            // lblTime
+            // 
+            lblTime.AutoSize = true;
+            lblTime.Location = new Point(30, 132);
+            lblTime.Margin = new Padding(4, 0, 4, 0);
+            lblTime.Name = "lblTime";
+            lblTime.Size = new Size(44, 21);
+            lblTime.TabIndex = 0;
+            lblTime.Text = "Time";
+            // 
+            // lblName
+            // 
+            lblName.AutoSize = true;
+            lblName.Location = new Point(30, 67);
+            lblName.Margin = new Padding(4, 0, 4, 0);
+            lblName.Name = "lblName";
+            lblName.Size = new Size(52, 21);
+            lblName.TabIndex = 0;
+            lblName.Text = "Name";
+            // 
             // uc8Pool
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(grpTable);
             Font = new Font("Segoe UI", 12F);
-            Margin = new Padding(4, 4, 4, 4);
+            Margin = new Padding(4);
             Name = "uc8Pool";
             Size = new Size(358, 325);
             grpTable.ResumeLayout(false);
@@ -107,6 +106,7 @@
 
         #endregion
 
+        private System.ComponentModel.IContainer components = null;
         private GroupBox grpTable;
         private Label lblName;
         private Button btnStartStop;

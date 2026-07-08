@@ -43,6 +43,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\GamesClubClient\GamesClubClient.csproj" />
     <ProjectReference Include="..\GamesClubShared\GamesClubShared.csproj" />
   </ItemGroup>
 	
@@ -64,6 +65,15 @@
     <Compile Update="Forms\frmPrintPreview.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\frmLockScreen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmRentDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmStationClient.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -73,6 +83,12 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Update="UserControls\ctrlBaseDesign.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="UserControls\ctrlBaseGame.cs">
+      <SubType>Component</SubType>
     </Compile>
   </ItemGroup>
 

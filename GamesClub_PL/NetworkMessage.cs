@@ -4,7 +4,7 @@ using System.Text;
 // رسالة موحدة بين المدير والأطراف
 using System.Text.Json;
 
-namespace GamesClubShared
+namespace GamesClub_PL
 {
     public class NetworkMessage
     {

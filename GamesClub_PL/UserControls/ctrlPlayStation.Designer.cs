@@ -69,7 +69,7 @@ namespace GamesClub_PL
             tableLayoutPanel4.Controls.Add(tableLayoutPanel5, 0, 2);
             tableLayoutPanel4.Controls.Add(tableLayoutPanel6, 0, 0);
             tableLayoutPanel4.Controls.Add(pictureBox2, 0, 1);
-            tableLayoutPanel4.Location = new Point(3, 4);
+            tableLayoutPanel4.Location = new Point(5, 5);
             tableLayoutPanel4.Name = "tableLayoutPanel4";
             tableLayoutPanel4.RightToLeft = RightToLeft.Yes;
             tableLayoutPanel4.RowCount = 3;
@@ -161,10 +161,9 @@ namespace GamesClub_PL
             // 
             // ctrlPlayStation
             // 
-            AutoScaleDimensions = new SizeF(9F, 21F);
             Controls.Add(tableLayoutPanel4);
-            //GameType = "بلاي ستيشن";
             Name = "ctrlPlayStation";
+            Size = new Size(522, 395);
             TableTitle = "جهاز";
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             tableLayoutPanel4.ResumeLayout(false);

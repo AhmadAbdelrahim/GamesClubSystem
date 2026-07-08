@@ -1,7 +1,8 @@
 ﻿
-using System.Data;
-using GamesClubShared;
 using GamesClub_PL.Properties;
+using GamesClubShared;
+using System.ComponentModel;
+using System.Data;
 
 namespace GamesClub_PL
 {
@@ -20,7 +21,9 @@ namespace GamesClub_PL
     //   🎮 منطق الأزرار
     // ════════════════════════════════════════════════════════
 
-    public partial class ctrl8Pool : clsBaseDesign
+    [ToolboxItem(true)]
+    //[DesignerCategory("UserControl")]
+    public partial class ctrl8Pool : ctrlBaseDesign
     {
         // ══════════════════════════════════════
         // #region Constructor

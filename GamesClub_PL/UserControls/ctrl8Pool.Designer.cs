@@ -7,7 +7,7 @@ namespace GamesClub_PL
         /// <summary> 
         /// Required designer variable.
         /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        
 
         /// <summary> 
         /// Clean up any resources being used.
@@ -180,6 +180,7 @@ namespace GamesClub_PL
 
         #endregion
 
+        private System.ComponentModel.IContainer components = null;
         protected PictureBox pictureBox2;
         public System.Windows.Forms.Timer timer1;
         private TableLayoutPanel tableLayoutPanel4;

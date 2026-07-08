@@ -22,7 +22,7 @@ namespace GamesClub.Tests
         public void SaveSession_WithSQLInjectionInPlayerName_ShouldNotExecuteMaliciousSQL()
         {
             // Arrange
-            var injectionPayload = new GamesClubShared.SessionCompletedEventArgs(
+            var injectionPayload = new GamesClub_PL.SessionCompletedEventArgs(
                 timeText: "01:00:00",
                 timeInSecond: 3600,
                 ratePerHour: 100,
@@ -142,7 +142,7 @@ namespace GamesClub.Tests
         public void SaveSession_WithInvalidGameType_ShouldFail()
         {
             // Arrange
-            var invalidSession = new GamesClubShared.SessionCompletedEventArgs(
+            var invalidSession = new GamesClub_PL.SessionCompletedEventArgs(
                 timeText: "01:00:00",
                 timeInSecond: 3600,
                 ratePerHour: 100,

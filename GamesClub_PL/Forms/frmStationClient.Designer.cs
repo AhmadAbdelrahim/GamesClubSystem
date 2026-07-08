@@ -1,4 +1,4 @@
-﻿namespace GamesClubClient
+﻿namespace GamesClub_PL
 {
     partial class frmStationClient
     {

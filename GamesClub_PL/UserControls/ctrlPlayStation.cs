@@ -1,4 +1,5 @@
-﻿using System;
+﻿// الجزء الأول من الملف - إضافة ToolboxBitmap
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -11,7 +12,8 @@ using GamesClub_PL.Properties;
 
 namespace GamesClub_PL
 {
-    public partial class ctrlPlayStation : clsBaseDesign
+    [ToolboxItem(true)]
+    public partial class ctrlPlayStation : ctrlBaseDesign
     {
         // ══════════════════════════════════════
         // #region Constructor
@@ -19,8 +21,15 @@ namespace GamesClub_PL
         public ctrlPlayStation()
         {
             InitializeComponent();
-            pictureBox2.Image = Resources.PlayStation1_Gray;
-            btnStartStop.Image = Resources.start_B_32;            
+
+            // تأكد من تهيئة الـ Controls قبل الوصول إليها
+            if (pictureBox2 != null)
+                pictureBox2.Image = Resources.PlayStation1_Gray;
+            if (btnStartStop != null)
+                btnStartStop.Image = Resources.start_B_32;
+
+            //pictureBox2.Image = Resources.PlayStation1_Gray;
+            //btnStartStop.Image = Resources.start_B_32;            
         }
 
         // تحديد نوع اللعبة

@@ -1,13 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿
 using System.ComponentModel;
-using System.Data;
 using System.Media;
-using System.Text;
-using System.Windows.Forms;
-using System.ComponentModel;
 
-namespace GamesClubShared
+namespace GamesClub_PL
 {
     // ════════════════════════════════════════════════════════
     // GamesClub.Shared → ctrlBaseGame.cs
@@ -77,6 +72,7 @@ namespace GamesClubShared
         protected decimal _hourlyRate = 100M;
         protected string _tablePlayer = "Player";
         protected int _warningMinutes = 60;
+
 
         // ══════════════════════════════════════
         // #region Properties — قابلة للـ Override

@@ -1,8 +1,8 @@
 ﻿
 using System.Configuration;
-using GamesClubShared;
 
-namespace GamesClubClient
+
+namespace GamesClub_PL
 {
     public partial class frmStationClient : Form
     {
