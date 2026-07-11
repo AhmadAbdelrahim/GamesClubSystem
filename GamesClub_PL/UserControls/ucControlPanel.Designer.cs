@@ -50,23 +50,31 @@ namespace GamesClub_PL
             lblStatName = new Label();
             lblStatValue = new Label();
             pnlIconBg = new Panel();
+            pictureBox1 = new PictureBox();
             panel18 = new Panel();
             label7 = new Label();
             label3 = new Label();
             panel22 = new Panel();
+            pictureBox4 = new PictureBox();
             panel19 = new Panel();
             label8 = new Label();
             label4 = new Label();
             panel23 = new Panel();
+            pictureBox5 = new PictureBox();
             panel20 = new Panel();
             label9 = new Label();
             label5 = new Label();
             panel24 = new Panel();
+            pictureBox6 = new PictureBox();
             lblWelcome = new Label();
             lblSubtitle = new Label();
             tableLayoutPanel2 = new TableLayoutPanel();
             panel1 = new Panel();
             tableLayoutPanel3 = new TableLayoutPanel();
+            pictureBox7 = new PictureBox();
+            pictureBox8 = new PictureBox();
+            pictureBox9 = new PictureBox();
+            label1 = new Label();
             panel27.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             panel26.SuspendLayout();
@@ -76,17 +84,29 @@ namespace GamesClub_PL
             pnlStatsContainer.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             panel17.SuspendLayout();
+            pnlIconBg.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel18.SuspendLayout();
+            panel22.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             panel19.SuspendLayout();
+            panel23.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
             panel20.SuspendLayout();
+            panel24.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
             tableLayoutPanel2.SuspendLayout();
             panel1.SuspendLayout();
             tableLayoutPanel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox9).BeginInit();
             SuspendLayout();
             // 
             // panel27
             // 
             panel27.BackColor = Color.FromArgb(22, 27, 34);
+            panel27.Controls.Add(pictureBox7);
             panel27.Controls.Add(button9);
             panel27.Controls.Add(label12);
             panel27.Controls.Add(label6);
@@ -94,7 +114,7 @@ namespace GamesClub_PL
             panel27.Location = new Point(49, 0);
             panel27.Margin = new Padding(0, 0, 10, 0);
             panel27.Name = "panel27";
-            panel27.Size = new Size(300, 315);
+            panel27.Size = new Size(300, 215);
             panel27.TabIndex = 0;
             // 
             // button9
@@ -107,7 +127,7 @@ namespace GamesClub_PL
             button9.FlatStyle = FlatStyle.Flat;
             button9.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             button9.ForeColor = Color.White;
-            button9.Location = new Point(110, 271);
+            button9.Location = new Point(195, 151);
             button9.Name = "button9";
             button9.Size = new Size(80, 28);
             button9.TabIndex = 3;
@@ -119,11 +139,11 @@ namespace GamesClub_PL
             label12.AutoSize = true;
             label12.BackColor = Color.Transparent;
             label12.ForeColor = Color.FromArgb(139, 148, 158);
-            label12.Location = new Point(217, 209);
+            label12.Location = new Point(225, 99);
             label12.Name = "label12";
-            label12.Size = new Size(44, 15);
+            label12.Size = new Size(20, 15);
             label12.TabIndex = 2;
-            label12.Text = "label10";
+            label12.Text = "PS";
             // 
             // label6
             // 
@@ -131,11 +151,11 @@ namespace GamesClub_PL
             label6.BackColor = Color.Transparent;
             label6.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             label6.ForeColor = Color.FromArgb(230, 237, 243);
-            label6.Location = new Point(210, 189);
+            label6.Location = new Point(217, 69);
             label6.Name = "label6";
-            label6.Size = new Size(51, 20);
+            label6.Size = new Size(36, 20);
             label6.TabIndex = 1;
-            label6.Text = "label2";
+            label6.Text = "جهاز";
             // 
             // pictureBox3
             // 
@@ -143,7 +163,7 @@ namespace GamesClub_PL
             pictureBox3.Dock = DockStyle.Top;
             pictureBox3.Location = new Point(0, 0);
             pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(300, 164);
+            pictureBox3.Size = new Size(300, 48);
             pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox3.TabIndex = 0;
             pictureBox3.TabStop = false;
@@ -151,6 +171,7 @@ namespace GamesClub_PL
             // panel26
             // 
             panel26.BackColor = Color.FromArgb(22, 27, 34);
+            panel26.Controls.Add(pictureBox8);
             panel26.Controls.Add(button8);
             panel26.Controls.Add(label11);
             panel26.Controls.Add(label2);
@@ -158,7 +179,7 @@ namespace GamesClub_PL
             panel26.Location = new Point(396, 0);
             panel26.Margin = new Padding(0, 0, 10, 0);
             panel26.Name = "panel26";
-            panel26.Size = new Size(300, 315);
+            panel26.Size = new Size(300, 215);
             panel26.TabIndex = 0;
             // 
             // button8
@@ -171,7 +192,7 @@ namespace GamesClub_PL
             button8.FlatStyle = FlatStyle.Flat;
             button8.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             button8.ForeColor = Color.White;
-            button8.Location = new Point(110, 271);
+            button8.Location = new Point(196, 151);
             button8.Name = "button8";
             button8.Size = new Size(80, 28);
             button8.TabIndex = 3;
@@ -183,11 +204,11 @@ namespace GamesClub_PL
             label11.AutoSize = true;
             label11.BackColor = Color.Transparent;
             label11.ForeColor = Color.FromArgb(139, 148, 158);
-            label11.Location = new Point(213, 209);
+            label11.Location = new Point(226, 99);
             label11.Name = "label11";
-            label11.Size = new Size(44, 15);
+            label11.Size = new Size(20, 15);
             label11.TabIndex = 2;
-            label11.Text = "label10";
+            label11.Text = "PS";
             // 
             // label2
             // 
@@ -195,11 +216,11 @@ namespace GamesClub_PL
             label2.BackColor = Color.Transparent;
             label2.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             label2.ForeColor = Color.FromArgb(230, 237, 243);
-            label2.Location = new Point(206, 189);
+            label2.Location = new Point(218, 69);
             label2.Name = "label2";
-            label2.Size = new Size(51, 20);
+            label2.Size = new Size(36, 20);
             label2.TabIndex = 1;
-            label2.Text = "label2";
+            label2.Text = "جهاز";
             // 
             // pictureBox2
             // 
@@ -207,7 +228,7 @@ namespace GamesClub_PL
             pictureBox2.Dock = DockStyle.Top;
             pictureBox2.Location = new Point(0, 0);
             pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(300, 164);
+            pictureBox2.Size = new Size(300, 48);
             pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox2.TabIndex = 0;
             pictureBox2.TabStop = false;
@@ -215,6 +236,8 @@ namespace GamesClub_PL
             // pnlQuickCard
             // 
             pnlQuickCard.BackColor = Color.FromArgb(22, 27, 34);
+            pnlQuickCard.Controls.Add(label1);
+            pnlQuickCard.Controls.Add(pictureBox9);
             pnlQuickCard.Controls.Add(btnPlay);
             pnlQuickCard.Controls.Add(lblGameType);
             pnlQuickCard.Controls.Add(lblGameName);
@@ -222,7 +245,7 @@ namespace GamesClub_PL
             pnlQuickCard.Location = new Point(743, 0);
             pnlQuickCard.Margin = new Padding(0, 0, 10, 0);
             pnlQuickCard.Name = "pnlQuickCard";
-            pnlQuickCard.Size = new Size(300, 315);
+            pnlQuickCard.Size = new Size(300, 215);
             pnlQuickCard.TabIndex = 0;
             // 
             // btnPlay
@@ -235,7 +258,7 @@ namespace GamesClub_PL
             btnPlay.FlatStyle = FlatStyle.Flat;
             btnPlay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnPlay.ForeColor = Color.White;
-            btnPlay.Location = new Point(110, 271);
+            btnPlay.Location = new Point(195, 151);
             btnPlay.Name = "btnPlay";
             btnPlay.Size = new Size(80, 28);
             btnPlay.TabIndex = 3;
@@ -247,11 +270,11 @@ namespace GamesClub_PL
             lblGameType.AutoSize = true;
             lblGameType.BackColor = Color.Transparent;
             lblGameType.ForeColor = Color.FromArgb(139, 148, 158);
-            lblGameType.Location = new Point(223, 209);
+            lblGameType.Location = new Point(216, 99);
             lblGameType.Name = "lblGameType";
-            lblGameType.Size = new Size(44, 15);
+            lblGameType.Size = new Size(38, 15);
             lblGameType.TabIndex = 2;
-            lblGameType.Text = "label10";
+            lblGameType.Text = "بلياردو";
             // 
             // lblGameName
             // 
@@ -259,11 +282,11 @@ namespace GamesClub_PL
             lblGameName.BackColor = Color.Transparent;
             lblGameName.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             lblGameName.ForeColor = Color.FromArgb(230, 237, 243);
-            lblGameName.Location = new Point(216, 189);
+            lblGameName.Location = new Point(212, 69);
             lblGameName.Name = "lblGameName";
-            lblGameName.Size = new Size(51, 20);
+            lblGameName.Size = new Size(46, 20);
             lblGameName.TabIndex = 1;
-            lblGameName.Text = "label2";
+            lblGameName.Text = "ترابيزة";
             // 
             // pbGameThumb
             // 
@@ -271,7 +294,7 @@ namespace GamesClub_PL
             pbGameThumb.Dock = DockStyle.Top;
             pbGameThumb.Location = new Point(0, 0);
             pbGameThumb.Name = "pbGameThumb";
-            pbGameThumb.Size = new Size(300, 164);
+            pbGameThumb.Size = new Size(300, 48);
             pbGameThumb.SizeMode = PictureBoxSizeMode.Zoom;
             pbGameThumb.TabIndex = 0;
             pbGameThumb.TabStop = false;
@@ -325,31 +348,44 @@ namespace GamesClub_PL
             lblStatName.BackColor = Color.Transparent;
             lblStatName.Font = new Font("Segoe UI", 10F);
             lblStatName.ForeColor = Color.FromArgb(139, 148, 158);
-            lblStatName.Location = new Point(45, 93);
+            lblStatName.Location = new Point(21, 38);
             lblStatName.Name = "lblStatName";
-            lblStatName.Size = new Size(45, 24);
+            lblStatName.Size = new Size(180, 24);
             lblStatName.TabIndex = 2;
-            lblStatName.Text = "label6";
+            lblStatName.Text = "الألعاب النشطة";
+            lblStatName.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblStatValue
             // 
             lblStatValue.BackColor = Color.Transparent;
             lblStatValue.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
             lblStatValue.ForeColor = Color.FromArgb(230, 237, 243);
-            lblStatValue.Location = new Point(14, 36);
+            lblStatValue.Location = new Point(21, 70);
             lblStatValue.Name = "lblStatValue";
-            lblStatValue.Size = new Size(107, 41);
+            lblStatValue.Size = new Size(45, 45);
             lblStatValue.TabIndex = 1;
-            lblStatValue.Text = "label2";
+            lblStatValue.Text = "1";
             lblStatValue.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pnlIconBg
             // 
             pnlIconBg.BackColor = Color.FromArgb(26, 26, 62);
-            pnlIconBg.Location = new Point(137, 56);
+            pnlIconBg.Controls.Add(pictureBox1);
+            pnlIconBg.Location = new Point(168, 74);
             pnlIconBg.Name = "pnlIconBg";
-            pnlIconBg.Size = new Size(60, 52);
+            pnlIconBg.Size = new Size(32, 32);
             pnlIconBg.TabIndex = 0;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Dock = DockStyle.Fill;
+            pictureBox1.Image = Properties.Resources.games_32;
+            pictureBox1.Location = new Point(0, 0);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(32, 32);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 0;
+            pictureBox1.TabStop = false;
             // 
             // panel18
             // 
@@ -370,31 +406,44 @@ namespace GamesClub_PL
             label7.BackColor = Color.Transparent;
             label7.Font = new Font("Segoe UI", 10F);
             label7.ForeColor = Color.FromArgb(139, 148, 158);
-            label7.Location = new Point(45, 93);
+            label7.Location = new Point(16, 38);
             label7.Name = "label7";
-            label7.Size = new Size(45, 24);
+            label7.Size = new Size(180, 24);
             label7.TabIndex = 2;
-            label7.Text = "label6";
+            label7.Text = "غرف اللعب";
+            label7.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label3
             // 
             label3.BackColor = Color.Transparent;
             label3.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
             label3.ForeColor = Color.FromArgb(230, 237, 243);
-            label3.Location = new Point(14, 36);
+            label3.Location = new Point(16, 70);
             label3.Name = "label3";
-            label3.Size = new Size(107, 41);
+            label3.Size = new Size(45, 45);
             label3.TabIndex = 1;
-            label3.Text = "label2";
+            label3.Text = "4";
             label3.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panel22
             // 
             panel22.BackColor = Color.FromArgb(13, 33, 55);
-            panel22.Location = new Point(141, 56);
+            panel22.Controls.Add(pictureBox4);
+            panel22.Location = new Point(169, 74);
             panel22.Name = "panel22";
-            panel22.Size = new Size(60, 52);
+            panel22.Size = new Size(32, 32);
             panel22.TabIndex = 0;
+            // 
+            // pictureBox4
+            // 
+            pictureBox4.Dock = DockStyle.Fill;
+            pictureBox4.Image = Properties.Resources.grid_32;
+            pictureBox4.Location = new Point(0, 0);
+            pictureBox4.Name = "pictureBox4";
+            pictureBox4.Size = new Size(32, 32);
+            pictureBox4.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox4.TabIndex = 0;
+            pictureBox4.TabStop = false;
             // 
             // panel19
             // 
@@ -415,31 +464,44 @@ namespace GamesClub_PL
             label8.BackColor = Color.Transparent;
             label8.Font = new Font("Segoe UI", 10F);
             label8.ForeColor = Color.FromArgb(139, 148, 158);
-            label8.Location = new Point(45, 93);
+            label8.Location = new Point(20, 38);
             label8.Name = "label8";
-            label8.Size = new Size(45, 24);
+            label8.Size = new Size(180, 24);
             label8.TabIndex = 2;
-            label8.Text = "label6";
+            label8.Text = "الأعضاء المتصلون";
+            label8.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label4
             // 
             label4.BackColor = Color.Transparent;
             label4.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
             label4.ForeColor = Color.FromArgb(230, 237, 243);
-            label4.Location = new Point(14, 36);
+            label4.Location = new Point(20, 70);
             label4.Name = "label4";
-            label4.Size = new Size(107, 41);
+            label4.Size = new Size(45, 45);
             label4.TabIndex = 1;
-            label4.Text = "label2";
+            label4.Text = "2";
             label4.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panel23
             // 
             panel23.BackColor = Color.FromArgb(13, 43, 26);
-            panel23.Location = new Point(140, 56);
+            panel23.Controls.Add(pictureBox5);
+            panel23.Location = new Point(169, 74);
             panel23.Name = "panel23";
-            panel23.Size = new Size(60, 52);
+            panel23.Size = new Size(32, 32);
             panel23.TabIndex = 0;
+            // 
+            // pictureBox5
+            // 
+            pictureBox5.Dock = DockStyle.Fill;
+            pictureBox5.Image = Properties.Resources.Admin1_32;
+            pictureBox5.Location = new Point(0, 0);
+            pictureBox5.Name = "pictureBox5";
+            pictureBox5.Size = new Size(32, 32);
+            pictureBox5.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox5.TabIndex = 0;
+            pictureBox5.TabStop = false;
             // 
             // panel20
             // 
@@ -460,31 +522,45 @@ namespace GamesClub_PL
             label9.BackColor = Color.Transparent;
             label9.Font = new Font("Segoe UI", 10F);
             label9.ForeColor = Color.FromArgb(139, 148, 158);
-            label9.Location = new Point(45, 93);
+            label9.Location = new Point(20, 40);
             label9.Name = "label9";
-            label9.Size = new Size(45, 24);
+            label9.Size = new Size(180, 24);
             label9.TabIndex = 2;
-            label9.Text = "label6";
+            label9.Text = "مدة التشغيل";
+            label9.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label5
             // 
             label5.BackColor = Color.Transparent;
             label5.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
             label5.ForeColor = Color.FromArgb(230, 237, 243);
-            label5.Location = new Point(14, 36);
+            label5.Location = new Point(20, 72);
             label5.Name = "label5";
-            label5.Size = new Size(107, 41);
+            label5.RightToLeft = RightToLeft.No;
+            label5.Size = new Size(141, 41);
             label5.TabIndex = 1;
-            label5.Text = "label2";
+            label5.Text = "02:15:36";
             label5.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // panel24
             // 
             panel24.BackColor = Color.FromArgb(42, 28, 13);
-            panel24.Location = new Point(140, 56);
+            panel24.Controls.Add(pictureBox6);
+            panel24.Location = new Point(169, 76);
             panel24.Name = "panel24";
-            panel24.Size = new Size(60, 52);
+            panel24.Size = new Size(32, 32);
             panel24.TabIndex = 0;
+            // 
+            // pictureBox6
+            // 
+            pictureBox6.Dock = DockStyle.Fill;
+            pictureBox6.Image = Properties.Resources.Timer_32;
+            pictureBox6.Location = new Point(0, 0);
+            pictureBox6.Name = "pictureBox6";
+            pictureBox6.Size = new Size(32, 32);
+            pictureBox6.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox6.TabIndex = 0;
+            pictureBox6.TabStop = false;
             // 
             // lblWelcome
             // 
@@ -504,11 +580,11 @@ namespace GamesClub_PL
             lblSubtitle.BackColor = Color.Transparent;
             lblSubtitle.Font = new Font("Segoe UI", 10F);
             lblSubtitle.ForeColor = Color.FromArgb(139, 148, 158);
-            lblSubtitle.Location = new Point(119, 39);
+            lblSubtitle.Location = new Point(121, 39);
             lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(118, 19);
+            lblSubtitle.Size = new Size(114, 19);
             lblSubtitle.TabIndex = 1;
-            lblSubtitle.Text = "إدارة نادي البلياردو";
+            lblSubtitle.Text = "إدارة نادي الألعاب";
             // 
             // tableLayoutPanel2
             // 
@@ -544,14 +620,56 @@ namespace GamesClub_PL
             tableLayoutPanel3.Controls.Add(pnlQuickCard, 0, 0);
             tableLayoutPanel3.Controls.Add(panel26, 1, 0);
             tableLayoutPanel3.Controls.Add(panel27, 2, 0);
-            tableLayoutPanel3.Location = new Point(3, 263);
+            tableLayoutPanel3.Location = new Point(3, 288);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
             tableLayoutPanel3.Padding = new Padding(0, 0, 40, 0);
             tableLayoutPanel3.RightToLeft = RightToLeft.Yes;
             tableLayoutPanel3.RowCount = 1;
             tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel3.Size = new Size(1083, 326);
+            tableLayoutPanel3.Size = new Size(1083, 215);
             tableLayoutPanel3.TabIndex = 6;
+            // 
+            // pictureBox7
+            // 
+            pictureBox7.Image = Properties.Resources.PS_White;
+            pictureBox7.Location = new Point(27, 69);
+            pictureBox7.Name = "pictureBox7";
+            pictureBox7.Size = new Size(141, 110);
+            pictureBox7.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox7.TabIndex = 4;
+            pictureBox7.TabStop = false;
+            // 
+            // pictureBox8
+            // 
+            pictureBox8.Image = Properties.Resources.PS_Red;
+            pictureBox8.Location = new Point(27, 69);
+            pictureBox8.Name = "pictureBox8";
+            pictureBox8.Size = new Size(141, 110);
+            pictureBox8.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox8.TabIndex = 4;
+            pictureBox8.TabStop = false;
+            // 
+            // pictureBox9
+            // 
+            pictureBox9.Image = Properties.Resources.pngwing_com__16_;
+            pictureBox9.Location = new Point(24, 69);
+            pictureBox9.Name = "pictureBox9";
+            pictureBox9.Size = new Size(141, 110);
+            pictureBox9.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox9.TabIndex = 4;
+            pictureBox9.TabStop = false;
+            // 
+            // label1
+            // 
+            label1.BackColor = Color.Transparent;
+            label1.Font = new Font("Segoe UI", 10F);
+            label1.ForeColor = Color.FromArgb(139, 148, 158);
+            label1.Location = new Point(196, 10);
+            label1.Name = "label1";
+            label1.Size = new Size(104, 30);
+            label1.TabIndex = 2;
+            label1.Text = "الألعاب السريعة";
+            label1.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // ucControlPanel
             // 
@@ -580,13 +698,24 @@ namespace GamesClub_PL
             pnlStatsContainer.ResumeLayout(false);
             tableLayoutPanel1.ResumeLayout(false);
             panel17.ResumeLayout(false);
+            pnlIconBg.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel18.ResumeLayout(false);
+            panel22.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
             panel19.ResumeLayout(false);
+            panel23.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
             panel20.ResumeLayout(false);
+            panel24.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
             tableLayoutPanel2.ResumeLayout(false);
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             tableLayoutPanel3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox9).EndInit();
             ResumeLayout(false);
         }
 
@@ -629,5 +758,13 @@ namespace GamesClub_PL
         private TableLayoutPanel tableLayoutPanel2;
         private Panel panel1;
         private TableLayoutPanel tableLayoutPanel3;
+        private PictureBox pictureBox1;
+        private PictureBox pictureBox4;
+        private PictureBox pictureBox5;
+        private PictureBox pictureBox6;
+        private PictureBox pictureBox7;
+        private PictureBox pictureBox8;
+        private PictureBox pictureBox9;
+        private Label label1;
     }
 }

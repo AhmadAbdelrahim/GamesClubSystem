@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace GamesClub_PL.Helpers
+namespace GamesClub_PL
 {
     /// <summary>
     /// ألوان الثيم الداكن — مصدر واحد لكل الألوان في التطبيق.

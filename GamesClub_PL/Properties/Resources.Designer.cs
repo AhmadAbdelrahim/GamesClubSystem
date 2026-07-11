@@ -63,9 +63,29 @@ namespace GamesClub_PL.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Admin1_32 {
+            get {
+                object obj = ResourceManager.GetObject("Admin1_32", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Arrow_big_right_24 {
             get {
                 object obj = ResourceManager.GetObject("Arrow-big-right_24", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Avatar_32 {
+            get {
+                object obj = ResourceManager.GetObject("Avatar_32", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -433,6 +453,46 @@ namespace GamesClub_PL.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap PS_Black {
+            get {
+                object obj = ResourceManager.GetObject("PS_Black", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap PS_Blue {
+            get {
+                object obj = ResourceManager.GetObject("PS_Blue", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap PS_Red {
+            get {
+                object obj = ResourceManager.GetObject("PS_Red", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap PS_White {
+            get {
+                object obj = ResourceManager.GetObject("PS_White", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Queue_48 {
             get {
                 object obj = ResourceManager.GetObject("Queue_48", resourceCulture);
@@ -466,6 +526,16 @@ namespace GamesClub_PL.Properties {
         internal static System.Drawing.Bitmap Report1_32 {
             get {
                 object obj = ResourceManager.GetObject("Report1_32", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Search_32 {
+            get {
+                object obj = ResourceManager.GetObject("Search_32", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -576,6 +646,16 @@ namespace GamesClub_PL.Properties {
         internal static System.Drawing.Bitmap timeFilter_48 {
             get {
                 object obj = ResourceManager.GetObject("timeFilter_48", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Timer_32 {
+            get {
+                object obj = ResourceManager.GetObject("Timer_32", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

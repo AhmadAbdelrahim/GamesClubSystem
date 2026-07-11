@@ -9,6 +9,7 @@
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
     <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+    <OutputType>Library</OutputType>
 
   </PropertyGroup>
 
@@ -43,8 +44,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\GamesClubClient\GamesClubClient.csproj" />
-    <ProjectReference Include="..\GamesClubShared\GamesClubShared.csproj" />
+    <ProjectReference Include="..\GamesClub_BeL\GamesClub_BeL.csproj" />
   </ItemGroup>
 	
 	<!-- ✅ نسخ ملفات الإعدادات عند البناء -->

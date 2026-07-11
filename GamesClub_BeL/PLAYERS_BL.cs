@@ -2,7 +2,7 @@
 using System.Data;
 using GamesClub_DataAL;
 
-namespace GamesClub_BL
+namespace GamesClub_BeL
 {
     public class PLAYERS_BL
     {

@@ -1,11 +1,8 @@
-﻿using GamesClub_PL.Helpers;
-using System;
-using System.Collections.Generic;
+﻿
 using System.Drawing.Drawing2D;
-using System.Text;
 
-namespace GamesClub_PL.UserControls
-{
+namespace GamesClub_PL
+{ 
     /// <summary>
     /// القاعدة المشتركة لكل شاشات التطبيق.
     /// تحتوي كل الكود المشترك (ثيم، تنقل، Dispose).

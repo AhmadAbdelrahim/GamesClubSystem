@@ -1,5 +1,4 @@
-﻿using GamesClub_PL.Helpers;
-using GamesClub_PL.Properties;
+﻿using GamesClub_PL.Properties;
 
 namespace GamesClub_PL
 {
@@ -50,7 +49,7 @@ namespace GamesClub_PL
             pnlSidebar = new Panel();
             panel14 = new Panel();
             panel15 = new Panel();
-            button7 = new Button();
+            btnNav_Logout = new Button();
             pnlNavItem_Settings = new Panel();
             pnlIndicator_Settings = new Panel();
             btnNav_Settings = new Button();
@@ -270,7 +269,7 @@ namespace GamesClub_PL
             // panel14
             // 
             panel14.Controls.Add(panel15);
-            panel14.Controls.Add(button7);
+            panel14.Controls.Add(btnNav_Logout);
             panel14.Dock = DockStyle.Bottom;
             panel14.Location = new Point(8, 647);
             panel14.Name = "panel14";
@@ -286,28 +285,28 @@ namespace GamesClub_PL
             panel15.Size = new Size(3, 42);
             panel15.TabIndex = 3;
             // 
-            // button7
+            // btnNav_Logout
             // 
-            button7.BackColor = Color.Transparent;
-            button7.Cursor = Cursors.Hand;
-            button7.Dock = DockStyle.Fill;
-            button7.FlatAppearance.BorderSize = 0;
-            button7.FlatAppearance.MouseOverBackColor = Color.FromArgb(42, 18, 21);
-            button7.FlatStyle = FlatStyle.Flat;
-            button7.Font = new Font("Segoe UI", 10F);
-            button7.ForeColor = Color.FromArgb(248, 113, 113);
-            button7.Image = Resources.Logout2_32;
-            button7.ImageAlign = ContentAlignment.MiddleLeft;
-            button7.Location = new Point(0, 0);
-            button7.Name = "button7";
-            button7.Padding = new Padding(14, 0, 16, 0);
-            button7.Size = new Size(159, 42);
-            button7.TabIndex = 2;
-            button7.Tag = "Exit";
-            button7.Text = "خروج";
-            button7.TextAlign = ContentAlignment.MiddleLeft;
-            button7.TextImageRelation = TextImageRelation.ImageBeforeText;
-            button7.UseVisualStyleBackColor = false;
+            btnNav_Logout.BackColor = Color.Transparent;
+            btnNav_Logout.Cursor = Cursors.Hand;
+            btnNav_Logout.Dock = DockStyle.Fill;
+            btnNav_Logout.FlatAppearance.BorderSize = 0;
+            btnNav_Logout.FlatAppearance.MouseOverBackColor = Color.FromArgb(42, 18, 21);
+            btnNav_Logout.FlatStyle = FlatStyle.Flat;
+            btnNav_Logout.Font = new Font("Segoe UI", 10F);
+            btnNav_Logout.ForeColor = Color.FromArgb(248, 113, 113);
+            btnNav_Logout.Image = Resources.Logout2_32;
+            btnNav_Logout.ImageAlign = ContentAlignment.MiddleLeft;
+            btnNav_Logout.Location = new Point(0, 0);
+            btnNav_Logout.Name = "btnNav_Logout";
+            btnNav_Logout.Padding = new Padding(14, 0, 16, 0);
+            btnNav_Logout.Size = new Size(159, 42);
+            btnNav_Logout.TabIndex = 2;
+            btnNav_Logout.Tag = "Exit";
+            btnNav_Logout.Text = "خروج";
+            btnNav_Logout.TextAlign = ContentAlignment.MiddleLeft;
+            btnNav_Logout.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnNav_Logout.UseVisualStyleBackColor = false;
             // 
             // pnlNavItem_Settings
             // 
@@ -653,7 +652,7 @@ namespace GamesClub_PL
         private Button btnNav_Games;
         private Panel panel14;
         private Panel panel15;
-        private Button button7;
+        private Button btnNav_Logout;
         private Panel pnlNavItem_Settings;
         private Panel pnlIndicator_Settings;
         private Button btnNav_Settings;

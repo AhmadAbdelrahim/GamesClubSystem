@@ -1,9 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using GamesClub_PL.UserControls;
 
-namespace GamesClub_PL.Helpers
+namespace GamesClub_PL
 {
     /// <summary>
     /// Navigator: مسؤول عن:

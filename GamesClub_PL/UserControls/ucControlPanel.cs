@@ -16,6 +16,9 @@ namespace GamesClub_PL
             InitializeComponent();
         }
       
-        public event Action<string> ControlPanelButtonClicked;
+        public event Action<string> OnGameTypeClicked;
+
+        public event Action<string> OnRoomClicked;
+
     }
 }

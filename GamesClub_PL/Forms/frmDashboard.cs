@@ -1,11 +1,12 @@
-﻿using GamesClub_PL.Helpers;
-//using GamesClub_PL.Screens;
-using GamesClubShared;
+﻿
+using Sunny.UI;
 using System.Data;
 using System.Globalization;
+using System.Runtime.Versioning;
 
 namespace GamesClub_PL
 {
+    [SupportedOSPlatform("windows")]
     public partial class frmDashboard : Form
     {
         // ══════════════════════════════
@@ -13,13 +14,14 @@ namespace GamesClub_PL
         // ══════════════════════════════
         private readonly clsNetworkServer _server;
         private readonly clsDatabaseHelper _db = clsDatabaseHelper.Instance;
-
         // قاموس: StationId → UserControl الخاص به
         private readonly Dictionary<string, ucStationCard> _cards = new();
-
         // Timer لتحديث العداد محلياً
         private readonly System.Windows.Forms.Timer _uiTimer;
 
+        // Navigation stack — للرجوع للخلف
+        private readonly Stack<enScreenType> _navStack = new();
+        private UserControl _current = null;
 
         // ══════════════════════════════
         // Constructor
@@ -40,10 +42,45 @@ namespace GamesClub_PL
             //SetupForm();
         }
 
-        private UserControl _current = null;
 
         public void NavigateTo(enScreenType screen, object param = null)
         {
+            // ✅ حفظ الشاشة الحالية في الـ Stack للرجوع لاحقاً
+            if (_current != null)
+                _navStack.Push(GetCurrentScreen());
+
+            // ✅ تنظيف الشاشة السابقة
+            pnlContent.Controls.Clear();
+            _current?.Dispose();
+            _current = null;
+
+            // ✅ تحديث الـ Sidebar
+            UpdateSidebar(screen);
+
+            // ✅ إنشاء الشاشة الجديدة
+            UserControl uc = CreateScreen(screen, param);
+
+            // ✅ ربط الأحداث
+            WireEvents(uc, screen);
+
+            // ✅ عرض الشاشة
+            uc.Dock = DockStyle.Fill;
+            pnlContent.Controls.Add(uc);
+            _current = uc;
+
+            // ✅ زر الرجوع — يظهر فقط في الشاشات الفرعية
+            UpdateBackButton(screen);
+
+            // ✅ عنوان الصفحة
+            lblPageTitle.Text = GetTitle(screen);
+
+
+
+
+
+
+
+            /*
             // 1. تحديث أزرار الـ Sidebar 
             UpdateSidebar(screen); // 2. مسح الشاشة الحالية وتحرير الذاكرة 
 
@@ -55,7 +92,7 @@ namespace GamesClub_PL
                 enScreenType.Dashboard => new ucControlPanel(),
                 enScreenType.Games => new ucGames(),
                 enScreenType.Rooms => new ucPlayRooms(),
-                //ScreenType.RoomDetail => new ucRoomDetail((string)param),
+                enScreenType.RoomDetail => new ucPlayRoom(),
                 enScreenType.Members => new ucMembers(),
                 enScreenType.Reports => new ucReports(),
                 enScreenType.Settings => new ucSettings(),
@@ -64,7 +101,7 @@ namespace GamesClub_PL
 
             // 4. ربط Events إذا احتاج 
             if (uc is ucControlPanel cp) cp.ControlPanelButtonClicked += id => NavigateTo(enScreenType.Dashboard, id);
-            //if (uc is ucPlayRooms rooms) rooms.RoomSelected += id => NavigateTo(ScreenType.RoomDetail, id);
+            if (uc is ucPlayRoom rooms) rooms.RoomSelected += id => NavigateTo(enScreenType.RoomDetail, id);
 
             // 5. إضافة الشاشة الجديدة 
             uc.Dock = DockStyle.Fill; pnlContent.Controls.Add(uc); 
@@ -72,25 +109,156 @@ namespace GamesClub_PL
 
             // 6. زر رجوع + عنوان الصفحة 
             btnBack.Visible = screen != enScreenType.Dashboard;
-            //btnBack.Visible = screen == ScreenType.RoomDetail;
+            //btnBack.Visible = screen != enScreenType.RoomDetail;
 
-            lblPageTitle.Text = GetTitle(screen);            
+            lblPageTitle.Text = GetTitle(screen);     
+            */
+
         }
 
+        // ✅ الرجوع للشاشة السابقة
+        public void NavigateBack()
+        {
+            if (_navStack.Count == 0)
+            {
+                NavigateTo(enScreenType.Dashboard);
+                return;
+            }
+
+            var previous = _navStack.Pop();
+
+            // تنظيف بدون إضافة للـ Stack مجدداً
+            pnlContent.Controls.Clear();
+            _current?.Dispose();
+            _current = null;
+
+            UpdateSidebar(previous);
+
+            var uc = CreateScreen(previous);
+            WireEvents(uc, previous);
+
+            uc.Dock = DockStyle.Fill;
+            pnlContent.Controls.Add(uc);
+            _current = uc;
+
+            UpdateBackButton(previous);
+            lblPageTitle.Text = GetTitle(previous);
+        }      
+
+        // ══════════════════════════════
+        // Factory — إنشاء الشاشات
+        // ══════════════════════════════
+        private UserControl CreateScreen(enScreenType screen, object param = null)
+        {
+            return screen switch
+            {
+                enScreenType.Dashboard => new ucControlPanel(),
+                enScreenType.Games => new ucGames(),
+                enScreenType.Rooms => new ucPlayRooms(),
+
+                // ✅ PlayRoom تستقبل اسم الغرفة كـ param
+                enScreenType.RoomDetail => param is string roomId ? new ucPlayRoom(roomId) : new ucPlayRooms(),
+
+                enScreenType.Members => new ucMembers(),
+                enScreenType.Reports => new ucReports(),
+                enScreenType.Settings => new ucSettings(),
+                _ => new ucControlPanel()
+            };
+        }
+
+        // ══════════════════════════════
+        // Wire Events — ربط الأحداث
+        // ══════════════════════════════
+        private void WireEvents(UserControl uc, enScreenType screen)
+        {
+            switch (uc)
+            {
+                // ✅ لوحة التحكم — زر سريع للألعاب
+                case ucControlPanel cp:
+                    cp.OnGameTypeClicked += gameType => NavigateTo(enScreenType.Games, gameType);
+                    cp.OnRoomClicked += roomId => NavigateTo(enScreenType.RoomDetail, roomId);
+                    break;
+
+                // ✅ غرف اللعب — الضغط على غرفة يفتح تفاصيلها
+                case ucPlayRooms rooms:
+                    rooms.OnRoomSelected += roomId => NavigateTo(enScreenType.RoomDetail, roomId);
+                    break;
+
+                // ✅ غرفة اللعب — أوامر للجهاز عبر الشبكة
+                case ucPlayRoom room:
+                    room.OnStopRoom += async id => await SendToStation(id, NetCmd.Stop);
+                    room.OnLockRoom += async id => await SendToStation(id, NetCmd.Lock);
+                    room.OnUnlockRoom += async id => await SendToStation(id, NetCmd.Unlock);
+                    room.OnSendMessage += async (id, msg) =>
+                        await _server.SendAsync(id, new NetworkMessage
+                        {
+                            Command = NetCmd.Message,
+                            Data = msg
+                        });
+                    break;
+
+                // ✅ الأعضاء — بحث وإضافة
+                case ucMembers members:
+                    members.OnMemberSelected += memberId => ShowMemberDetail(memberId);
+                    break;
+
+                // ✅ التقارير — تصدير
+                case ucReports reports:
+                    //reports.OnExportRequested += () => ExportReport();
+                    break;
+
+                // ✅ الإعدادات — حفظ
+                case ucSettings settings:
+                    //settings.OnSettingsSaved += () => SetupUI();
+                    break;
+            }
+        }
+
+        // ══════════════════════════════
+        // Back Button
+        // ══════════════════════════════
+        private void UpdateBackButton(enScreenType screen)
+        {
+            // ✅ يظهر فقط لو فيه شاشة سابقة في الـ Stack
+            btnBack.Visible = _navStack.Count > 0;
+        }
+
+        private enScreenType GetCurrentScreen()
+        {
+            return _current switch
+            {
+                ucControlPanel => enScreenType.Dashboard,
+                ucGames => enScreenType.Games,
+                ucPlayRooms => enScreenType.Rooms,
+                ucPlayRoom => enScreenType.RoomDetail,
+                ucMembers => enScreenType.Members,
+                ucReports => enScreenType.Reports,
+                ucSettings => enScreenType.Settings,
+                _ => enScreenType.Dashboard
+            };
+        }
+
+        // ══════════════════════════════
+        // Sidebar
+        // ══════════════════════════════
         private void UpdateSidebar(enScreenType active)
         {
-            var items = new[]{
-                                (enScreenType.Dashboard, pnlNavItem_ControlPanel, pnlIndicator_ControlPanel, btnNav_Dashboard),
-                                (enScreenType.Games, pnlNavItem_Games, pnlIndicator_Games, btnNav_Games),
-                                (enScreenType.Rooms, pnlNavItem_Rooms, pnlIndicator_Rooms, btnNav_Rooms),
-                                (enScreenType.Members, pnlNavItem_Members, pnlIndicator_Members, btnNav_Members),
-                                (enScreenType.Reports, pnlNavItem_Reports, pnlIndicator_Reports, btnNav_Reports),
-                                (enScreenType.Settings, pnlNavItem_Settings, pnlIndicator_Settings, btnNav_Settings),
-                             };
+            // ✅ غرفة اللعب تُضيء زر "غرف اللعب" في الـ Sidebar
+            var sidebarActive = active == enScreenType.RoomDetail ? enScreenType.Rooms : active;
+
+            var items = new[]
+            {
+                (enScreenType.Dashboard, pnlNavItem_ControlPanel, pnlIndicator_ControlPanel, btnNav_Dashboard),
+                (enScreenType.Games,     pnlNavItem_Games,        pnlIndicator_Games,        btnNav_Games),
+                (enScreenType.Rooms,     pnlNavItem_Rooms,        pnlIndicator_Rooms,        btnNav_Rooms),
+                (enScreenType.Members,   pnlNavItem_Members,      pnlIndicator_Members,      btnNav_Members),
+                (enScreenType.Reports,   pnlNavItem_Reports,      pnlIndicator_Reports,      btnNav_Reports),
+                (enScreenType.Settings,  pnlNavItem_Settings,     pnlIndicator_Settings,     btnNav_Settings),
+            };
 
             foreach (var (type, pnl, indicator, btn) in items)
             {
-                bool on = type == active;
+                bool on = type == sidebarActive;
                 pnl.BackColor = on ? Color.FromArgb(0x1c, 0x2d, 0x40) : Color.Transparent;
                 indicator.Visible = on;
                 btn.ForeColor = on ? Color.FromArgb(0x79, 0xc0, 0xff) : Color.FromArgb(0x8b, 0x94, 0x9e);
@@ -98,30 +266,131 @@ namespace GamesClub_PL
             }
         }
 
+        //private void UpdateSidebar(enScreenType active)
+        //{
+        //    var items = new[]{
+        //                        (enScreenType.Dashboard, pnlNavItem_ControlPanel, pnlIndicator_ControlPanel, btnNav_Dashboard),
+        //                        (enScreenType.Games, pnlNavItem_Games, pnlIndicator_Games, btnNav_Games),
+        //                        (enScreenType.Rooms, pnlNavItem_Rooms, pnlIndicator_Rooms, btnNav_Rooms),
+        //                        (enScreenType.Members, pnlNavItem_Members, pnlIndicator_Members, btnNav_Members),
+        //                        (enScreenType.Reports, pnlNavItem_Reports, pnlIndicator_Reports, btnNav_Reports),
+        //                        (enScreenType.Settings, pnlNavItem_Settings, pnlIndicator_Settings, btnNav_Settings),
+        //                     };
 
+        //    foreach (var (type, pnl, indicator, btn) in items)
+        //    {
+        //        bool on = type == active;
+        //        pnl.BackColor = on ? Color.FromArgb(0x1c, 0x2d, 0x40) : Color.Transparent;
+        //        indicator.Visible = on;
+        //        btn.ForeColor = on ? Color.FromArgb(0x79, 0xc0, 0xff) : Color.FromArgb(0x8b, 0x94, 0x9e);
+        //        btn.Font = new Font("Segoe UI", 10f, on ? FontStyle.Bold : FontStyle.Regular);
+        //    }
+        //}
+
+
+        // ══════════════════════════════
+        // Form Load
+        // ══════════════════════════════
         private void frmDashboard_Load(object sender, EventArgs e)
         {
-            // Handler واحد لكل أزرار الـ 
-            foreach (var btn in new[] { btnNav_Dashboard, btnNav_Games, btnNav_Rooms, btnNav_Members, btnNav_Reports, btnNav_Settings })
+            // ✅ ربط أزرار الـ Sidebar
+            var navMap = new Dictionary<Button, enScreenType>
             {
-                btn.Click += (s, _) =>
+                { btnNav_Dashboard, enScreenType.Dashboard },
+                { btnNav_Games,     enScreenType.Games     },
+                { btnNav_Rooms,     enScreenType.Rooms     },
+                { btnNav_Members,   enScreenType.Members   },
+                { btnNav_Reports,   enScreenType.Reports   },
+                { btnNav_Settings,  enScreenType.Settings  },
+            };
+
+            foreach (var (btn, screen) in navMap)
+            {
+                btn.Click += (_, _) =>
                 {
-                    if (Enum.TryParse<enScreenType>(((Button)s).Tag?.ToString(), out var scr)) NavigateTo(scr);
+                    _navStack.Clear(); // ✅ Sidebar يمسح الـ Stack
+                    NavigateTo(screen);
                 };
             }
 
-            btnBack.Click += (_, _) => NavigateTo(enScreenType.Dashboard);
+            // ✅ زر الرجوع
+            btnBack.Click += (_, _) => NavigateBack();
 
-            // تحميل لوحة التحكم أول ما يفتح التطبيق 
+            // ✅ زر الخروج
+            btnNav_Logout.Click += (_, _) => OnLogout();
+
+            // ✅ الشاشة الافتراضية
             NavigateTo(enScreenType.Dashboard);
             tmrClock.Start();
         }
 
+
+        //private void frmDashboard_Load(object sender, EventArgs e)
+        //{
+        //    // Handler واحد لكل أزرار الـ 
+        //    foreach (var btn in new[] { btnNav_Dashboard, btnNav_Games, btnNav_Rooms, btnNav_Members, btnNav_Reports, btnNav_Settings })
+        //    {
+        //        btn.Click += (s, _) =>
+        //        {
+        //            if (Enum.TryParse<enScreenType>(((Button)s).Tag?.ToString(), out var scr)) NavigateTo(scr);
+        //        };
+        //    }
+
+        //    btnBack.Click += (_, _) => NavigateTo(enScreenType.Dashboard);
+
+        //    // تحميل لوحة التحكم أول ما يفتح التطبيق 
+        //    NavigateTo(enScreenType.Dashboard);
+        //    tmrClock.Start();
+        //}
+
+
+        // ══════════════════════════════
+        // Members Helper
+        // ══════════════════════════════
+        private void ShowMemberDetail(string memberId)
+        {
+            // ✅ افتح popup أو navigate لتفاصيل العضو
+            using var dlg = new frmMemberDetail(memberId);
+            dlg.ShowDialog(this);
+        }
+
+        // ══════════════════════════════
+        // Reports Helper
+        // ══════════════════════════════
+        private void ExportReport()
+        {
+            // ✅ تصدير التقرير — يُنفَّذ في ucReports نفسه
+        }
+
+        // ══════════════════════════════
+        // Logout
+        // ══════════════════════════════
+        private void OnLogout()
+        {
+            var confirm = MessageBox.Show("هل تريد تسجيل الخروج؟", "خروج", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (confirm != DialogResult.Yes) return;
+
+            _server.BroadcastAsync(new NetworkMessage
+            {
+                Command = "SERVER_CLOSING",
+                Data = "Manager logged out"
+            }).Wait();
+
+            Application.Restart();
+        }
+
+        // ══════════════════════════════
+        // Clock
+        // ══════════════════════════════    
         private void tmrClock_Tick(object sender, EventArgs e)
         {
             lblClock.Text = DateTime.Now.ToString("hh:mm:ss tt", new CultureInfo("ar-EG"));
         }
 
+        // ══════════════════════════════
+        // Titles
+        // ══════════════════════════════     
         private string GetTitle(enScreenType s) => s switch
         {
             enScreenType.Dashboard => "لوحة التحكم",
@@ -133,13 +402,6 @@ namespace GamesClub_PL
             enScreenType.Settings => "الإعدادات",
             _ => "نادي الألعاب"
         };
-
-
-
-
-
-
-
 
 
 
@@ -169,6 +431,10 @@ namespace GamesClub_PL
             _uiTimer.Tick += (s, e) => UpdateAllTimers();
             _uiTimer.Start();
         }
+
+
+
+
 
         //private void SetupForm()
         //{
@@ -216,8 +482,11 @@ namespace GamesClub_PL
             UpdateConnectedCount();
 
             lblConnected.Text = $"Connected: {_server.GetConnectedStations().Count}";
-
         }
+
+
+
+
 
         // ✅ جهاز قطع اتصاله
         private void OnStationDisconnected(string stationId)
@@ -241,16 +510,18 @@ namespace GamesClub_PL
         // ✅ استقبال رسالة من جهاز
         private void OnMessageReceived(NetworkMessage msg)
         {
-            if (!_cards.TryGetValue(msg.StationId, out var card))
-                return;
+            if (!_cards.TryGetValue(msg.StationId, out var card)) return;
 
             switch (msg.Command)
             {
                 case NetCmd.Status:
-
                 case NetCmd.Heartbeat:
                     // ✅ حدّث الكارت بالبيانات الجديدة
                     card.UpdateStatus(msg.IsRunning, msg.Seconds, msg.PlayerName, msg.GameType);
+
+                    // ✅ لو الشاشة الحالية هي غرفة اللعب دي — حدّثها
+                    if (_current is ucPlayRoom room && room.RoomId == msg.StationId)
+                        room.UpdateLiveStatus(msg);
                     break;
 
                 case NetCmd.SessionEnd:
@@ -264,9 +535,9 @@ namespace GamesClub_PL
                     card.SetOnline();
                     break;
             }
-
-            //this.Invoke(() => UpdateStationCard(msg));
         }
+
+
 
         // ══════════════════════════════
         // Timer — يحدّث العداد محلياً
@@ -278,7 +549,7 @@ namespace GamesClub_PL
         }
 
         // ══════════════════════════════
-        // حفظ جلسة Client في الداتابيز
+        // Session Save حفظ جلسة Client في الداتابيز
         // ══════════════════════════════
         private void SaveRemoteSession(NetworkMessage msg)
         {
@@ -301,6 +572,8 @@ namespace GamesClub_PL
             if (saved)
                 ShowRemoteReceipt(msg, fees);
         }
+
+
 
         // ✅ الإيصال يظهر عند المسؤول
         private void ShowRemoteReceipt(NetworkMessage msg, decimal fees)
@@ -333,8 +606,9 @@ namespace GamesClub_PL
             }
         }
 
+
         // ══════════════════════════════
-        // Helper
+        // Commands Helper
         // ══════════════════════════════
         private void UpdateConnectedCount()
         {
@@ -347,7 +621,7 @@ namespace GamesClub_PL
         // ══════════════════════════════      
         private async Task SendToStation(string stationId, string command)
         {
-            await _server.SendAsync(stationId, new NetworkMessage { Command = command, StationId = stationId });
+            await _server.SendAsync(stationId, new NetworkMessage{ Command = command, StationId = stationId });
         }
 
         private async Task SendMessageTo(string stationId)
@@ -379,12 +653,7 @@ namespace GamesClub_PL
         {
             var confirm = MessageBox.Show("إيقاف جميع الجلسات؟", "تأكيد", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
-            if (confirm != DialogResult.Yes) return;
-
-            //await _server.BroadcastAsync(new NetworkMessage
-            //{
-            //    Command = NetCmd.Stop
-            //});
+            if (confirm != DialogResult.Yes) return;          
 
             // ✅ أرسل Stop لكل الأجهزة المتصلة
             foreach (var id in _server.GetConnectedStations())
@@ -406,6 +675,7 @@ namespace GamesClub_PL
             _uiTimer.Stop();
             _uiTimer.Dispose();
             _server.Dispose();
+            _current?.Dispose();
             base.OnFormClosed(e);
         }
 
