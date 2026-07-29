@@ -9,6 +9,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AntdUI" Version="2.4.2" />
+    <PackageReference Include="Krypton.Toolkit" Version="105.26.4.110" />
+    <PackageReference Include="SunnyUI" Version="3.9.7" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\GamesClub.Tests\GamesClub.Tests.csproj" />
     <ProjectReference Include="..\GamesClub_BeL\GamesClub_BeL.csproj" />
     <ProjectReference Include="..\GamesClub_PL\GamesClub_PL.csproj" />

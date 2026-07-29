@@ -143,7 +143,7 @@
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.GradientInactiveCaption;
+            BackColor = SystemColors.ControlDarkDark;
             Controls.Add(btnMessage);
             Controls.Add(btnUnlock);
             Controls.Add(btnLock);
@@ -156,7 +156,7 @@
             Font = new Font("Segoe UI", 12F);
             Margin = new Padding(4);
             Name = "ucStationCard";
-            Size = new Size(232, 361);
+            Size = new Size(238, 361);
             ResumeLayout(false);
             PerformLayout();
         }

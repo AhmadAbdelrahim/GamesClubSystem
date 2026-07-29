@@ -235,6 +235,9 @@ namespace GamesClub_PL
             return val; // نرجع الـ Label عشان نحدّث القيمة
         }
 
-     
+        private void uiPanel1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

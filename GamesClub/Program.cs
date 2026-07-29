@@ -1,6 +1,10 @@
 using GamesClub_PL;
 using System.Text;
 
+using System.Globalization;
+using System.Threading;
+
+
 namespace GamesClub
 {
     public static class Program
@@ -33,7 +37,15 @@ namespace GamesClub
             //Application.Run(new frmDashboard());
 
 
+            // ✅ الحل الجذري — قبل أي شيء
+            var culture = new CultureInfo("en-US"); // أو "ar-EG"
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
+
             using var mainForm = new frmDashboard();
+
+            //using var mainForm = new Form1();
+
             try { Application.Run(mainForm); }
             finally { mainForm.Dispose(); }
         }

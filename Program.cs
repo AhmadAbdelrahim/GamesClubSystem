@@ -1,8 +1,11 @@
 //using System.Text;
 
+using System.Globalization;
+using System.Threading;
+
 namespace GamesClub
 {
-    internal static class Program
+    static class Program
     {
         /// <summary>
         ///  The main entry point for the application.
@@ -30,10 +33,19 @@ namespace GamesClub
             //Application.Run(new Form1());
             //Application.Run(new frmLogin());
             //Application.Run(new frmDashboard());
-            
-            
-            using var mainForm = new frmDashboard();
-            try{ Application.Run(mainForm); }
+
+
+            // ✅ الحل الجذري — قبل أي شيء
+            var culture = new CultureInfo("en-US"); // أو "ar-EG"
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
+                      
+
+            //using var mainForm = new frmDashboard();
+
+            using var mainForm = new Form1();
+
+            try { Application.Run(mainForm); }
             finally { mainForm.Dispose(); }
         }
 

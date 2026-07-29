@@ -34,14 +34,13 @@ namespace GamesClub_PL
 
             _server = new clsNetworkServer(5555);
 
-            _uiTimer = new System.Windows.Forms.Timer{ Interval = 1000 };
+            _uiTimer = new System.Windows.Forms.Timer { Interval = 1000 };
 
             SetupServer();
             SetupUI();
 
-            //SetupForm();
+            //SetupForm();            
         }
-
 
         public void NavigateTo(enScreenType screen, object param = null)
         {
@@ -73,12 +72,6 @@ namespace GamesClub_PL
 
             // ✅ عنوان الصفحة
             lblPageTitle.Text = GetTitle(screen);
-
-
-
-
-
-
 
             /*
             // 1. تحديث أزرار الـ Sidebar 
@@ -113,7 +106,6 @@ namespace GamesClub_PL
 
             lblPageTitle.Text = GetTitle(screen);     
             */
-
         }
 
         // ✅ الرجوع للشاشة السابقة
@@ -143,7 +135,7 @@ namespace GamesClub_PL
 
             UpdateBackButton(previous);
             lblPageTitle.Text = GetTitle(previous);
-        }      
+        }
 
         // ══════════════════════════════
         // Factory — إنشاء الشاشات
@@ -621,7 +613,7 @@ namespace GamesClub_PL
         // ══════════════════════════════      
         private async Task SendToStation(string stationId, string command)
         {
-            await _server.SendAsync(stationId, new NetworkMessage{ Command = command, StationId = stationId });
+            await _server.SendAsync(stationId, new NetworkMessage { Command = command, StationId = stationId });
         }
 
         private async Task SendMessageTo(string stationId)
@@ -653,7 +645,7 @@ namespace GamesClub_PL
         {
             var confirm = MessageBox.Show("إيقاف جميع الجلسات؟", "تأكيد", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
-            if (confirm != DialogResult.Yes) return;          
+            if (confirm != DialogResult.Yes) return;
 
             // ✅ أرسل Stop لكل الأجهزة المتصلة
             foreach (var id in _server.GetConnectedStations())
@@ -678,6 +670,8 @@ namespace GamesClub_PL
             _current?.Dispose();
             base.OnFormClosed(e);
         }
+
+        
 
 
 
@@ -736,5 +730,7 @@ namespace GamesClub_PL
             }
         }
         */
+
+
     }
 }
