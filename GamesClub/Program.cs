@@ -1,5 +1,6 @@
-using GamesClub_PL;
+
 using System.Text;
+using System.Globalization;
 
 namespace GamesClub
 {
@@ -34,6 +35,9 @@ namespace GamesClub
 
 
             using var mainForm = new frmDashboard();
+
+            //using var mainForm = new Form1();
+
             try { Application.Run(mainForm); }
             finally { mainForm.Dispose(); }
         }

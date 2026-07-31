@@ -1,9 +1,7 @@
 <Solution>
-  <Project Path="GamesClub.Tests/GamesClub.Tests.csproj" />
   <Project Path="GamesClub/GamesClub.csproj" Id="70aac4a8-a736-4dd3-9f05-28099eda3227" />
   <Project Path="GamesClubClient/GamesClubClient.csproj" />
   <Project Path="GamesClubShared/GamesClubShared.csproj" />
   <Project Path="GamesClub_BeL/GamesClub_BeL.csproj" />
   <Project Path="GamesClub_DataAL/GamesClub_DataAL.csproj" />
-  <Project Path="GamesClub_PL/GamesClub_PL.csproj" />
 </Solution>

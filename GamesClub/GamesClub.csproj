@@ -9,9 +9,145 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\GamesClub.Tests\GamesClub.Tests.csproj" />
+    <PackageReference Include="AntdUI" Version="2.4.2" />
+    <PackageReference Include="Krypton.Toolkit" Version="105.26.4.110" />
+    <PackageReference Include="SunnyUI" Version="3.9.7" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\GamesClub_BeL\GamesClub_BeL.csproj" />
-    <ProjectReference Include="..\GamesClub_PL\GamesClub_PL.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Forms\Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmAddMember.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmFirstSetup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmGamesClub.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmLockScreen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmMemberDetail.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmPrintPreview.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmRentDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmReports.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmResetPassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmStationClient.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmUsers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmViewDB.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\frmWaitingQueue.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Update="UserControls\RoundButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="UserControls\SmoothNavButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="UserControls\ctrl8Pool.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserControls\ctrlBaseDesign.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserControls\ctrlBaseGame.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="UserControls\ctrlPlayStation.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserControls\uc8Pool.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserControls\ucBaseScreen.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserControls\ucControlPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserControls\ucGames.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserControls\ucMembers.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserControls\ucPlayRoom.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserControls\ucPlayRooms.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserControls\ucReports.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserControls\ucSettings.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserControls\ucStationCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.Development.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="appsettings.Production.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Properties\Settings.settings">
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+      <Generator>SettingsSingleFileGenerator</Generator>
+    </None>
   </ItemGroup>
 
 </Project>
