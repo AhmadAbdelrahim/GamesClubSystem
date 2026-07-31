@@ -1,4 +1,5 @@
-﻿using GamesClub_PL.Properties;
+﻿
+using GamesClub.Properties;
 
 namespace GamesClub
 {
@@ -192,7 +193,7 @@ namespace GamesClub
             btnBack.FlatStyle = FlatStyle.Flat;
             btnBack.Font = new Font("Segoe UI", 10F);
             btnBack.ForeColor = Color.White;
-            btnBack.Image = Resources.Arrow_big_right_24;
+            btnBack.Image = Resources.Arrow_big_right_241;
             btnBack.Location = new Point(1058, 3);
             btnBack.Name = "btnBack";
             btnBack.Size = new Size(26, 54);
@@ -754,7 +755,7 @@ namespace GamesClub
             btnNav_Rooms.FlatStyle = FlatStyle.Flat;
             btnNav_Rooms.Font = new Font("Segoe UI", 10F);
             btnNav_Rooms.ForeColor = Color.FromArgb(139, 148, 158);
-            btnNav_Rooms.Image = Resources.start_32;
+            btnNav_Rooms.Image = Resources.GamesRoom3_32;
             btnNav_Rooms.ImageAlign = ContentAlignment.MiddleLeft;
             btnNav_Rooms.Location = new Point(3, 3);
             btnNav_Rooms.Name = "btnNav_Rooms";

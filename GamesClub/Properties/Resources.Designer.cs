@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace GamesClub_PL.Properties {
+namespace GamesClub.Properties {
     using System;
     
     
@@ -39,7 +39,7 @@ namespace GamesClub_PL.Properties {
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("GamesClub_PL.Properties.Resources", typeof(Resources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("GamesClub.Properties.Resources", typeof(Resources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
@@ -76,6 +76,16 @@ namespace GamesClub_PL.Properties {
         internal static System.Drawing.Bitmap Arrow_big_right_24 {
             get {
                 object obj = ResourceManager.GetObject("Arrow-big-right_24", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Arrow_big_right_241 {
+            get {
+                object obj = ResourceManager.GetObject("Arrow-big-right_241", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -239,7 +249,19 @@ namespace GamesClub_PL.Properties {
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap GamesRoom3_32
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("GamesRoom3_32", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>

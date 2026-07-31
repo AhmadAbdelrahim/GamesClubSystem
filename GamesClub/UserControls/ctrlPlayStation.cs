@@ -1,14 +1,7 @@
 ﻿// الجزء الأول من الملف - إضافة ToolboxBitmap
-using System;
-using System.Collections.Generic;
+using GamesClub.Properties;
 using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using GamesClubShared;
-using GamesClub_PL.Properties;
-using GamesClub_PL;
 
 
 namespace GamesClub

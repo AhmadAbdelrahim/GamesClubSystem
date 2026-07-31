@@ -1,6 +1,5 @@
-﻿//using GamesClub_PL.Properties;
-
-using GamesClub_PL.Properties;
+﻿
+using GamesClub.Properties;
 
 namespace GamesClub
 {

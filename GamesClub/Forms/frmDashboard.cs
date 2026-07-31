@@ -373,13 +373,9 @@ namespace GamesClub
 
             if (confirm != DialogResult.Yes) return;
 
-            _server.BroadcastAsync(new NetworkMessage
-            {
-                Command = "SERVER_CLOSING",
-                Data = "Manager logged out"
-            }).Wait();
+            _server.BroadcastAsync(new NetworkMessage{Command = "SERVER_CLOSING", Data = "Manager logged out"}).Wait();
 
-            Application.Restart();
+            Application.Exit();
         }
 
         // ══════════════════════════════

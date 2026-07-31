@@ -1,6 +1,5 @@
 ﻿
-using GamesClub_PL.Properties;
-using GamesClub_PL;
+using GamesClub.Properties;
 using GamesClubShared;
 using System.ComponentModel;
 using System.Data;
