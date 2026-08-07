@@ -93,7 +93,7 @@ namespace GamesClub
                 ShowSessionSummary(SecondsToText(_seconds), fees); // ← من ctrlBaseGame
 
                 // ✅ إنشاء الـ EventArgs وإطلاق الحدث
-                RaiseOnSessionComplete(new SessionCompletedEventArgs(SecondsToText(_seconds), _seconds, _hourlyRate, fees, _tablePlayer,  _tableTitle, GameType, _sessionDate));           // ← من ctrlBaseGame
+                RaiseOnSessionComplete(new SessionCompletedEventArgs(_tableTitle, _tablePlayer, GameType, _seconds, SecondsToText(_seconds), _hourlyRate, fees, _sessionDate));           // ← من ctrlBaseGame
 
 
                 // ✅ أعد التهيئة قبل Print
@@ -195,7 +195,7 @@ namespace GamesClub
 
             dt.Rows.Add(GameType, _tableTitle, _tablePlayer, timeText, $"{_hourlyRate:F2} EGP", $"{fees:F2} EGP", _sessionDate.ToString("dd/MM/yyyy HH:mm"));
 
-            using var printer = new clsGenericPrinter(dt, $"{icon} {GameType} - {_tableTitle}")
+            using var printer = new GenericPrinter(dt, $"{icon} {GameType} - {_tableTitle}")
             {
                 HeaderBackColor = Color.DarkGreen,
                 ShowPageNumbers = false,

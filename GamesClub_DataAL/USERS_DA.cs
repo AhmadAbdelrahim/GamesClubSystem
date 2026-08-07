@@ -46,12 +46,12 @@ namespace GamesClub_DataAL
                 cmd.ExecuteNonQuery();
 
                 transaction.Commit();
-                clsLogger.Log("✅ Users table initialized successfully");
+                Logger.Log("✅ Users table initialized successfully");
             }
             catch (Exception ex)
             {
                 transaction.Rollback();
-                clsLogger.Log($"❌ Error initializing users table: {ex.Message}");
+                Logger.Log($"❌ Error initializing users table: {ex.Message}");
                 throw;
             }
         }
@@ -96,7 +96,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ GetUserById({userId}): {ex.Message}");
+                Logger.Log($"❌ GetUserById({userId}): {ex.Message}");
                 return null;
             }
         }
@@ -131,7 +131,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error getting User by ID: {ex.Message}");
+                Logger.Log($"❌ Error getting User by ID: {ex.Message}");
                 IsFound = false;
             }
             return IsFound;
@@ -162,7 +162,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error getting User by username: {ex.Message}");
+                Logger.Log($"❌ Error getting User by username: {ex.Message}");
                 return null;
             }
         }
@@ -197,7 +197,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error getting User by username: {ex.Message}");
+                Logger.Log($"❌ Error getting User by username: {ex.Message}");
                 IsFound = false;
             }
             return IsFound;
@@ -247,7 +247,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error getting User by username: {ex.Message}");
+                Logger.Log($"❌ Error getting User by username: {ex.Message}");
                 return -1;
             }
         }
@@ -289,7 +289,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error getting User by username: {ex.Message}");
+                Logger.Log($"❌ Error getting User by username: {ex.Message}");
                 return false;
             }
         }
@@ -334,7 +334,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error updating player: {ex.Message}");
+                Logger.Log($"❌ Error updating player: {ex.Message}");
                 return false;
             }
         }
@@ -351,7 +351,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ DeleteUser({UserID}): {ex.Message}");
+                Logger.Log($"❌ DeleteUser({UserID}): {ex.Message}");
                 return false;
             }
         }
@@ -391,7 +391,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error getting all Users: {ex.Message}");
+                Logger.Log($"❌ Error getting all Users: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -415,7 +415,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error checking if user exists: {ex.Message}");
+                Logger.Log($"❌ Error checking if user exists: {ex.Message}");
                 return false;
             }
         }
@@ -435,7 +435,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error checking if user exists: {ex.Message}");
+                Logger.Log($"❌ Error checking if user exists: {ex.Message}");
                 return false;
             }
         }
@@ -504,7 +504,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error getting all users: {ex.Message}");
+                Logger.Log($"❌ Error getting all users: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -531,7 +531,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error getting all users: {ex.Message}");
+                Logger.Log($"❌ Error getting all users: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -591,7 +591,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ ExecScalarBool: {ex.Message}");
+                Logger.Log($"❌ ExecScalarBool: {ex.Message}");
                 return false;
             }
         }

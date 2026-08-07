@@ -1,18 +1,23 @@
 ﻿
+using GamesClubShared;
+using GamesClub_BeL;
+using Timer = System.Windows.Forms.Timer;
+
 namespace GamesClub
 {
     public partial class ucPlayRoom : UserControl
     {
-       
-
-
         // ✅ Events للـ Dashboard
         public event Action OnBackRequested;
+        
         public event Action<string, SessionCompletedEventArgs> OnGameEnded;
 
         private readonly string _roomId;
-        private readonly System.Windows.Forms.Timer _timer = new() { Interval = 1000 };
+        
+        private readonly Timer _timer = new() { Interval = 1000 };
+        
         private int _seconds = 0;
+        
         private bool _isRunning = false;
 
         public ucPlayRoom(string roomId)
@@ -100,5 +105,46 @@ namespace GamesClub
 
         private void btnSend_Click(object sender, EventArgs e) => OnSendMessage?.Invoke(RoomId, txtbMessage.Text.Trim());
 
+
+        public void UpdateLiveState(RoomState room)
+        {
+            if (room.StationId != _roomId) return;
+
+            if (room.IsOnline)
+                SetOnline();
+            else
+                SetOffline();
+
+            if (room.IsSessionEnded)
+                SetSessionEnded();
+
+            SetGameType(room.GameType);
+        }
+
+        private void SetOnline()
+        {
+            lblStatus.Text = "⚪ خامل";
+            lblStatus.ForeColor = Color.Gray;
+            this.BackColor = Color.FromArgb(22, 34, 56);
+        }
+
+        private void SetOffline()
+        {
+            lblStatus.Text = "🔴 غير متصل";
+            lblStatus.ForeColor = Color.OrangeRed;
+            this.BackColor = Color.FromArgb(50, 50, 50);
+        }
+
+        private void SetSessionEnded()
+        {
+            lblStatus.Text = "✅ منته";
+            lblStatus.ForeColor = Color.FromArgb(192, 221, 122);
+            this.BackColor = Color.FromArgb(22, 34, 56);
+        }
+
+        private void SetGameType(string gameType)
+        {
+            lblGameType.Text = gameType;
+        }
     }
 }

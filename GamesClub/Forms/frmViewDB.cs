@@ -18,7 +18,7 @@ namespace GamesClub
         // ══════════════════════════════
         // #region Fields
         // ══════════════════════════════
-        private readonly clsDatabaseHelper _db = clsDatabaseHelper.Instance;
+        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
 
         // ══════════════════════════════
         // #region Constructor
@@ -26,12 +26,12 @@ namespace GamesClub
         public frmViewDB()
         {
             InitializeComponent();
-            clsUtilities.SetupGrid(dgvSessions);
+            Utilities.SetupGrid(dgvSessions);
 
-            clsTheme.ApplyGridTheme(dgvSessions, clsTheme.Dark.HeaderBg);
+            Theme.ApplyGridTheme(dgvSessions, Theme.Dark.HeaderBg);
 
             // أخفِ زر حذف للـ Cashier
-            btnDelete.Enabled = clsUserModel.Current?.IsAdmin ?? false;
+            btnDelete.Enabled = UserModel.Current?.IsAdmin ?? false;
 
             //clsTheme.StyleButton(btnFilter, clsTheme.Buttons.Success);
 
@@ -108,7 +108,7 @@ namespace GamesClub
             }
 
             // clsGenericPrinter فقط — لا كنترولز إضافية
-            using var printer = new clsGenericPrinter(data, "جلسات نادي البلياردو")
+            using var printer = new GenericPrinter(data, "جلسات نادي البلياردو")
             {
                 HeaderBackColor = Color.DarkBlue,
                 RowOddColor = Color.FromArgb(230, 242, 255),
@@ -150,11 +150,11 @@ namespace GamesClub
         private void btnExport_Click(object sender, EventArgs e)
         {
             var data = _db.GetRecentSessions(1000);
-            clsExcelExporter.ExportToCsv(data, "Pool_Club_Sessions");
+            ExcelExporter.ExportToCsv(data, "Pool_Club_Sessions");
         }
 
         // نسخ احتياطي
         private void btnBackup_Click(object sender, EventArgs e)
-          => clsBackupManager.BackupNow();
+          => BackupManager.BackupNow();
     }
 }

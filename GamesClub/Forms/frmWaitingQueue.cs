@@ -13,12 +13,12 @@ namespace GamesClub
 
     public partial class frmWaitingQueue : Form
     {
-        private readonly clsDatabaseHelper _db = clsDatabaseHelper.Instance;
+        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
         public frmWaitingQueue()
         {
             InitializeComponent();
             _db.InitQueueDatabase();
-            clsUtilities.SetupGrid(dgvQueue);
+            Utilities.SetupGrid(dgvQueue);
             LoadQueue();
         }
     

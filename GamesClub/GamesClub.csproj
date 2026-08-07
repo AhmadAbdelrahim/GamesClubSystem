@@ -15,6 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\GamesClubShared\GamesClubShared.csproj" />
     <ProjectReference Include="..\GamesClub_BeL\GamesClub_BeL.csproj" />
   </ItemGroup>
 

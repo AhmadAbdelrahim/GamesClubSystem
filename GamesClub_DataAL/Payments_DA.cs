@@ -49,12 +49,12 @@ namespace GamesClub_DataAL
                 cmd.ExecuteNonQuery();
 
                 transaction.Commit();
-                clsLogger.Log("✅ Payments table initialized successfully");
+                Logger.Log("✅ Payments table initialized successfully");
             }
             catch (Exception ex)
             {
                 transaction.Rollback();
-                clsLogger.Log($"❌ Error initializing payments table: {ex.Message}");
+                Logger.Log($"❌ Error initializing payments table: {ex.Message}");
                 throw;
             }
         }

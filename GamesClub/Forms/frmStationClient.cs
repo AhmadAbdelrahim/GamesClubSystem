@@ -1,5 +1,6 @@
 ﻿
 using System.Configuration;
+using GamesClubShared;
 
 
 namespace GamesClub
@@ -9,14 +10,14 @@ namespace GamesClub
         // ══════════════════════════════
         // Fields
         // ══════════════════════════════
-        private clsNetworkClient? _network;
+        private NetworkClient? _network;
         private frmLockScreen? _lockScreen;
 
         // ✅ الإعدادات من App.config      
-        private readonly string _serverIp = ConfigurationManager.AppSettings["ServerIP"] ?? "127.0.0.1";
-        private readonly string _stationId = ConfigurationManager.AppSettings["StationId"] ?? "Table1";
-        private readonly string _gameType = ConfigurationManager.AppSettings["GameType"] ?? "بلياردو";
-        private readonly int _serverPort = int.TryParse(ConfigurationManager.AppSettings["ServerPort"], out int p) ? p : 5555;
+        private readonly string _serverIp = System.Configuration.ConfigurationManager.AppSettings["ServerIP"] ?? "127.0.0.1";
+        private readonly string _stationId = System.Configuration.ConfigurationManager.AppSettings["StationId"] ?? "Table1";
+        private readonly string _gameType = System.Configuration.ConfigurationManager.AppSettings["GameType"] ?? "بلياردو";
+        private readonly int _serverPort = int.TryParse(System.Configuration.ConfigurationManager.AppSettings["ServerPort"], out int p) ? p : 5555;
 
         // ✅ المرجع للكنترول الفعلي
         private ctrlBaseGame? _gameControl;
@@ -79,7 +80,7 @@ namespace GamesClub
 
         private async Task ConnectToServerAsync()
         {
-            _network = new clsNetworkClient(_serverIp, _stationId, _gameType, _serverPort);
+            _network = new NetworkClient(_serverIp, _stationId, _gameType, _serverPort);
 
             // ✅ استقبال أوامر من المدير
             _network.OnCommandReceived += ExecuteServerCommand;

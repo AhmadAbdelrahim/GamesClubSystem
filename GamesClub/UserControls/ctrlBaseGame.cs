@@ -1,6 +1,7 @@
 ﻿
 using System.ComponentModel;
 using System.Media;
+using GamesClubShared;
 
 namespace GamesClub
 {
@@ -159,10 +160,9 @@ namespace GamesClub
 
             ShowSessionSummary(time, fees);
 
-            RaiseOnSessionComplete(new SessionCompletedEventArgs(
-                time, _seconds, _hourlyRate, fees,
-                _tablePlayer, _tableTitle,
-                GameType, _sessionDate));
+            RaiseOnSessionComplete(new SessionCompletedEventArgs(_tableTitle, _tablePlayer, GameType, _seconds, time, _hourlyRate, fees, _sessionDate));
+
+            
 
             // ✅ الطباعة عبر virtual
             OnPrintRequested(time, fees);

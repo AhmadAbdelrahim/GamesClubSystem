@@ -57,12 +57,12 @@ namespace GamesClub_DataAL
                 cmd.ExecuteNonQuery();
 
                 transaction.Commit();
-                clsLogger.Log("✅ Players table initialized successfully");
+                Logger.Log("✅ Players table initialized successfully");
             }
             catch (Exception ex)
             {
                 transaction.Rollback();
-                clsLogger.Log($"❌ Error initializing players table: {ex.Message}");
+                Logger.Log($"❌ Error initializing players table: {ex.Message}");
                 throw;
             }
         }
@@ -98,7 +98,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ GetPlayerById({playerId}): {ex.Message}");
+                Logger.Log($"❌ GetPlayerById({playerId}): {ex.Message}");
                 return null;
             }
         }        
@@ -134,7 +134,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error getting player by ID: {ex.Message}");
+                Logger.Log($"❌ Error getting player by ID: {ex.Message}");
                 IsFound = false;
             }
             return IsFound;
@@ -166,7 +166,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ GetPlayerByName: {ex.Message}");
+                Logger.Log($"❌ GetPlayerByName: {ex.Message}");
                 return null;
             }
         }
@@ -202,7 +202,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error getting player by name: {ex.Message}");
+                Logger.Log($"❌ Error getting player by name: {ex.Message}");
                 IsFound = false;
             }
             return IsFound;
@@ -253,7 +253,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error adding player: {ex.Message}");
+                Logger.Log($"❌ Error adding player: {ex.Message}");
                 return -1;
             }
         }
@@ -310,7 +310,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ AddPlayer: {ex.Message}");
+                Logger.Log($"❌ AddPlayer: {ex.Message}");
                 return -1;
             }
         }
@@ -353,7 +353,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ UpdatePlayer({player.PlayerId}): {ex.Message}");
+                Logger.Log($"❌ UpdatePlayer({player.PlayerId}): {ex.Message}");
                 return false;
             }
         }
@@ -400,7 +400,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error updating player: {ex.Message}");
+                Logger.Log($"❌ Error updating player: {ex.Message}");
                 return false;
             }
         }
@@ -430,7 +430,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ DeactivatePlayer({playerId}): {ex.Message}");
+                Logger.Log($"❌ DeactivatePlayer({playerId}): {ex.Message}");
                 return false;
             }
         }
@@ -452,7 +452,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ DeletePlayer({PlayerId}): {ex.Message}");
+                Logger.Log($"❌ DeletePlayer({PlayerId}): {ex.Message}");
                 return false;
             }
         }
@@ -479,7 +479,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ GetAllPlayers: {ex.Message}");
+                Logger.Log($"❌ GetAllPlayers: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -522,7 +522,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error getting all players: {ex.Message}");
+                Logger.Log($"❌ Error getting all players: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -565,7 +565,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error getting all players: {ex.Message}");
+                Logger.Log($"❌ Error getting all players: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -590,12 +590,12 @@ namespace GamesClub_DataAL
             }
             catch (OperationCanceledException)
             {
-                clsLogger.Log("⚠️ GetAllPlayersAsync: cancelled");
+                Logger.Log("⚠️ GetAllPlayersAsync: cancelled");
                 return new DataTable();
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ GetAllPlayersAsync: {ex.Message}");
+                Logger.Log($"❌ GetAllPlayersAsync: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -632,7 +632,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error checking if player exists: {ex.Message}");
+                Logger.Log($"❌ Error checking if player exists: {ex.Message}");
                 return false;
             }
         }
@@ -652,7 +652,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error checking if player exists: {ex.Message}");
+                Logger.Log($"❌ Error checking if player exists: {ex.Message}");
                 return false;
             }
         }
@@ -726,7 +726,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ ExecScalarBool: {ex.Message}");
+                Logger.Log($"❌ ExecScalarBool: {ex.Message}");
                 return false;
             }
         }

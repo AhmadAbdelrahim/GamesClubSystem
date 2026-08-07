@@ -1,6 +1,7 @@
 ﻿
 using System.ComponentModel;
 using System.Runtime.Versioning;
+using GamesClubShared;
 
 namespace GamesClub
 {
@@ -9,7 +10,7 @@ namespace GamesClub
     [DesignerCategory("UserControl")]
     public partial class ucReports : UserControl
     {
-        private readonly clsDatabaseHelper _db = clsDatabaseHelper.Instance;
+        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
 
 
 

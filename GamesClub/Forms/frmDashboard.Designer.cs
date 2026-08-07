@@ -173,7 +173,7 @@ namespace GamesClub
             lblPageTitle.Dock = DockStyle.Left;
             lblPageTitle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             lblPageTitle.ForeColor = Color.White;
-            lblPageTitle.Location = new Point(969, 0);
+            lblPageTitle.Location = new Point(966, 0);
             lblPageTitle.Margin = new Padding(0);
             lblPageTitle.Name = "lblPageTitle";
             lblPageTitle.Size = new Size(86, 60);
@@ -186,7 +186,7 @@ namespace GamesClub
             btnBack.AutoSize = true;
             btnBack.BackColor = Color.Transparent;
             btnBack.Cursor = Cursors.Hand;
-            btnBack.Dock = DockStyle.Top;
+            btnBack.Dock = DockStyle.Fill;
             btnBack.FlatAppearance.BorderColor = Color.FromArgb(48, 54, 61);
             btnBack.FlatAppearance.BorderSize = 0;
             btnBack.FlatAppearance.MouseOverBackColor = Color.FromArgb(33, 38, 45);
@@ -194,9 +194,9 @@ namespace GamesClub
             btnBack.Font = new Font("Segoe UI", 10F);
             btnBack.ForeColor = Color.White;
             btnBack.Image = Resources.Arrow_big_right_241;
-            btnBack.Location = new Point(1058, 3);
+            btnBack.Location = new Point(1055, 3);
             btnBack.Name = "btnBack";
-            btnBack.Size = new Size(26, 54);
+            btnBack.Size = new Size(29, 54);
             btnBack.TabIndex = 3;
             btnBack.UseVisualStyleBackColor = false;
             btnBack.Visible = false;
@@ -205,6 +205,7 @@ namespace GamesClub
             // 
             tmrClock.Enabled = true;
             tmrClock.Interval = 1000;
+            tmrClock.Tick += tmrClock_Tick;
             // 
             // uiTableLayoutPanel1
             // 
@@ -243,8 +244,8 @@ namespace GamesClub
             // uiTableLayoutPanel5
             // 
             uiTableLayoutPanel5.ColumnCount = 3;
-            uiTableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 6.15384626F));
-            uiTableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 93.84615F));
+            uiTableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 6.730769F));
+            uiTableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 93.26923F));
             uiTableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 567F));
             uiTableLayoutPanel5.Controls.Add(btnBack, 0, 0);
             uiTableLayoutPanel5.Controls.Add(lblPageTitle, 1, 0);
@@ -262,9 +263,9 @@ namespace GamesClub
             // uiTableLayoutPanel6
             // 
             uiTableLayoutPanel6.ColumnCount = 3;
-            uiTableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 96.03729F));
-            uiTableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 3.962704F));
-            uiTableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 137F));
+            uiTableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 95.2646255F));
+            uiTableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 4.735376F));
+            uiTableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 207F));
             uiTableLayoutPanel6.Controls.Add(pnlUserDot, 1, 1);
             uiTableLayoutPanel6.Controls.Add(lblUserName, 2, 1);
             uiTableLayoutPanel6.Controls.Add(lblClock, 2, 2);
@@ -284,7 +285,7 @@ namespace GamesClub
             // 
             pnlUserDot.BackColor = Color.FromArgb(63, 185, 80);
             pnlUserDot.Dock = DockStyle.Top;
-            pnlUserDot.Location = new Point(142, 23);
+            pnlUserDot.Location = new Point(212, 23);
             pnlUserDot.Margin = new Padding(4);
             pnlUserDot.Name = "pnlUserDot";
             pnlUserDot.Size = new Size(9, 11);
@@ -299,7 +300,7 @@ namespace GamesClub
             lblUserName.Location = new Point(0, 19);
             lblUserName.Margin = new Padding(0);
             lblUserName.Name = "lblUserName";
-            lblUserName.Size = new Size(138, 19);
+            lblUserName.Size = new Size(208, 19);
             lblUserName.TabIndex = 48;
             lblUserName.Text = "admin";
             lblUserName.TextAlign = ContentAlignment.MiddleLeft;
@@ -314,7 +315,7 @@ namespace GamesClub
             lblClock.Location = new Point(0, 38);
             lblClock.Margin = new Padding(0);
             lblClock.Name = "lblClock";
-            lblClock.Size = new Size(138, 17);
+            lblClock.Size = new Size(208, 17);
             lblClock.TabIndex = 49;
             lblClock.Text = "10:10:03 ص";
             lblClock.TextAlign = ContentAlignment.MiddleLeft;
@@ -464,9 +465,10 @@ namespace GamesClub
             btnNav_Dashboard.BackColor = Color.Transparent;
             btnNav_Dashboard.Cursor = Cursors.Hand;
             btnNav_Dashboard.Dock = DockStyle.Top;
+            btnNav_Dashboard.FlatAppearance.BorderColor = Color.FromArgb(0, 5, 20);
             btnNav_Dashboard.FlatAppearance.BorderSize = 0;
-            btnNav_Dashboard.FlatAppearance.MouseDownBackColor = Color.FromArgb(13, 17, 23);
-            btnNav_Dashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(13, 17, 23);
+            btnNav_Dashboard.FlatAppearance.MouseDownBackColor = Color.FromArgb(0, 5, 20);
+            btnNav_Dashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 5, 20);
             btnNav_Dashboard.FlatStyle = FlatStyle.Flat;
             btnNav_Dashboard.Font = new Font("Segoe UI", 10F);
             btnNav_Dashboard.ForeColor = Color.FromArgb(139, 148, 158);
@@ -502,15 +504,16 @@ namespace GamesClub
             // 
             // pnlIndicator_Logout
             // 
-            pnlIndicator_Logout.BackColor = Color.FromArgb(56, 139, 253);
+            pnlIndicator_Logout.BackColor = Color.Red;
             pnlIndicator_Logout.Dock = DockStyle.Top;
-            pnlIndicator_Logout.FillColor = Color.FromArgb(56, 139, 253);
+            pnlIndicator_Logout.FillColor = Color.Red;
             pnlIndicator_Logout.Font = new Font("Microsoft Sans Serif", 12F);
             pnlIndicator_Logout.Location = new Point(174, 5);
             pnlIndicator_Logout.Margin = new Padding(4, 5, 4, 5);
             pnlIndicator_Logout.MinimumSize = new Size(1, 1);
             pnlIndicator_Logout.Name = "pnlIndicator_Logout";
             pnlIndicator_Logout.Radius = 1;
+            pnlIndicator_Logout.RectColor = Color.Red;
             pnlIndicator_Logout.Size = new Size(2, 28);
             pnlIndicator_Logout.TabIndex = 5;
             pnlIndicator_Logout.Text = null;
@@ -522,11 +525,11 @@ namespace GamesClub
             btnNav_Logout.Cursor = Cursors.Hand;
             btnNav_Logout.Dock = DockStyle.Top;
             btnNav_Logout.FlatAppearance.BorderSize = 0;
-            btnNav_Logout.FlatAppearance.MouseDownBackColor = Color.FromArgb(13, 17, 23);
-            btnNav_Logout.FlatAppearance.MouseOverBackColor = Color.DarkRed;
+            btnNav_Logout.FlatAppearance.MouseDownBackColor = Color.FromArgb(80, 0, 3);
+            btnNav_Logout.FlatAppearance.MouseOverBackColor = Color.FromArgb(50, 0, 3);
             btnNav_Logout.FlatStyle = FlatStyle.Flat;
             btnNav_Logout.Font = new Font("Segoe UI", 10F);
-            btnNav_Logout.ForeColor = Color.Salmon;
+            btnNav_Logout.ForeColor = Color.Red;
             btnNav_Logout.Image = Resources.Logout2_32;
             btnNav_Logout.ImageAlign = ContentAlignment.MiddleLeft;
             btnNav_Logout.Location = new Point(3, 3);
@@ -578,9 +581,10 @@ namespace GamesClub
             btnNav_Settings.BackColor = Color.Transparent;
             btnNav_Settings.Cursor = Cursors.Hand;
             btnNav_Settings.Dock = DockStyle.Top;
+            btnNav_Settings.FlatAppearance.BorderColor = Color.FromArgb(0, 5, 20);
             btnNav_Settings.FlatAppearance.BorderSize = 0;
-            btnNav_Settings.FlatAppearance.MouseDownBackColor = Color.FromArgb(13, 17, 23);
-            btnNav_Settings.FlatAppearance.MouseOverBackColor = Color.FromArgb(13, 17, 23);
+            btnNav_Settings.FlatAppearance.MouseDownBackColor = Color.FromArgb(0, 5, 20);
+            btnNav_Settings.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 5, 20);
             btnNav_Settings.FlatStyle = FlatStyle.Flat;
             btnNav_Settings.Font = new Font("Segoe UI", 10F);
             btnNav_Settings.ForeColor = Color.FromArgb(139, 148, 158);
@@ -635,9 +639,10 @@ namespace GamesClub
             btnNav_Reports.BackColor = Color.Transparent;
             btnNav_Reports.Cursor = Cursors.Hand;
             btnNav_Reports.Dock = DockStyle.Top;
+            btnNav_Reports.FlatAppearance.BorderColor = Color.FromArgb(0, 5, 20);
             btnNav_Reports.FlatAppearance.BorderSize = 0;
-            btnNav_Reports.FlatAppearance.MouseDownBackColor = Color.FromArgb(13, 17, 23);
-            btnNav_Reports.FlatAppearance.MouseOverBackColor = Color.FromArgb(13, 17, 23);
+            btnNav_Reports.FlatAppearance.MouseDownBackColor = Color.FromArgb(0, 5, 20);
+            btnNav_Reports.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 5, 20);
             btnNav_Reports.FlatStyle = FlatStyle.Flat;
             btnNav_Reports.Font = new Font("Segoe UI", 10F);
             btnNav_Reports.ForeColor = Color.FromArgb(139, 148, 158);
@@ -692,9 +697,10 @@ namespace GamesClub
             btnNav_Members.BackColor = Color.Transparent;
             btnNav_Members.Cursor = Cursors.Hand;
             btnNav_Members.Dock = DockStyle.Top;
+            btnNav_Members.FlatAppearance.BorderColor = Color.FromArgb(0, 5, 20);
             btnNav_Members.FlatAppearance.BorderSize = 0;
-            btnNav_Members.FlatAppearance.MouseDownBackColor = Color.FromArgb(13, 17, 23);
-            btnNav_Members.FlatAppearance.MouseOverBackColor = Color.FromArgb(13, 17, 23);
+            btnNav_Members.FlatAppearance.MouseDownBackColor = Color.FromArgb(0, 5, 20);
+            btnNav_Members.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 5, 20);
             btnNav_Members.FlatStyle = FlatStyle.Flat;
             btnNav_Members.Font = new Font("Segoe UI", 10F);
             btnNav_Members.ForeColor = Color.FromArgb(139, 148, 158);
@@ -749,9 +755,10 @@ namespace GamesClub
             btnNav_Rooms.BackColor = Color.Transparent;
             btnNav_Rooms.Cursor = Cursors.Hand;
             btnNav_Rooms.Dock = DockStyle.Top;
+            btnNav_Rooms.FlatAppearance.BorderColor = Color.FromArgb(0, 5, 20);
             btnNav_Rooms.FlatAppearance.BorderSize = 0;
-            btnNav_Rooms.FlatAppearance.MouseDownBackColor = Color.FromArgb(13, 17, 23);
-            btnNav_Rooms.FlatAppearance.MouseOverBackColor = Color.FromArgb(13, 17, 23);
+            btnNav_Rooms.FlatAppearance.MouseDownBackColor = Color.FromArgb(0, 5, 20);
+            btnNav_Rooms.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 5, 20);
             btnNav_Rooms.FlatStyle = FlatStyle.Flat;
             btnNav_Rooms.Font = new Font("Segoe UI", 10F);
             btnNav_Rooms.ForeColor = Color.FromArgb(139, 148, 158);
@@ -806,9 +813,10 @@ namespace GamesClub
             btnNav_Games.BackColor = Color.Transparent;
             btnNav_Games.Cursor = Cursors.Hand;
             btnNav_Games.Dock = DockStyle.Top;
+            btnNav_Games.FlatAppearance.BorderColor = Color.FromArgb(0, 5, 20);
             btnNav_Games.FlatAppearance.BorderSize = 0;
-            btnNav_Games.FlatAppearance.MouseDownBackColor = Color.FromArgb(13, 17, 23);
-            btnNav_Games.FlatAppearance.MouseOverBackColor = Color.FromArgb(13, 17, 23);
+            btnNav_Games.FlatAppearance.MouseDownBackColor = Color.FromArgb(0, 5, 20);
+            btnNav_Games.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 5, 20);
             btnNav_Games.FlatStyle = FlatStyle.Flat;
             btnNav_Games.Font = new Font("Segoe UI", 10F);
             btnNav_Games.ForeColor = Color.FromArgb(139, 148, 158);

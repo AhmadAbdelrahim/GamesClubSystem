@@ -11,20 +11,20 @@ namespace GamesClub
 {
     public partial class frmUsers : Form
     {
-        private readonly clsDatabaseHelper _db = clsDatabaseHelper.Instance;
+        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
 
         public frmUsers()
         {
             InitializeComponent();
 
             // Admin فقط يقدر يفتح هذا الفورم
-            if (!clsUserModel.Current.IsAdmin)
+            if (!UserModel.Current.IsAdmin)
             {
                 MessageBox.Show("Access Denied! Admins only.", "Unauthorized", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 this.Load += (s, e) => Close();
                 return;
             }
-            clsUtilities.SetupGrid(dgvUsers);
+            Utilities.SetupGrid(dgvUsers);
             LoadUsers();
         }
      

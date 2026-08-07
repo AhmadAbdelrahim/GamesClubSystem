@@ -1,4 +1,7 @@
 ﻿
+using GamesClubShared;
+using GamesClub_BeL;
+
 namespace GamesClub
 {
     public partial class ucStationCard : UserControl
@@ -18,11 +21,23 @@ namespace GamesClub
         private bool _isRunning;
         private int _localSeconds; // عداد محلي
 
+        // ══════════════════════════════
+        // Properties
+        // ══════════════════════════════
+        // خاصية للقراءة فقط تعكس حالة التشغيل
+        public bool IsRunning => _isRunning;
+
+        // ══════════════════════════════
+        // Constructor
+        // ══════════════════════════════
         public ucStationCard()
         {
             InitializeComponent();            
         }
 
+        // ══════════════════════════════
+        // default constructor with parameter
+        // ══════════════════════════════
         public ucStationCard(string stationId)
         {
             InitializeComponent();
@@ -34,16 +49,16 @@ namespace GamesClub
         // ══════════════════════════════
         // تحديث الحالة من الشبكة
         // ══════════════════════════════
-        public void UpdateStatus(bool isRunning, int seconds, string player, string gameType)
+        public void UpdateStatus(NetworkMessage msg)
         {
-            _isRunning = isRunning;
-            _localSeconds = seconds;
+            _isRunning = msg.IsRunning;
+            _localSeconds = msg.Seconds;
 
-            lblGameType.Text = gameType;
-            lblPlayer.Text = string.IsNullOrEmpty(player) ? "—" : player;
-            lblTime.Text = TimeSpan.FromSeconds(seconds).ToString(@"hh\:mm\:ss");
+            lblGameType.Text = msg.GameType;
+            lblPlayer.Text = string.IsNullOrEmpty(msg.PlayerName) ? "—" : msg.PlayerName;
+            lblTime.Text = TimeSpan.FromSeconds(msg.Seconds).ToString(@"hh\:mm\:ss");
 
-            if (isRunning)
+            if (msg.IsRunning)
             {
                 lblStatus.Text = "🟢 تشغيل";
                 lblStatus.ForeColor = Color.LimeGreen;
@@ -55,7 +70,7 @@ namespace GamesClub
                 lblStatus.ForeColor = Color.Gray;
                 this.BackColor = Color.FromArgb(22, 34, 56);
             }
-        }
+        }       
 
         // ✅ يُستدعى من Timer Dashboard كل ثانية
         public void TickIfRunning()
@@ -119,5 +134,21 @@ namespace GamesClub
 
         private async void btnMessage_Click(object sender, EventArgs e)
             => await(OnMessageClicked?.Invoke(_stationId) ?? Task.CompletedTask);
+
+
+        public void UpdateRoomState(RoomState room)
+        {
+            if (room.StationId != _stationId) return;
+
+            if (room.IsOnline)
+                SetOnline();
+            else
+                SetOffline();
+
+            if (room.IsSessionEnded)
+                SetSessionEnded();
+
+            SetGameType(room.GameType);
+        }
     }
 }

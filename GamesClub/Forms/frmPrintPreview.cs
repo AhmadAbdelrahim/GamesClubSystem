@@ -6,6 +6,7 @@
     using System.Text;
     using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrayNotify;
+using GamesClubShared;
 
 namespace GamesClub
 {
@@ -14,7 +15,7 @@ namespace GamesClub
         // ══════════════════════════════
         // #region Fields
         // ══════════════════════════════
-        private readonly clsGenericPrinter _printer;
+        private readonly GenericPrinter _printer;
 
         // مستويات Zoom المتاحة
         private readonly double[] _zoomLevels =
@@ -26,12 +27,12 @@ namespace GamesClub
 
         // الصفحة الحالية (تبدأ من 1 للعرض، 0 داخلياً)
         private int _currentPage = 1;
-        private clsGenericPrinter clsGenericPrinter;
+        private GenericPrinter clsGenericPrinter;
 
         // ══════════════════════════════
         // #region Constructor
         // ══════════════════════════════      
-        public frmPrintPreview(clsGenericPrinter printer)
+        public frmPrintPreview(GenericPrinter printer)
         {
             InitializeComponent();
             _printer = printer;

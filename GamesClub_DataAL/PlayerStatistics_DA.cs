@@ -44,12 +44,12 @@ namespace GamesClub_DataAL
                 cmd.ExecuteNonQuery();
 
                 transaction.Commit();
-                clsLogger.Log("✅ PlayerStatistics table initialized successfully");
+                Logger.Log("✅ PlayerStatistics table initialized successfully");
             }
             catch (Exception ex)
             {
                 transaction.Rollback();
-                clsLogger.Log($"❌ Error initializing PlayerStatistics table: {ex.Message}");
+                Logger.Log($"❌ Error initializing PlayerStatistics table: {ex.Message}");
                 throw;
             }
         }

@@ -13,7 +13,7 @@ namespace GamesClub_DataAL
     {
         // ── Connection String ───────────────────────────────────
         // static: تُحسب مرة واحدة عند أول استخدام للكلاس
-        private static readonly string _connStr = clsConfigurationManager.Instance.GetConnectionString();
+        private static readonly string _connStr = ConfigurationManager.Instance.GetConnectionString();
 
         // ── Sync Connection ─────────────────────────────────────
         /// <summary>

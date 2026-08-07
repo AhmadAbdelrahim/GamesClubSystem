@@ -68,7 +68,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error adding to queue: {ex.Message}");
+                Logger.Log($"❌ Error adding to queue: {ex.Message}");
                 return false;
             }
         }
@@ -95,7 +95,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error adding to queue: {ex.Message}");
+                Logger.Log($"❌ Error adding to queue: {ex.Message}");
                 return false;
             }
         }
@@ -124,7 +124,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error getting waiting queue: {ex.Message}");
+                Logger.Log($"❌ Error getting waiting queue: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -153,7 +153,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error getting waiting queue: {ex.Message}");
+                Logger.Log($"❌ Error getting waiting queue: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -174,7 +174,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error removing from queue: {ex.Message}");
+                Logger.Log($"❌ Error removing from queue: {ex.Message}");
                 return false;
             }
         }
@@ -195,7 +195,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error removing from queue: {ex.Message}");
+                Logger.Log($"❌ Error removing from queue: {ex.Message}");
                 return false;
             }
         }

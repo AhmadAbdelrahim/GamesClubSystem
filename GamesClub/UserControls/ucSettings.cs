@@ -1,19 +1,19 @@
 ﻿
+using GamesClubShared;
+
 namespace GamesClub
 {
-    public partial class ucSettings : UserControl
+    public partial class ucSettings : UserControl, INavigationAware
     {
-        public ucSettings(INavigationHost nav)
+        public INavigationHost Navigation { get; set; }
+
+        public ucSettings()
         {
             // ✅ هذا السطر قبل InitializeComponent تماماً
             SetDoubleBuffered();
-
             InitializeComponent();
 
-           
-
             //LoadSettings();
-
         }
 
         // ✅ تفعيل DoubleBuffered بالقوة — يعمل على كل إصدارات .NET

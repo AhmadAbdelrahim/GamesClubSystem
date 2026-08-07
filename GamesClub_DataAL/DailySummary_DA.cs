@@ -44,12 +44,12 @@ namespace GamesClub_DataAL
                 cmd.ExecuteNonQuery();
 
                 transaction.Commit();
-                clsLogger.Log("✅ DailySummary table initialized successfully");
+                Logger.Log("✅ DailySummary table initialized successfully");
             }
             catch (Exception ex)
             {
                 transaction.Rollback();
-                clsLogger.Log($"❌ Error initializing DailySummary table: {ex.Message}");
+                Logger.Log($"❌ Error initializing DailySummary table: {ex.Message}");
                 throw;
             }
         }

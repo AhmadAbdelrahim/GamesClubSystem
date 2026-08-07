@@ -6,17 +6,17 @@ namespace GamesClub
     public partial class frmGamesClub : Form
     {
         // Singleton — instance واحدة فقط
-        private readonly clsDatabaseHelper _db = clsDatabaseHelper.Instance;
+        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
 
         public frmGamesClub()
         {
             InitializeComponent();
 
             // اعرض اسم المستخدم الحالي
-            lblCurrentUser.Text = $"👤 {clsUserModel.Current?.Username} ({clsUserModel.Current?.Role})";
+            lblCurrentUser.Text = $"👤 {UserModel.Current?.Username} ({UserModel.Current?.Role})";
 
             // أخفِ أزرار الإدارة للـ Cashier
-            btnUsers.Enabled = clsUserModel.Current?.IsAdmin ?? false;
+            btnUsers.Enabled = UserModel.Current?.IsAdmin ?? false;
 
 
             // اشترك في حدث كل الكنترولز — Pool
@@ -78,7 +78,7 @@ namespace GamesClub
         }
 
         private void btnBackup_Click(object sender, EventArgs e)
-             => clsBackupManager.BackupNow();
+             => BackupManager.BackupNow();
 
         private void btnLogout_Click(object sender, EventArgs e)
         {
@@ -86,7 +86,7 @@ namespace GamesClub
 
             if (confirm != DialogResult.Yes) return;
 
-            clsUserModel.Logout();
+            UserModel.Logout();
             var login = new frmLogin();
             login.Show();
             this.Close();

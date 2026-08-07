@@ -44,12 +44,12 @@ namespace GamesClub_DataAL
                 cmd.ExecuteNonQuery();
 
                 transaction.Commit();
-                clsLogger.Log("✅ AuditLogs table initialized successfully");
+                Logger.Log("✅ AuditLogs table initialized successfully");
             }
             catch (Exception ex)
             {
                 transaction.Rollback();
-                clsLogger.Log($"❌ Error initializing AuditLogs table: {ex.Message}");
+                Logger.Log($"❌ Error initializing AuditLogs table: {ex.Message}");
                 throw;
             }
         }

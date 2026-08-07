@@ -13,7 +13,7 @@ namespace GamesClub
     /// </summary>
 
     // ✅ الأصح — وأضف الـ Attributes
-    //[ToolboxItem(false)]                // ✅ ما يظهرش هو نفسه في Toolbox
+    [ToolboxItem(false)]                // ✅ ما يظهرش هو نفسه في Toolbox
     [DesignerCategory("UserControl")]  // ✅ يُعرَّف كـ UserControl
     public class ctrlBaseDesign : ctrlBaseGame
     {

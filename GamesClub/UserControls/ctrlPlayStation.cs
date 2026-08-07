@@ -2,6 +2,7 @@
 using GamesClub.Properties;
 using System.ComponentModel;
 using System.Data;
+using GamesClubShared;
 
 
 namespace GamesClub
@@ -79,12 +80,7 @@ namespace GamesClub
                 ShowSessionSummary(SecondsToText(_seconds), fees);
 
                 // إطلاق الحدث — مع GameType
-                RaiseOnSessionComplete(new SessionCompletedEventArgs(
-                    SecondsToText(_seconds), _seconds,
-                    _hourlyRate, fees,
-                    _tablePlayer, _tableTitle,
-                    GameType,
-                    _sessionDate));
+                RaiseOnSessionComplete(new SessionCompletedEventArgs(_tableTitle, _tablePlayer, GameType, _seconds, SecondsToText(_seconds), _hourlyRate, fees, _sessionDate));
 
                 // ✅ أعد التهيئة قبل Print
                 string savedTime = SecondsToText(_seconds);
@@ -165,7 +161,7 @@ namespace GamesClub
 
             dt.Rows.Add(GameType, _tableTitle, _tablePlayer, timeText, $"{_hourlyRate:F2} EGP", $"{fees:F2} EGP", _sessionDate.ToString("dd/MM/yyyy HH:mm"));
 
-            using var printer = new clsGenericPrinter(dt, $"{icon} {GameType} - {_tableTitle}")
+            using var printer = new GenericPrinter(dt, $"{icon} {GameType} - {_tableTitle}")
             {
                 HeaderBackColor = Color.DarkGreen,
                 ShowPageNumbers = false,

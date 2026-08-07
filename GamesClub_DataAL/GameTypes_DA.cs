@@ -35,12 +35,12 @@ namespace GamesClub_DataAL
                 cmd.ExecuteNonQuery();
 
                 transaction.Commit();
-                clsLogger.Log("✅ GameTypes table initialized successfully");
+                Logger.Log("✅ GameTypes table initialized successfully");
             }
             catch (Exception ex)
             {
                 transaction.Rollback();
-                clsLogger.Log($"❌ Error initializing GameTypes table: {ex.Message}");
+                Logger.Log($"❌ Error initializing GameTypes table: {ex.Message}");
                 throw;
             }
         }

@@ -1,9 +1,9 @@
 ﻿
 using System.Drawing.Drawing2D;
-//using GamesClub_PL;
+using GamesClubShared;
 
 namespace GamesClub
-{ 
+{
     /// <summary>
     /// القاعدة المشتركة لكل شاشات التطبيق.
     /// تحتوي كل الكود المشترك (ثيم، تنقل، Dispose).
@@ -12,7 +12,7 @@ namespace GamesClub
     public abstract class ucBaseScreen : UserControl
     {
         // الوصول لمحرك التنقل بدون معرفة frmMain
-        protected readonly INavigationHost Navigation;
+        protected INavigationHost Navigation { get; private set; }
 
         protected ucBaseScreen(INavigationHost navigation)
         {
@@ -22,7 +22,7 @@ namespace GamesClub
             EnableDoubleBuffering();
 
             // ✅ 2. SetStyle للرسم الأمثل
-            SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint |ControlStyles.ResizeRedraw, true);
+            SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
             UpdateStyles(); // تطبيق فوري
 
             // ✅ 3. إعدادات أساسية
@@ -69,9 +69,6 @@ namespace GamesClub
             using var brush = new SolidBrush(BackColor);
             e.Graphics.FillRectangle(brush, ClientRectangle);
         }
-
-       
-     
         protected override void Dispose(bool disposing)
         {
             if (disposing) OnScreenLeaving();
@@ -88,8 +85,6 @@ namespace GamesClub
                     System.Reflection.BindingFlags.Instance)
                 ?.SetValue(grid, true);
         }
-
-     
 
         // ── Theme مشترك ──────────────────────────────────────
         private void ApplyBaseTheme()
@@ -119,7 +114,12 @@ namespace GamesClub
             OnScreenLoaded();
         }
 
-       
+        private void InitializeComponent()
+        {
+
+        }
+
+
         // ── Utility: رسم Panel بزوايا منحنية ────────────────
         protected static GraphicsPath RoundedRect(Rectangle r, int radius)
         {

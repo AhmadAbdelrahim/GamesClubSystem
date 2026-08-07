@@ -11,14 +11,14 @@ namespace GamesClub
 {
     public partial class frmReports : Form
     {
-        private readonly clsDatabaseHelper _db = clsDatabaseHelper.Instance;
+        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
         private DataTable _currentData;
         private string _currentTitle;
 
         public frmReports()
         {
             InitializeComponent();
-            clsUtilities.SetupGrid(dgvReport);
+            Utilities.SetupGrid(dgvReport);
             LoadDailyReport(); // افتح على التقرير اليومي
         }      
 
@@ -70,7 +70,7 @@ namespace GamesClub
         {
             if (_currentData == null) return;
             using var printer =
-                new clsGenericPrinter(_currentData, _currentTitle)
+                new GenericPrinter(_currentData, _currentTitle)
                 {
                     HeaderBackColor = Color.DarkSlateBlue,
                     RepeatHeader = true,
@@ -84,7 +84,7 @@ namespace GamesClub
         private void btnExport_Click(object sender, EventArgs e)
         {
             if (_currentData == null) return;
-            clsExcelExporter.ExportToCsv(_currentData, _currentTitle);
+            ExcelExporter.ExportToCsv(_currentData, _currentTitle);
         }
 
         private void btnClose_Click(object sender, EventArgs e)

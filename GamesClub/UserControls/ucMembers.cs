@@ -1,29 +1,32 @@
-﻿using GamesClub_BeL;
+﻿
+using GamesClub_BeL;
 using System.Data;
 using System.Runtime.Versioning;
-//using GamesClub_PL;
-
+using GamesClubShared;
 namespace GamesClub
 {
     [SupportedOSPlatform("windows")]        // لألغاء التحذيرات بأن هذه الفئة تعمل على Windows فقط.
     //[ToolboxItem(true)]
     //[DesignerCategory("UserControl")]
-    public sealed partial class ucMembers : UserControl
+    public sealed partial class ucMembers : UserControl, INavigationAware
     {
+        public event Action<string> OnMemberSelected;
+
         // ══════════════════════════════════════
         // Fields
         // ══════════════════════════════════════
         private static DataTable _dtAll = new();   // كاش البيانات الكاملة      
 
+        public INavigationHost Navigation { get; set; }  // واجهة التنقل
+
         // ══════════════════════════════════════
         // Constructor
         // ══════════════════════════════════════
-        public ucMembers(INavigationHost nav)
+        public ucMembers()
         {
             // ✅ هذا السطر قبل InitializeComponent تماماً
             SetDoubleBuffered();
-
-            InitializeComponent();
+            InitializeComponent();            
 
             // ✅ تجميد الـ Layout أثناء الإعداد الأولي
             SuspendLayout();
@@ -53,7 +56,7 @@ namespace GamesClub
 
         // ✅ منع WM_ERASEBKGND = لا وميض للخلفية
         protected override CreateParams CreateParams
-        {
+        {            
             get
             {
                 var cp = base.CreateParams;
@@ -107,10 +110,7 @@ namespace GamesClub
             //StyleColumns();
             //UpdateStats();
             //ApplyFilter();
-        }
-
-
-        public event Action<string> OnMemberSelected;
+        }        
 
         private void txtbSearch_TextChanged(object sender, EventArgs e)
         {

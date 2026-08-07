@@ -1,6 +1,7 @@
 
-using System.Text;
+using GamesClubShared;
 using System.Globalization;
+using System.Text;
 
 namespace GamesClub
 {
@@ -26,6 +27,9 @@ namespace GamesClub
             // ── أمان: معالجة الأخطاء غير المتوقعة ───────────────
             Application.ThreadException += OnThreadException;
             AppDomain.CurrentDomain.UnhandledException += OnUnhandledException;
+
+
+            GenericPrinter.PreviewService = new PrintPreviewService();
 
             // ── تشغيل التطبيق ────────────────────────────────────
             //Application.Run(new frmGamesClub());

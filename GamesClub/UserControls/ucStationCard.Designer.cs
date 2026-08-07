@@ -144,7 +144,7 @@ namespace GamesClub
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.ControlDarkDark;
+            BackColor = SystemColors.ActiveCaptionText;
             Controls.Add(btnMessage);
             Controls.Add(btnUnlock);
             Controls.Add(btnLock);

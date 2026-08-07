@@ -5,12 +5,13 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using GamesClubShared;
 
 namespace GamesClub
 {
     public partial class frmFirstSetup : Form
     {
-        private readonly clsDatabaseHelper _db = clsDatabaseHelper.Instance;
+        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
 
         // نحتاج اسم النادي في الفورمات الأخرى
         public static string ClubName { get; private set; } = "Pool Club";

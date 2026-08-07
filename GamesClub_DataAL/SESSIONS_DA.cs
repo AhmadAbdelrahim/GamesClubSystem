@@ -57,12 +57,12 @@ namespace GamesClub_DataAL
                 cmd.ExecuteNonQuery();
 
                 transaction.Commit();
-                clsLogger.Log("✅ Database initialized successfully");
+                Logger.Log("✅ Database initialized successfully");
             }
             catch (Exception ex)
             {
                 transaction.Rollback();
-                clsLogger.Log($"❌ Database initialization failed: {ex.Message}");
+                Logger.Log($"❌ Database initialization failed: {ex.Message}");
                 throw;
             }
         }
@@ -95,7 +95,7 @@ namespace GamesClub_DataAL
             catch (SQLiteException ex)
             {
                 // سجّل الخطأ بدلاً من إخفائه               
-                clsLogger.Log($"❌ Database error while saving session: {ex.Message}");
+                Logger.Log($"❌ Database error while saving session: {ex.Message}");
                 return false;
             }
         }
@@ -127,7 +127,7 @@ namespace GamesClub_DataAL
             catch (Exception ex)
             {
                 transaction.Rollback();
-                clsLogger.Log($"❌ Error saving session: {ex.Message}");
+                Logger.Log($"❌ Error saving session: {ex.Message}");
                 return false;
             }
         }
@@ -198,7 +198,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error fetching recent sessions: {ex.Message}");
+                Logger.Log($"❌ Error fetching recent sessions: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -236,7 +236,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error fetching sessions: {ex.Message}");
+                Logger.Log($"❌ Error fetching sessions: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -274,7 +274,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error fetching sessions by game type: {ex.Message}");
+                Logger.Log($"❌ Error fetching sessions by game type: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -311,7 +311,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error fetching sessions by game type: {ex.Message}");
+                Logger.Log($"❌ Error fetching sessions by game type: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -350,7 +350,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error fetching sessions by date range: {ex.Message}");
+                Logger.Log($"❌ Error fetching sessions by date range: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -387,7 +387,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error fetching sessions by date range: {ex.Message}");
+                Logger.Log($"❌ Error fetching sessions by date range: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -423,7 +423,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error counting sessions: {ex.Message}");
+                Logger.Log($"❌ Error counting sessions: {ex.Message}");
                 return 0;
             }
         }
@@ -442,7 +442,7 @@ namespace GamesClub_DataAL
             }
             catch (Exception ex)
             {
-                clsLogger.Log($"❌ Error counting sessions: {ex.Message}");
+                Logger.Log($"❌ Error counting sessions: {ex.Message}");
                 return 0;
             }
         }
@@ -461,13 +461,13 @@ namespace GamesClub_DataAL
                 int rows = cmd.ExecuteNonQuery();
 
                 transaction.Commit();
-                clsLogger.Log($"✅ Deleted {rows} sessions");
+                Logger.Log($"✅ Deleted {rows} sessions");
                 return rows > 0;
             }
             catch (Exception ex)
             {
                 transaction.Rollback();
-                clsLogger.Log($"❌ Error deleting sessions: {ex.Message}");
+                Logger.Log($"❌ Error deleting sessions: {ex.Message}");
                 return false;
             }
         }
@@ -486,13 +486,13 @@ namespace GamesClub_DataAL
                 int rows = await cmd.ExecuteNonQueryAsync();
 
                 transaction.Commit();
-                clsLogger.Log($"✅ Deleted {rows} sessions");
+                Logger.Log($"✅ Deleted {rows} sessions");
                 return rows > 0;
             }
             catch (Exception ex)
             {
                 transaction.Rollback();
-                clsLogger.Log($"❌ Error deleting sessions: {ex.Message}");
+                Logger.Log($"❌ Error deleting sessions: {ex.Message}");
                 return false;
             }
         }

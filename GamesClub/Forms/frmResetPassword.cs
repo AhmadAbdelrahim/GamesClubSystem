@@ -5,12 +5,13 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using GamesClubShared;
 
 namespace GamesClub
 {
     public partial class frmResetPassword : Form
     {
-        private readonly clsDatabaseHelper _db = clsDatabaseHelper.Instance;
+        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
 
         // كود سري محفوظ في Settings — Admin يضبطه
         // Project → Properties → Settings → Add:

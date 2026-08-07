@@ -64,6 +64,8 @@ namespace GamesClub
             btnFullScreen = new Sunny.UI.UIButton();
             btnSound = new Sunny.UI.UIButton();
             btnSitting = new Sunny.UI.UIButton();
+            lblStatus = new Sunny.UI.UILabel();
+            lblGameType = new Sunny.UI.UILabel();
             pnlPlayerinformation.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             uiTableLayoutPanel2.SuspendLayout();
@@ -390,6 +392,8 @@ namespace GamesClub
             // 
             // uiPanel6
             // 
+            uiPanel6.Controls.Add(lblGameType);
+            uiPanel6.Controls.Add(lblStatus);
             uiPanel6.Controls.Add(uiButton4);
             uiPanel6.Controls.Add(uiButton3);
             uiPanel6.Controls.Add(uiButton2);
@@ -584,6 +588,28 @@ namespace GamesClub
             btnSitting.TipsFont = new Font("Microsoft Sans Serif", 9F);
             btnSitting.TipsText = "إعدادات";
             // 
+            // lblStatus
+            // 
+            lblStatus.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblStatus.ForeColor = Color.FromArgb(230, 237, 243);
+            lblStatus.Location = new Point(15, 282);
+            lblStatus.Name = "lblStatus";
+            lblStatus.Size = new Size(224, 36);
+            lblStatus.TabIndex = 2;
+            lblStatus.Text = "الحالة";
+            lblStatus.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblGameType
+            // 
+            lblGameType.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblGameType.ForeColor = Color.FromArgb(230, 237, 243);
+            lblGameType.Location = new Point(15, 328);
+            lblGameType.Name = "lblGameType";
+            lblGameType.Size = new Size(224, 36);
+            lblGameType.TabIndex = 2;
+            lblGameType.Text = "نوع اللعب";
+            lblGameType.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // ucPlayRoom
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -646,5 +672,7 @@ namespace GamesClub
         private Sunny.UI.UIButton uiButton2;
         private Sunny.UI.UILabel uiLabel9;
         private Sunny.UI.UILabel lblRoomName;
+        private Sunny.UI.UILabel lblStatus;
+        private Sunny.UI.UILabel lblGameType;
     }
 }

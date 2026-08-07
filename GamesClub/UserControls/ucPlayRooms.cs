@@ -1,4 +1,7 @@
 ﻿
+using GamesClubShared;
+using GamesClub_BeL;
+
 namespace GamesClub
 {
     public partial class ucPlayRooms : UserControl
@@ -6,41 +9,32 @@ namespace GamesClub
         // ✅ الحدث اللي بيستقبله Dashboard
         // ✅ Event — Dashboard يستمع له
         public event Action<string> OnRoomSelected;
+        private readonly RoomRepository _repository;
 
-        public ucPlayRooms()
+        public ucPlayRooms(RoomRepository repository)
         {
             InitializeComponent();
-            //LoadRooms();
+            _repository = repository;
 
+            _repository.RoomChanged += Repository_RoomChanged;
+            //LoadRooms();
         }
 
-        //private void LoadRooms()
-        //{
-        //    // مثال — في الواقع تجيب من DB
-        //    var rooms = new[]
-        //    {
-        //    new { Id = "table-1",   Name = "Table 1",   Type = "بلياردو",  Players = "1/2", Active = true  },
-        //    new { Id = "console-1", Name = "Console 1", Type = "جهاز",     Players = "0/2", Active = false },
-        //    new { Id = "console-2", Name = "Console 2", Type = "جهاز",     Players = "0/2", Active = false },
-        //    new { Id = "snooker-1", Name = "Snooker 1", Type = "ترابيزة",  Players = "0/2", Active = false },
-        //};
+        private void Repository_RoomChanged(object? sender, RoomState room)
+        {
+            if (InvokeRequired)
+            {
+                BeginInvoke(() => Repository_RoomChanged(sender, room));
 
-        //    // بناء الـ Cards ديناميكياً
-        //    flowRooms.Controls.Clear();
-        //    foreach (var room in rooms)
-        //    {
-        //        var card = new ucRoomCard(room.Id, room.Name, room.Type, room.Players, room.Active);
+                return;
+            }
 
-        //        // ✅ عند الضغط — أطلق الـ Event
-        //        card.OnJoinClicked += roomId => OnRoomSelected?.Invoke(roomId);
+            UpdateRoom(room);
+        }
+        private void UpdateRoom(RoomState room)
+        {
 
-        //        flowRooms.Controls.Add(card);
-        //    }
-
-        //    lblTotal.Text = $"إجمالي الغرف: {rooms.Length} غرف";
-        //}
-
-        //private void btnRefresh_Click(object sender, EventArgs e) => LoadRooms();
+        }
 
         private void cmbFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -48,9 +42,6 @@ namespace GamesClub
             string filter = cmbFilter.SelectedItem?.ToString() ?? "جميع الألعاب";
             // ... منطق الفلترة
         }
-
-
-
 
 
         private void RoomCard_Click(object sender, EventArgs e)

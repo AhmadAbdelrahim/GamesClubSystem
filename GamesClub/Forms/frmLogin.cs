@@ -5,7 +5,7 @@ namespace GamesClub
 {
     public partial class frmLogin : Form
     {
-        private readonly clsDatabaseHelper _db = clsDatabaseHelper.Instance;
+        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
         private int _attempts = 0;
 
         private string _user = "";
@@ -19,7 +19,7 @@ namespace GamesClub
             _db.InitQueueDatabase();
 
             // نسخ احتياطي تلقائي عند فتح البرنامج
-            clsBackupManager.AutoBackupIfNeeded();
+            BackupManager.AutoBackupIfNeeded();
 
             // أول تشغيل؟ — افتح Setup أولاً
             CheckFirstRun();
@@ -95,7 +95,7 @@ namespace GamesClub
             chkShowPassword.Enabled = true;
 
             // حفظ المستخدم الحالي - دخول ناجح
-            clsUserModel.SetCurrentUser(userModel);
+            UserModel.SetCurrentUser(userModel);
 
             OpenMainScreen();
         }
