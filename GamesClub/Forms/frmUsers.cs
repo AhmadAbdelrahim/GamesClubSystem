@@ -1,68 +1,83 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using GamesClubShared;
+﻿using GamesClub_BeL.Entities;
+using GamesClubShared.Session;
+using GamesClubShared.Utilities;
 
 namespace GamesClub
 {
     public partial class frmUsers : Form
     {
-        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
+        // ★ نعتمد على الـ BL، وليس الـ DA مباشرة
+        private readonly USERS_BL _usersBl;
 
-        public frmUsers()
+        // ★ Constructor يستقبل كائن USERS_BL الجاهز من Composition Root
+        public frmUsers(USERS_BL usersBl)
         {
             InitializeComponent();
 
-            // Admin فقط يقدر يفتح هذا الفورم
-            if (!UserModel.Current.IsAdmin)
+            //التحقق من صلاحية المسؤول
+            if (!UserSession.RequireAdmin())
             {
-                MessageBox.Show("Access Denied! Admins only.", "Unauthorized", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                this.Load += (s, e) => Close();
+                this.Close();
                 return;
             }
+
+            // نخزن الكائن المُمرر وليس نصنع كائن جديد
+            _usersBl = usersBl ?? throw new ArgumentNullException(nameof(usersBl));
+
             Utilities.SetupGrid(dgvUsers);
             LoadUsers();
         }
-     
+      
+        // يستخدم اي من الاتنين
         private void LoadUsers()
-            => dgvUsers.DataSource = _db.GetAllUsers();
+        {
+            dgvUsers.DataSource = _usersBl.GetAllUsers();
+        }
+        //private void LoadUsers() => dgvUsers.DataSource = _usersBl.GetAllUsers();
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            string user = txtbUsername.Text.Trim();
-            string pass = txtbPassword.Text;
+            string username = txtbUsername.Text.Trim();
+            string password = txtbPassword.Text;
             string role = cmbRole.SelectedItem?.ToString() ?? "Cashier";
 
-            if (string.IsNullOrWhiteSpace(user) || string.IsNullOrWhiteSpace(pass))
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
             {
-                MessageBox.Show("Fill all fields.", "Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("يرجى ملء جميع الحقول.", "مطلوب", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            if (pass.Length < 6)
+            if (password.Length < 6)
             {
-                MessageBox.Show("Password must be at least 6 characters.", "Weak Password", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("كلمة المرور يجب أن تكون 6 أحرف على الأقل.", "كلمة مرور ضعيفة", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            if (_db.AddUser(user, pass, role))
+            // تعبئة خصائص الـ BL
+            _usersBl.Username = username;
+            _usersBl.Password = password;
+            _usersBl.FullName = username;
+            _usersBl.Role = role;
+            _usersBl.IsActive = true;            
+            _usersBl.Email = "";
+            _usersBl.PhoneNumber = "";
+            _usersBl.CreatedAt = DateTime.Now;
+            _usersBl.UpdatedAt = DateTime.Now;
+
+
+            if (_usersBl.Save())
             {
-                MessageBox.Show($"User '{user}' added as {role}.","Success", MessageBoxButtons.OK,MessageBoxIcon.Information);
+                MessageBox.Show($"تم إضافة المستخدم '{username}' بدور {role}.", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 txtbUsername.Clear();
                 txtbPassword.Clear();
                 LoadUsers();
             }
             else
-            {
-                MessageBox.Show("Username already exists!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            {                
+                MessageBox.Show("فشل الإضافة. قد يكون اسم المستخدم موجوداً مسبقاً.", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
+        }     
 
-        private void btnClose_Click(object sender, EventArgs e)
-            => Close();
+        private void btnClose_Click(object sender, EventArgs e) => Close();
     }
 }

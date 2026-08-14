@@ -43,6 +43,8 @@ namespace GamesClub
             pictureBox1 = new PictureBox();
             button1 = new Button();
             uiTableLayoutPanel2 = new Sunny.UI.UITableLayoutPanel();
+            ucStationCard11 = new ucStationCard1();
+            ucStationCard1 = new ucStationCard();
             pnlNavItem_ControlPanel.SuspendLayout();
             uiTableLayoutPanel1.SuspendLayout();
             uiPanel2.SuspendLayout();
@@ -79,7 +81,7 @@ namespace GamesClub
             pnlNavItem_ControlPanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 94.35897F));
             pnlNavItem_ControlPanel.Controls.Add(pnlIndicator_ControlPanel, 0, 0);
             pnlNavItem_ControlPanel.Controls.Add(btnNav_Dashboard, 1, 0);
-            pnlNavItem_ControlPanel.Location = new Point(257, 172);
+            pnlNavItem_ControlPanel.Location = new Point(293, 113);
             pnlNavItem_ControlPanel.Margin = new Padding(0);
             pnlNavItem_ControlPanel.Name = "pnlNavItem_ControlPanel";
             pnlNavItem_ControlPanel.RowCount = 1;
@@ -134,7 +136,7 @@ namespace GamesClub
             uiTableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 94.35897F));
             uiTableLayoutPanel1.Controls.Add(uiPanel1, 0, 0);
             uiTableLayoutPanel1.Controls.Add(uiPanel2, 1, 0);
-            uiTableLayoutPanel1.Location = new Point(226, 470);
+            uiTableLayoutPanel1.Location = new Point(504, 260);
             uiTableLayoutPanel1.Margin = new Padding(0);
             uiTableLayoutPanel1.Name = "uiTableLayoutPanel1";
             uiTableLayoutPanel1.RowCount = 1;
@@ -209,7 +211,7 @@ namespace GamesClub
             button1.ForeColor = Color.FromArgb(139, 148, 158);
             button1.Image = Resources.start_32;
             button1.ImageAlign = ContentAlignment.MiddleLeft;
-            button1.Location = new Point(484, 175);
+            button1.Location = new Point(520, 116);
             button1.Name = "button1";
             button1.Padding = new Padding(14, 0, 16, 0);
             button1.Size = new Size(164, 32);
@@ -225,7 +227,7 @@ namespace GamesClub
             uiTableLayoutPanel2.ColumnCount = 2;
             uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 31.09756F));
             uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 68.9024353F));
-            uiTableLayoutPanel2.Location = new Point(473, 288);
+            uiTableLayoutPanel2.Location = new Point(520, 184);
             uiTableLayoutPanel2.Name = "uiTableLayoutPanel2";
             uiTableLayoutPanel2.RowCount = 1;
             uiTableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
@@ -233,12 +235,40 @@ namespace GamesClub
             uiTableLayoutPanel2.TabIndex = 6;
             uiTableLayoutPanel2.TagString = null;
             // 
+            // ucStationCard11
+            // 
+            ucStationCard11.AutoSize = true;
+            ucStationCard11.BackColor = Color.FromArgb(22, 27, 34);
+            ucStationCard11.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            ucStationCard11.ForeColor = Color.FromArgb(226, 232, 240);
+            ucStationCard11.Location = new Point(17, 228);
+            ucStationCard11.Margin = new Padding(8);
+            ucStationCard11.Name = "ucStationCard11";
+            ucStationCard11.RightToLeft = RightToLeft.Yes;
+            ucStationCard11.Size = new Size(220, 320);
+            ucStationCard11.TabIndex = 47;
+            // 
+            // ucStationCard1
+            // 
+            ucStationCard1.AutoSize = true;
+            ucStationCard1.BackColor = Color.FromArgb(22, 27, 34);
+            ucStationCard1.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            ucStationCard1.ForeColor = Color.FromArgb(226, 232, 240);
+            ucStationCard1.Location = new Point(250, 228);
+            ucStationCard1.Margin = new Padding(8);
+            ucStationCard1.Name = "ucStationCard1";
+            ucStationCard1.RightToLeft = RightToLeft.Yes;
+            ucStationCard1.Size = new Size(220, 320);
+            ucStationCard1.TabIndex = 48;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaptionText;
             ClientSize = new Size(728, 630);
+            Controls.Add(ucStationCard1);
+            Controls.Add(ucStationCard11);
             Controls.Add(uiTableLayoutPanel2);
             Controls.Add(uiTableLayoutPanel1);
             Controls.Add(button1);
@@ -255,6 +285,7 @@ namespace GamesClub
             uiPanel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -270,5 +301,7 @@ namespace GamesClub
         private Sunny.UI.UIButton uiButton1;
         private PictureBox pictureBox1;
         private Sunny.UI.UIPanel uiPanel2;
+        private ucStationCard1 ucStationCard11;
+        private ucStationCard ucStationCard1;
     }
 }

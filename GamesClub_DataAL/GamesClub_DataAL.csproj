@@ -10,13 +10,10 @@
   <ItemGroup>
     <Compile Remove="DataContext\**" />
     <Compile Remove="Migrations\**" />
-    <Compile Remove="Repositories\**" />
     <EmbeddedResource Remove="DataContext\**" />
     <EmbeddedResource Remove="Migrations\**" />
-    <EmbeddedResource Remove="Repositories\**" />
     <None Remove="DataContext\**" />
     <None Remove="Migrations\**" />
-    <None Remove="Repositories\**" />
   </ItemGroup>
 
   <ItemGroup>

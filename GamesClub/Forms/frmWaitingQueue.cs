@@ -5,7 +5,10 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using GamesClubShared;
+using GamesClub_BeL.Entities;
+using GamesClub_DataAL.Repositories;
+using GamesClubShared.Interfaces.Repositories;
+using GamesClubShared.Utilities;
 
 namespace GamesClub
 {
@@ -13,18 +16,27 @@ namespace GamesClub
 
     public partial class frmWaitingQueue : Form
     {
-        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
+        private readonly WaitingQueue_BL _waitingQueueBL;
+        private readonly Reports_BL _reportsBL;
+
         public frmWaitingQueue()
         {
             InitializeComponent();
-            _db.InitQueueDatabase();
+
+            IReportRepository reportsRepo = new Reports_DA();
+            _reportsBL = new Reports_BL(reportsRepo);
+
+            IWaitingQueueRepository waitingQueueRepo = new WaitingQueue_DA();          
+            _waitingQueueBL = new WaitingQueue_BL(waitingQueueRepo, _reportsBL);
+
+            _waitingQueueBL.InitWaitingQueueDatabase();
             Utilities.SetupGrid(dgvQueue);
             LoadQueue();
         }
     
         private void LoadQueue()
         {
-            dgvQueue.DataSource = _db.GetWaitingQueue();
+            dgvQueue.DataSource = _waitingQueueBL.GetWaitingQueue();
             lblCount.Text = $"Waiting: {dgvQueue.Rows.Count} player(s)";
 
             // تنبيه لو قائمة الانتظار طويلة
@@ -50,7 +62,7 @@ namespace GamesClub
             }
 
             string pref = cmbTablePref.SelectedItem?.ToString() ?? "Any";
-            _db.AddToQueue(name, pref);
+            _waitingQueueBL.AddToQueue(name, pref);
             txtbPlayerName.Clear();
             txtbPlayerName.Focus();  // جاهز للإدخال التالي
             LoadQueue();
@@ -86,7 +98,7 @@ namespace GamesClub
             int id = Convert.ToInt32(row.Cells["Id"].Value);
             string player = row.Cells["Player"].Value.ToString();
 
-            if (_db.RemoveFromQueue(id))
+            if (_waitingQueueBL.RemoveFromQueue(id))
             {
                 MessageBox.Show($"{player} — Table assigned!", "Served", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadQueue();

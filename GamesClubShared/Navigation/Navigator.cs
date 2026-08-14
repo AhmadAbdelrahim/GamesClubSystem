@@ -1,5 +1,7 @@
-﻿
-namespace GamesClubShared
+﻿using GamesClubShared.Enums;
+using GamesClubShared.Interfaces.Services;
+
+namespace GamesClubShared.Navigation
 {
     /// <summary>
     /// Navigator: مسؤول عن:

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GamesClubShared
+namespace GamesClubShared.Navigation
 {
     /// <summary>EventArgs لحمل NavigationRequest</summary>
     public sealed class NavigationEventArgs : EventArgs

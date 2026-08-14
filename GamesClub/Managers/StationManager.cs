@@ -1,16 +1,24 @@
-﻿
-using GamesClubShared;
-using GamesClub_BeL;
-using Timer = System.Windows.Forms.Timer;
+﻿using Timer = System.Windows.Forms.Timer;
+using GamesClubShared.Enums;
+using GamesClubShared.Interfaces.Services;
+using GamesClubShared.Network;
+using GamesClubShared.Session;
+using GamesClub_BeL.Core;
 
 namespace GamesClub
 {
+    /// <summary>
+    /// يتحكم في تحديث عناصر الـ UI (Label)
+    /// ويستقبل أحداث الشبكة
+    /// لكن وجوده في الـ UI صحيح لأنه جسر بين الشبكة والعرض،
+    /// وهو نمط Presenter أو Controller داخل الـ UI
+    /// </summary>
     public sealed class StationManager : IDisposable
     {
         private readonly NetworkServer _server;
         private readonly RoomRepository _repository;
 
-        private readonly ISessionManager _sessionManager; // ★ إضافة مدير الجلسات
+        private readonly ISessionManager _sessionManager; // إضافة مدير الجلسات
 
         private readonly Control _lblConnected;     // الـ Label الخاص بالعداد
 
@@ -20,9 +28,9 @@ namespace GamesClub
 
         private bool _disposed = false;
         
-        // ★ Constructor محدث لاستقبال RoomRepository الجديد
+        // Constructor محدث لاستقبال RoomRepository الجديد
         public StationManager(NetworkServer server,
-                                RoomRepository repository,                      // ★ تغيير النوع هنا
+                                RoomRepository repository,                      // تغيير النوع هنا
                                 ISessionManager sessionManager,
                                 Control lblConnected,
                                 Func<UserControl?> currentScreen,
@@ -40,7 +48,7 @@ namespace GamesClub
             _server.OnStationDisconnected += Server_OnStationDisconnected;
             _server.OnMessageReceived += Server_OnMessageReceived;
 
-            // ★ الاشتراك في حدث التحديث الدوري الصادر من الـ Repository (خيط Timer)
+            // الاشتراك في حدث التحديث الدوري الصادر من الـ Repository (خيط Timer)
             _repository.RoomChanged += Repository_OnRoomChanged;
 
             // تحديث العداد أول مرة
@@ -73,46 +81,60 @@ namespace GamesClub
             var msg = e.Message;
             var room = _repository.GetOrCreate(msg.StationId);
 
-            // تحديث بيانات المحطة بناءً على الرسالة الواردة
+            // تحديث بيانات المحطة بناءً على الرسالة الواردة - حتى لو كانت أمر Stop
             room.PlayerName = msg.PlayerName;
             room.GameType = msg.GameType;
             room.HourlyRate = msg.HourlyRate;
             room.LastHeartbeat = msg.Timestamp;
 
 
-            // ★ منطق جديد: إذا كان الأمر هو STOP
+            // منطق جديد: إذا كان الأمر هو STOP
             if (msg.Command == NetCmd.Stop)
             {
-                // 1. إيقاف الجلسة في الذاكرة
-                room.IsRunning = false;
+                // 1. إيقاف الجلسة وأخذ لقطة (Snapshot) للبيانات قبل إعادة التعيين
+                var snapshot = _repository.StopAndResetStation(msg.StationId);
 
-                // 2. حفظ الجلسة في قاعدة البيانات (بواسطة الـ SessionManager)
-                // ★ استدعاء SessionManager بالمعاملات الفردية (بدون NetworkMessage)
-                _sessionManager.SaveSession(
-                    room.StationId,
-                    room.Seconds,
-                    room.HourlyRate,
-                    room.PlayerName,
-                    room.GameType
-                );
-
-                // 3. إعادة تعيين العداد (اختياري، حسب سياسة النادي)
-                // room.Seconds = 0;
+                // 2. حفظ الجلسة باستخدام بيانات اللقطة - وليس room
+                if (snapshot != null)
+                {
+                    _sessionManager.SaveSession(
+                        snapshot.StationId,
+                        snapshot.Seconds,
+                        snapshot.HourlyRate,
+                        snapshot.PlayerName,
+                        snapshot.GameType);
+                }
             }
             else if (msg.Command == NetCmd.Status || msg.Command == NetCmd.Heartbeat)
             {
+                // تحديث حالة التشغيل
                 room.IsRunning = true;
-            }
 
-            // إعلام الـ UI بتحديث البيانات (مثل تغيير اسم اللاعب أو نوع اللعبة)
-            _repository.NotifyChanged(room);
+                // إعلام الـ UI بتحديث حالة المحطة (كل ثانية عند الـ Heartbeat)
+                _repository.NotifyChanged(room);
+            }
+            else if (msg.Command == NetCmd.Lock)
+            {
+                room.IsLocked = true;
+                _repository.NotifyChanged(room);
+            }
+            else if (msg.Command == NetCmd.Unlock)
+            {
+                room.IsLocked = false;
+                _repository.NotifyChanged(room);
+            }
+            else
+            {
+                // أي أمر آخر (مثل رسالة عادية) - نُعلم الـ UI بالتحديث
+                _repository.NotifyChanged(room);
+            }
         }
         // ═══════════════════════════════════════════════════════
         //  معالجة حدث التحديث الدوري من الـ Repository (خيط الـ Timer)
         // ═══════════════════════════════════════════════════════
         private void Repository_OnRoomChanged(object? sender, RoomState room)
         {
-            // ★ الأمان الكامل: يتم استدعاؤه من خيط الـ Timer، لذا يجب نقله لخيط الـ UI
+            // الأمان الكامل: يتم استدعاؤه من خيط الـ Timer، لذا يجب نقله لخيط الـ UI
             // نستخدم BeginInvoke لتحديث الـ UI بشكل غير متزامن دون انتظار الرد
             if (_lblConnected.InvokeRequired)
             {
@@ -126,7 +148,6 @@ namespace GamesClub
         // ═══════════════════════════════════════════════════════
         //  دوال تحديث واجهة المستخدم (تعمل فقط على خيط الـ UI)
         // ═══════════════════════════════════════════════════════
-
         /// <summary>
         /// تحديث عداد المحطات المتصلة - يتم استدعاؤها من أحداث الشبكة أو من أي مكان
         /// </summary>
@@ -134,7 +155,7 @@ namespace GamesClub
         {
             int count = _server.GetConnectedStations().Count;
 
-            // ★ تحديث الـ Label يجب أن يكون على خيط الـ UI
+            // تحديث الـ Label يجب أن يكون على خيط الـ UI
             if (_lblConnected.InvokeRequired)
             {
                 _lblConnected.BeginInvoke(new Action(() =>
@@ -170,12 +191,11 @@ namespace GamesClub
         // ═══════════════════════════════════════════════════════
         //  تحرير الموارد (Dispose)
         // ═══════════════════════════════════════════════════════
-
         public void Dispose()
         {
             if (_disposed) return;
 
-            // ★ فك الاشتراك من جميع الأحداث لمنع تسرب الذاكرة
+            // فك الاشتراك من جميع الأحداث لمنع تسرب الذاكرة
             if (_server != null)
             {
                 _server.OnStationConnected -= Server_OnStationConnected;
@@ -191,14 +211,12 @@ namespace GamesClub
             _disposed = true;
         }
 
-
-
         // ══════════════════════════════
         // Session Save حفظ جلسة Client في الداتابيز
         // ══════════════════════════════
         private static SessionCompletedEventArgs BuildSession(NetworkMessage msg)
         {
-            // ✅ بناء EventArgs من بيانات الشبكة
+            // بناء EventArgs من بيانات الشبكة
             if (!decimal.TryParse(msg.Data, out decimal fees))
                 fees = 0;
 

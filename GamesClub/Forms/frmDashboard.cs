@@ -1,7 +1,17 @@
 ﻿
-using GamesClub.Forms;
-using GamesClubShared;
-using GamesClub_BeL;
+using GamesClub.Managers;
+using GamesClub.Services;
+using GamesClub_BeL.Core;
+using GamesClub_BeL.Services;
+using GamesClub_DataAL.Repositories;
+using GamesClubShared.Enums;
+using GamesClubShared.Interfaces.InterfaceNavigation;
+using GamesClubShared.Interfaces.Repositories;
+using GamesClubShared.Interfaces.Services;
+using GamesClubShared.Logging;
+using GamesClubShared.Navigation;
+using GamesClubShared.Network;
+using GamesClubShared.Session;
 using System.Data;
 using System.Globalization;
 using System.Runtime.Versioning;
@@ -24,6 +34,7 @@ namespace GamesClub
         private readonly Navigator? _navigator;     //private Navigator _navigator = null!;
         private readonly Timer _uiTimer;
 
+        // قاموس البطاقات (محطات اللعب)
         // قاموس: StationId → UserControl الخاص به
         private readonly Dictionary<string, ucStationCard> _cards = new();
 
@@ -34,6 +45,9 @@ namespace GamesClub
         private readonly Font _regularFont = new("Segoe UI", 10f, FontStyle.Regular);
         private readonly Font _boldFont = new("Segoe UI", 10f, FontStyle.Bold);
         private readonly Font _smallFont = new("Segoe UI", 9f, FontStyle.Regular);
+
+        // مدير الـ Sidebar
+        private SidebarManager? _sidebarManager;
 
         // ══════════════════════════════
         // Constructor
@@ -49,24 +63,29 @@ namespace GamesClub
             // 2. الـ Repository (مرة واحدة فقط)
             _roomRepository = new RoomRepository();
 
-            // 3. إنشاء ReceiptManager (الموجود الآن في طبقة UI)
+            // 3. إنشاء كائن الـ Repository من DataAL (SESSIONS_DA)
+            ISessionRepository sessionRepo = new SESSIONS_DA();
+
+            // 4. إنشاء كائن الطابعة من UI
             IReceiptPrinter printer = new ReceiptManager();
 
-            // 4. إنشاء SessionManager وتمرير الواجهة (وليس الكائن المباشر)
-            _sessionManager = new SessionManager(DatabaseHelper.Instance, printer);
+            // 5. إنشاء SessionManager من Bel وتمرير التبعيات
+            _sessionManager = new SessionManager(sessionRepo, printer);
+            // إنشاء SessionManager وتمرير الواجهة (وليس الكائن المباشر)
+            //_sessionManager = new SessionManager(DatabaseHelper.Instance, printer);
 
-            // 5. الـ Screen Factory و Navigator
+            // 6. الـ Screen Factory و Navigator
             _screenFactory = new ScreenFactory(_roomRepository);
             _navigator = new Navigator(pnlContent, _screenFactory);
 
-            // 6.  StationManager وتمرير SessionManager
+            // 7.  StationManager وتمرير SessionManager
             _stationManager = new StationManager(_server,
                                                  _roomRepository,
                                                  _sessionManager,   // ISessionManager    
                                                  lblConnected,
                                                  () => _navigator.CurrentControl,
                                                  SendToStation);
-            // 7. الـ Screen Binder
+            // 8. الـ Screen Binder
             _screenBinder = new ScreenEventBinder();
             _screenBinder.NavigationRequested += NavigateTo;
             _screenBinder.StopRequested += async id => { await SendToStation(id, NetCmd.Stop); };
@@ -75,13 +94,16 @@ namespace GamesClub
             _screenBinder.MessageRequested += async (id, msg) => { await SendMessageDirect(id, msg); };
             _screenBinder.MemberRequested += ShowMemberDetail;
             
-            // 8. الـ UI Timer (لتحديث عداد المحطات)
+            // 9. الـ UI Timer (لتحديث عداد المحطات)
             _uiTimer = new Timer { Interval = 1000 };
 
-            // 9. الاشتراك في حدث تحديث الـ Repository (يأتي من خيط الـ Timer)
+            // 10. الاشتراك في حدث تحديث الـ Repository (يأتي من خيط الـ Timer)
             _roomRepository.RoomChanged += OnRoomChanged;
 
-            // 10. إعداد السيرفر والواجهة
+            // 11. تهيئة مدير الـ Sidebar (بعد إنشاء عناصر التحكم)
+            InitializeSidebarManager();
+
+            // 12. إعداد السيرفر والواجهة
             SetupServer();
             SetupUI();
         }
@@ -89,34 +111,89 @@ namespace GamesClub
         // ══════════════════════════════
         // عناوين الشاشات
         // ══════════════════════════════
-        private string GetTitle(enScreenType s) => s switch
+        private static string GetTitle(enScreenType screen)
         {
-            enScreenType.Dashboard => "لوحة التحكم",
-            enScreenType.Games => "الألعاب",
-            enScreenType.Rooms => "غرف اللعب",
-            enScreenType.RoomDetail => "غرفة اللعب",
-            enScreenType.Members => "الأعضاء",
-            enScreenType.Reports => "التقارير",
-            enScreenType.Settings => "الإعدادات",
-            _ => "نادي الألعاب"
-        };
+            return screen switch
+            {
+                enScreenType.Dashboard => "لوحة التحكم",
+                enScreenType.Games => "الألعاب",
+                enScreenType.Rooms => "غرف اللعب",
+                enScreenType.RoomDetail => "غرفة اللعب",
+                enScreenType.Members => "الأعضاء",
+                enScreenType.Reports => "التقارير",
+                enScreenType.Settings => "الإعدادات",
+                _ => "نادي الألعاب"
+            };
+        }
 
-      
         // ══════════════════════════════
-        // إرسال الأوامر
-        // ══════════════════════════════      
+        // تهيئة Sidebar Manager
+        // ══════════════════════════════
+        private void InitializeSidebarManager()
+        {
+            // يجب أن يكون ترتيب العناصر مطابقاً لترتيب GetScreenIndex
+            Control[] navItems = {
+                pnlNavItem_ControlPanel,
+                pnlNavItem_Games,
+                pnlNavItem_Rooms,
+                pnlNavItem_Members,
+                pnlNavItem_Reports,
+                pnlNavItem_Settings,
+                pnlNavItem_Logout
+            };
+
+            Control[] indicators = {
+                pnlIndicator_ControlPanel,
+                pnlIndicator_Games,
+                pnlIndicator_Rooms,
+                pnlIndicator_Members,
+                pnlIndicator_Reports,
+                pnlIndicator_Settings,
+                pnlIndicator_Logout
+            };
+
+            Button[] navButtons = {
+                btnNav_Dashboard,
+                btnNav_Games,
+                btnNav_Rooms,
+                btnNav_Members,
+                btnNav_Reports,
+                btnNav_Settings,
+                btnNav_Logout
+            };
+
+            _sidebarManager = new SidebarManager(
+                navItems,
+                indicators,
+                navButtons,
+                _regularFont,
+                _boldFont
+            );
+        }
+
+        // ══════════════════════════════
+        // إرسال الأوامر للمحطات
+        // ══════════════════════════════
         private async Task SendToStation(string stationId, string command)
         {
             try
             {
-                await _server.SendAsync(stationId, new NetworkMessage {Command = command, StationId = stationId }).ConfigureAwait(false); // يُحسّن الأداء
+                await _server.SendAsync(stationId, new NetworkMessage
+                {
+                    Command = command,
+                    StationId = stationId
+                }).ConfigureAwait(false); // يُحسّن الأداء
             }
             catch (Exception ex)
             {
                 // عرض الرسالة على الخيط الرئيسي فقط
                 this.BeginInvoke(() =>
                 {
-                    MessageBox.Show($"فشل إرسال الأمر إلى الجهاز {stationId}\n\n{ex.Message}", "خطأ في الاتصال", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(
+                        $"فشل إرسال الأمر إلى الجهاز{stationId}\n\n{ex.Message}",
+                        "خطأ في الاتصال",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
                 });
             }
         }
@@ -125,11 +202,16 @@ namespace GamesClub
         {
             if (!_server.IsConnected(stationId))
             {
-                MessageBox.Show("الجهاز غير متصل.","تنبيه",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                MessageBox.Show("الجهاز غير متصل.", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            await _server.SendAsync(stationId, new NetworkMessage{StationId = stationId, Command = NetCmd.Message, Data = message});
+            await _server.SendAsync(stationId, new NetworkMessage
+            {
+                StationId = stationId,
+                Command = NetCmd.Message,
+                Data = message
+            });
         }
 
         private void ShowMemberDetail(string memberId)
@@ -199,6 +281,14 @@ namespace GamesClub
                                 "خطأ حرج", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 lblServerStatus.Text = $"🔴 Server متوقف";
             }
+
+
+            //استرجاع المستخدم الحالي
+            var currentUser = UserSession.CurrentUser;
+            //lblWelcome.Text = $"مرحباً{currentUser?.FullName ?? "زائر"}";
+
+            // إظهار/إخفاء بعض الأزرار حسب الصلاحية
+            //btnAdminPanel.Visible = UserSession.IsCurrentUserAdmin();
         }
 
         private void WireNavigationButtons()
@@ -212,6 +302,7 @@ namespace GamesClub
                 { btnNav_Members,   enScreenType.Members   },
                 { btnNav_Reports,   enScreenType.Reports   },
                 { btnNav_Settings,  enScreenType.Settings  },
+                { btnNav_Logout,    enScreenType.Logout    },
             };
             foreach (var (btn, screen) in navMap)
             {
@@ -231,16 +322,12 @@ namespace GamesClub
             var confirm = MessageBox.Show("هل تريد تسجيل الخروج؟", "خروج", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (confirm != DialogResult.Yes) return;
 
-            await _server.BroadcastAsync(new NetworkMessage { Command = "SERVER_CLOSING", Data = "Manager logged out" });
+            await _server.BroadcastAsync(new NetworkMessage
+            { 
+                Command = "SERVER_CLOSING",
+                Data = "Manager logged out" 
+            });
             Application.Exit();
-        }
-
-        // ══════════════════════════════
-        // Reports Helper
-        // ══════════════════════════════
-        private void ExportReport()
-        {
-            // ✅ تصدير التقرير — يُنفَّذ في ucReports نفسه
         }
 
         // ══════════════════════════════
@@ -353,46 +440,29 @@ namespace GamesClub
         // ══════════════════════════════
         public void NavigateTo(enScreenType screen, object? param = null)
         {
-            _navigator.Navigate(new NavigationRequest(screen, param));
+            _navigator?.Navigate(new NavigationRequest(screen, param));
 
-            UpdateSidebar(screen);
+            // ★ تحديث الـ Sidebar عبر المدير
+            int index = SidebarManager.GetScreenIndex(screen);
+            _sidebarManager?.UpdateSidebar(index);
+
             lblPageTitle.Text = GetTitle(screen);
-            btnBack.Visible = _navigator.CanGoBack;
+            btnBack.Visible = _navigator?.CanGoBack ?? false;
         }
 
         // ✅ الرجوع للشاشة السابقة
         public void NavigateBack()
         {
-            if (!_navigator.GoBack())
-                return;
+            if (_navigator?.GoBack() != true) return;            
 
-            UpdateSidebar(_navigator.CurrentScreen);
+            //UpdateSidebar(_navigator.CurrentScreen);
+
+            // ★ تحديث الـ Sidebar عبر المدير
+            int index = SidebarManager.GetScreenIndex(_navigator.CurrentScreen);
+            _sidebarManager?.UpdateSidebar(index);
+
             lblPageTitle.Text = GetTitle(_navigator.CurrentScreen);
-            btnBack.Visible = _navigator.CanGoBack;
-        }
-
-        // ══════════════════════════════
-        // Sidebar
-        // ══════════════════════════════
-        private void UpdateSidebar(enScreenType active)
-        {
-            var items = new[]{
-                                (enScreenType.Dashboard, pnlNavItem_ControlPanel, pnlIndicator_ControlPanel, btnNav_Dashboard),
-                                (enScreenType.Games, pnlNavItem_Games, pnlIndicator_Games, btnNav_Games),
-                                (enScreenType.Rooms, pnlNavItem_Rooms, pnlIndicator_Rooms, btnNav_Rooms),
-                                (enScreenType.Members, pnlNavItem_Members, pnlIndicator_Members, btnNav_Members),
-                                (enScreenType.Reports, pnlNavItem_Reports, pnlIndicator_Reports, btnNav_Reports),
-                                (enScreenType.Settings, pnlNavItem_Settings, pnlIndicator_Settings, btnNav_Settings),
-                             };
-
-            foreach (var (type, pnl, indicator, btn) in items)
-            {
-                bool on = type == active;
-                pnl.BackColor = on ? Color.FromArgb(0, 5, 20) : Color.Transparent;
-                indicator.Visible = on;
-                btn.ForeColor = on ? Color.FromArgb(0x79, 0xc0, 0xff) : Color.FromArgb(0x8b, 0x94, 0x9e);
-                btn.Font = on ? _boldFont : _regularFont;
-            }
+            btnBack.Visible = _navigator?.CanGoBack ?? false;
         }
 
         // ══════════════════════════════

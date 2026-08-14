@@ -1,6 +1,9 @@
 ﻿
 using System.Configuration;
-using GamesClubShared;
+using GamesClub.UserControls.Base;
+using GamesClubShared.Enums;
+using GamesClubShared.Network;
+using GamesClubShared.Session;
 
 
 namespace GamesClub
@@ -20,7 +23,7 @@ namespace GamesClub
         private readonly int _serverPort = int.TryParse(System.Configuration.ConfigurationManager.AppSettings["ServerPort"], out int p) ? p : 5555;
 
         // ✅ المرجع للكنترول الفعلي
-        private ctrlBaseGame? _gameControl;
+        private ucBaseGame? _gameControl;
 
 
         // ══════════════════════════════
@@ -50,13 +53,13 @@ namespace GamesClub
         // ✅ تحديد نوع الكنترول من App.config
         private void LoadGameControl()
         {
-            ctrlBaseGame ctrl = _gameType switch
+            ucBaseGame ctrl = _gameType switch
             {
-                "بلياردو" => new ctrl8Pool(),
-                "بلاي ستيشن" => new ctrlPlayStation(),
-                "Pool" => new ctrl8Pool(),
-                "PlayStation" => new ctrlPlayStation(),
-                _ => new ctrl8Pool()
+                "بلياردو" => new uc8Pool(),
+                "بلاي ستيشن" => new ucPlayStation(),
+                "Pool" => new uc8Pool(),
+                "PlayStation" => new ucPlayStation(),
+                _ => new uc8Pool()
             };
 
             // ✅ اشترك في حدث نهاية الجلسة

@@ -1,4 +1,10 @@
-﻿using System;
+﻿using GamesClub_BeL.Entities;
+using GamesClub_BeL.Services;
+using GamesClub_DataAL.Repositories;
+using GamesClubShared.Interfaces.Repositories;
+using GamesClubShared.Session;
+using GamesClubShared.Utilities;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,7 +14,6 @@ using System.Drawing.Printing;
 using System.Reflection;
 using System.Text;
 using System.Windows.Forms;
-using GamesClubShared;
 
 
 namespace GamesClub
@@ -16,9 +21,11 @@ namespace GamesClub
     public partial class frmViewDB : Form
     {
         // ══════════════════════════════
-        // #region Fields
+        // Fields (تعتمد على طبقة الأعمال فقط)
         // ══════════════════════════════
-        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
+        private readonly SESSIONS_BL _sessionsBL;
+        private readonly Reports_BL _reportsBL;
+        private readonly ExportServiceB _exportService;
 
         // ══════════════════════════════
         // #region Constructor
@@ -26,16 +33,18 @@ namespace GamesClub
         public frmViewDB()
         {
             InitializeComponent();
-            Utilities.SetupGrid(dgvSessions);
 
+            Utilities.SetupGrid(dgvSessions);
             Theme.ApplyGridTheme(dgvSessions, Theme.Dark.HeaderBg);
 
-            // أخفِ زر حذف للـ Cashier
-            btnDelete.Enabled = UserModel.Current?.IsAdmin ?? false;
+            ISessionRepository sessionRepo = new SESSIONS_DA();
+            _sessionsBL = new SESSIONS_BL(sessionRepo);
 
-            //clsTheme.StyleButton(btnFilter, clsTheme.Buttons.Success);
+            IReportRepository reportRepo = new Reports_DA();
+            _reportsBL = new Reports_BL(reportRepo);
 
-            //clsTheme.StyleButton(btnDelete, clsTheme.Buttons.Danger);
+            // صلاحية الحذف - أخفِ زر حذف للـ Cashier
+            btnDelete.Enabled = UserSession.IsCurrentUserAdmin();
 
             _loadData();
         }       
@@ -44,20 +53,24 @@ namespace GamesClub
         // تحميل البيانات
         // ══════════════════════════════
         private void _loadData()
-        {
-            dgvSessions.DataSource = _db.GetRecentSessions();
+        {           
+            // جلب آخر الجلسات
+            dgvSessions.DataSource = _sessionsBL.GetRecentSessions();
 
-            decimal today = _db.GetTodayRevenue();
-            lblRevenue.Text = $"Today's Revenue: {today:F2} EGP";
+            // إيرادات اليوم
+            decimal todayRevenue = _reportsBL.GetTodayRevenue();
+            lblRevenue.Text = $"Today's Revenue: {todayRevenue:F2} EGP";
 
-            decimal total = _db.GetTotalRevenue();
-            lblTotal.Text = $"TOTAL Revenue : {total:F2} EGP";
+            // إجمالي الإيرادات
+            decimal totalRevenue = _reportsBL.GetTotalRevenue();
+            lblTotal.Text = $"TOTAL Revenue : {totalRevenue:F2} EGP";
         }
 
         private void _deleteSessions()
         {
             // تحقق من عدد الجلسات مباشرةً
-            if (_db.GetSessionsCount() == 0)
+            int count = _sessionsBL.GetSessionsCount();
+            if (count == 0)
             {
                 MessageBox.Show("There are no sessions to delete.", "Nothing to Delete", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
@@ -70,7 +83,8 @@ namespace GamesClub
 
             if (confirm != DialogResult.Yes) return;
 
-            if (_db.DeleteAllSessions())
+            bool deleted = _sessionsBL.DeleteAllSessions();
+            if (deleted)
             {
                 MessageBox.Show("All sessions deleted successfully.", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 _loadData(); // أعد تحميل البيانات
@@ -99,7 +113,7 @@ namespace GamesClub
         {
 
             // 1. جلب البيانات (نفس التي في الـ DataGridView)
-            DataTable data = _db.GetRecentSessions(100); // أو (_db.GetRecentSessions(100))
+            DataTable data = _sessionsBL.GetRecentSessions(100);
 
             if (data == null || data.Rows.Count == 0)
             {
@@ -107,7 +121,6 @@ namespace GamesClub
                 return;
             }
 
-            // clsGenericPrinter فقط — لا كنترولز إضافية
             using var printer = new GenericPrinter(data, "جلسات نادي البلياردو")
             {
                 HeaderBackColor = Color.DarkBlue,
@@ -135,10 +148,12 @@ namespace GamesClub
                 return;
             }
 
-            dgvSessions.DataSource = _db.GetSessionsByDateRange(from, to);
+            // جلب الجلسات في النطاق
+            dgvSessions.DataSource = _sessionsBL.GetSessionsByDateRange(from, to);
 
             // احسب الـ Revenue الفعلي للفترة
-            decimal periodRevenue = _db.GetRevenueByDateRange(from, to);
+            // حساب الإيرادات في النطاق
+            decimal periodRevenue = _reportsBL.GetTotalRevenueByDateRange(from, to);
             lblRevenue.Text = $"Period Revenue ({from:dd/MM} → {to:dd/MM}): {periodRevenue:F2} EGP";
         }
 
@@ -149,8 +164,8 @@ namespace GamesClub
         // تصدير Excel
         private void btnExport_Click(object sender, EventArgs e)
         {
-            var data = _db.GetRecentSessions(1000);
-            ExcelExporter.ExportToCsv(data, "Pool_Club_Sessions");
+            var data = _sessionsBL.GetRecentSessions(1000);
+            _exportService.ExportToExcel(data, "Pool_Club_Sessions");
         }
 
         // نسخ احتياطي

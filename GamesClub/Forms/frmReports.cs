@@ -5,19 +5,30 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using GamesClub_BeL.Entities;
+using GamesClub_BeL.Services;
+using GamesClub_DataAL.Repositories;
 using GamesClubShared;
+using GamesClubShared.Interfaces.Repositories;
+using GamesClubShared.Utilities;
 
 namespace GamesClub
 {
     public partial class frmReports : Form
     {
-        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
+        private readonly Reports_BL _reportBL;
+        private readonly ExportServiceB _exportServiceB;
+
         private DataTable _currentData;
         private string _currentTitle;
 
         public frmReports()
         {
             InitializeComponent();
+
+            IReportRepository reportRepo = new Reports_DA();
+            _reportBL = new Reports_BL(reportRepo);
+
             Utilities.SetupGrid(dgvReport);
             LoadDailyReport(); // افتح على التقرير اليومي
         }      
@@ -25,19 +36,16 @@ namespace GamesClub
         // ══════════════════════════════════════
         // أزرار التقارير
         // ══════════════════════════════════════
-        private void btnDaily_Click(object sender, EventArgs e)
-            => LoadDailyReport();
+        private void btnDaily_Click(object sender, EventArgs e) => LoadDailyReport();
 
-        private void btnMonthly_Click(object sender, EventArgs e)
-            => LoadMonthlyReport();
+        private void btnMonthly_Click(object sender, EventArgs e) => LoadMonthlyReport();
 
-        private void btnTableStats_Click(object sender, EventArgs e)
-             => LoadTableStats();
+        private void btnTableStats_Click(object sender, EventArgs e) => LoadTableStats();
 
         private void LoadDailyReport()
         {
             _currentTitle = "Daily Revenue Report";
-            _currentData = _db.GetDailyRevenue(30);
+            _currentData = _reportBL.GetDailyRevenue(30);
             dgvReport.DataSource = _currentData;
             lblReportTitle.Text = "📅 Daily Revenue — Last 30 Days";
             UpdateSummary();
@@ -46,7 +54,7 @@ namespace GamesClub
         private void LoadMonthlyReport()
         {
             _currentTitle = "Monthly Revenue Report";
-            _currentData = _db.GetMonthlyRevenue();
+            _currentData = _reportBL.GetMonthlyRevenue();
             dgvReport.DataSource = _currentData;
             lblReportTitle.Text = "📆 Monthly Revenue";
             UpdateSummary();
@@ -55,7 +63,7 @@ namespace GamesClub
         private void LoadTableStats()
         {
             _currentTitle = "Table Statistics";
-            _currentData = _db.GetTableStats();
+            _currentData = _reportBL.GetTableStats();
             dgvReport.DataSource = _currentData;
             lblReportTitle.Text = "🎱 Table Performance";
             UpdateSummary();
@@ -84,7 +92,7 @@ namespace GamesClub
         private void btnExport_Click(object sender, EventArgs e)
         {
             if (_currentData == null) return;
-            ExcelExporter.ExportToCsv(_currentData, _currentTitle);
+            _exportServiceB.ExportToExcel(_currentData, _currentTitle);
         }
 
         private void btnClose_Click(object sender, EventArgs e)

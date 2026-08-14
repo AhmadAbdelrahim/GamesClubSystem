@@ -27,6 +27,7 @@
     <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.0-preview.5.26302.115" />
     <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="11.0.0-preview.5.26302.115" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0-preview.5.26302.115" />
+    <PackageReference Include="QuestPDF" Version="2026.7.2" />
     <PackageReference Include="Stub.System.Data.SQLite.Core.NetStandard" Version="1.0.119" />
     <PackageReference Include="SunnyUI" Version="3.9.7" />
   </ItemGroup>

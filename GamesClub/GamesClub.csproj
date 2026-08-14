@@ -78,52 +78,46 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <AutoGen>True</AutoGen>
     </Compile>
-    <Compile Update="UserControls\RoundButton.cs">
+    <Compile Update="UserControls\Controls\RoundButton.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Update="UserControls\SmoothNavButton.cs">
+    <Compile Update="UserControls\Controls\SmoothNavButton.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Update="UserControls\ctrl8Pool.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Update="UserControls\ctrlBaseDesign.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Update="UserControls\ctrlBaseGame.cs">
+    <Compile Update="UserControls\uc8Pool.cs" />
+    <Compile Update="UserControls\ucBaseDesign.cs" />
+    <Compile Update="UserControls\Base\ucBaseGame.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Update="UserControls\ctrlPlayStation.cs">
+    <Compile Update="UserControls\ucPlayStation.cs" />
+    <Compile Update="UserControls\Base\ucBaseScreen.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Update="UserControls\uc8Pool.cs">
+    <Compile Update="UserControls\Navigation\ucControlPanel.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Update="UserControls\ucBaseScreen.cs">
+    <Compile Update="UserControls\Navigation\ucGames.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Update="UserControls\ucControlPanel.cs">
+    <Compile Update="UserControls\Navigation\ucMembers.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Update="UserControls\ucGames.cs">
+    <Compile Update="UserControls\Navigation\ucPlayRoom.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Update="UserControls\ucMembers.cs">
+    <Compile Update="UserControls\Navigation\ucPlayRooms.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Update="UserControls\ucPlayRoom.cs">
+    <Compile Update="UserControls\Navigation\ucReports.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Update="UserControls\ucPlayRooms.cs">
+    <Compile Update="UserControls\Navigation\ucSettings.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Update="UserControls\ucReports.cs">
+    <Compile Update="UserControls\Cards\ucStationCard.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Update="UserControls\ucSettings.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Update="UserControls\ucStationCard.cs">
+    <Compile Update="UserControls\Cards\ucStationCard1.cs">
       <SubType>UserControl</SubType>
     </Compile>
   </ItemGroup>
@@ -136,13 +130,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="appsettings.Development.json">
+    <None Update="Config\appsettings.Development.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="appsettings.json">
+    <None Update="Config\appsettings.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="appsettings.Production.json">
+    <None Update="Config\appsettings.Production.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Properties\Settings.settings">

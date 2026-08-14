@@ -1,17 +1,21 @@
-﻿using System;
+﻿using GamesClub_BeL.Entities;
+using GamesClub_DataAL;
+using GamesClubShared.Interfaces.Repositories;
+using GamesClubShared.Validators;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using GamesClubShared;
+using GamesClub_DataAL.Repositories;
 
 namespace GamesClub
 {
     public partial class frmFirstSetup : Form
     {
-        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
+        private readonly USERS_BL _usersBL;
 
         // نحتاج اسم النادي في الفورمات الأخرى
         public static string ClubName { get; private set; } = "Pool Club";
@@ -19,6 +23,11 @@ namespace GamesClub
         public frmFirstSetup()
         {
             InitializeComponent();
+
+            // إنشاء الـ BL مع حقن الـ Repository المناسب (مكان التجميع)
+            IUsersRepository repo = new USERS_DA(); // هذا هو المكان الوحيد المسموح به في UI (Composition Root)
+            _usersBL = new USERS_BL(repo);
+
             SetupForm();
         }
 
@@ -110,9 +119,14 @@ namespace GamesClub
             // ══════════════════════════════
             // إنشاء الـ Admin
             // ══════════════════════════════
-            bool created = _db.AddUser(username, password, "Admin");
+            // تعبئة بيانات المستخدم في الـ BL
+            _usersBL.Username = username;
+            _usersBL.Password = password;
+            _usersBL.FullName = "Administrator";
+            _usersBL.Role = "Admin";
+            _usersBL.IsActive = true;
 
-            if (!created)
+            if (! _usersBL.Save())
             {
                 ShowError("فشل في إنشاء الحساب. حاول ثانية.", txtbUsername);
                 return;

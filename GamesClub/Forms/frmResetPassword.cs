@@ -5,13 +5,15 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using GamesClubShared;
+using GamesClub_BeL.Entities;
+using GamesClub_DataAL.Repositories;
+using GamesClubShared.Interfaces.Repositories;
 
 namespace GamesClub
 {
     public partial class frmResetPassword : Form
     {
-        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
+        private readonly USERS_BL _usersBL;
 
         // كود سري محفوظ في Settings — Admin يضبطه
         // Project → Properties → Settings → Add:
@@ -21,6 +23,10 @@ namespace GamesClub
         public frmResetPassword()
         {
             InitializeComponent();
+
+            IUsersRepository _userRepo = new USERS_DA();
+            _usersBL = new USERS_BL(_userRepo);
+
             this.Text = "Reset Password";
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
@@ -61,7 +67,7 @@ namespace GamesClub
                 return;
             }
 
-            bool done = _db.ResetPassword(username, newPass);
+            bool done = _usersBL.ResetPassword(username, newPass);
 
             if (done)
             {

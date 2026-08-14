@@ -1,26 +1,25 @@
-﻿
-using GamesClubShared;
+﻿using GamesClub_DataAL.Repositories;
+using GamesClubShared.Session;
+using GamesClubShared.Utilities;
 
 namespace GamesClub
 {
     public partial class frmLogin : Form
     {
-        private readonly DatabaseHelper _db = DatabaseHelper.Instance;
-        private int _attempts = 0;
+        private readonly USERS_DA _usersDa = new USERS_DA();
 
-        private string _user = "";
-        private string _pass = "";
+        private int _attempts = 0;
 
         public frmLogin()
         {
             InitializeComponent();
-            _db.InitDatabase();
-            _db.InitUsersDatabase();
-            _db.InitQueueDatabase();
+
+            // تهيئة الجداول (إذا لزم الأمر) - يمكن نقلها إلى نقطة بدء التشغيل الرئيسية
+            _usersDa.InitUsersDatabase();
 
             // نسخ احتياطي تلقائي عند فتح البرنامج
             BackupManager.AutoBackupIfNeeded();
-
+ 
             // أول تشغيل؟ — افتح Setup أولاً
             CheckFirstRun();
 
@@ -30,16 +29,17 @@ namespace GamesClub
 
             _showHidePassword();
         }
+
         // ══════════════════════════════
         // First Run Check
         // ══════════════════════════════
         private void CheckFirstRun()
         {
-            if (_db.HasAnyUser()) return; // مستخدمين موجودين = عادي
+            if (_usersDa.HasAnyUser()) return; // مستخدمين موجودين = عادي
 
             // أول تشغيل — افتح Setup
             using var setup = new frmFirstSetup();
-            var result = setup.ShowDialog();
+            setup.ShowDialog();
 
             // لو أغلق بدون إنشاء حساب → Application.Exit في OnFormClosing
         }
@@ -62,48 +62,56 @@ namespace GamesClub
         }
 
         private void AttemptLogin()
-        {
-            string _user = txtbUsername.Text.Trim();
-            string _pass = txtbPassword.Text.Trim();
-            
-            var userModel = _db.Login(_user, _pass);
+        {           
+            string username = txtbUsername.Text.Trim();
+            string password = txtbPassword.Text;
 
-            if (userModel == null)
+            // 1. التحقق من الحقول الفارغة
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+            {
+                lblError.Text = "⚠️ يرجى إدخال اسم المستخدم وكلمة المرور.";
+                lblError.ForeColor = Color.Red;
+
+                btnLogin.Enabled = false;
+                chkShowPassword.Enabled = false;
+                lnkForgotPassword.Enabled = false;
+
+                return;
+            }            
+
+            // 2. محاولة تسجيل الدخول عبر USERS_DA
+            var user = _usersDa.Login(username, password);
+
+            if (user == null)
             {
                 _attempts++;
                 lblError.Text = $"⚠️ اسم المستخدم أو كلمة السر غير صحيحة. محاولة {_attempts} من 3.";
                 lblError.ForeColor = Color.Red;
 
-                // قفل بعد 3 محاولات فاشلة
                 if (_attempts >= 3)
                 {
                     MessageBox.Show("⚠️ عدد محاولات تسجيل الدخول الفاشلة تجاوز الحد المسموح.\nسيتم إغلاق التطبيق.", "قفل أمني",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
                     Application.Exit();
                 }
 
                 txtbUsername.Focus();
                 txtbPassword.Clear();
-
-                //Array.Clear(_passChars, 0, _passChars.Length);  // مسح من الذاكرة
-
                 return;
             }
+            // 3. تسجيل الدخول (حفظ المستخدم في الجلسة)
+            UserSession.Login(user);
 
-            btnLogin.Enabled = true;
-            chkShowPassword.Enabled = true;
-
-            // حفظ المستخدم الحالي - دخول ناجح
-            UserModel.SetCurrentUser(userModel);
-
+            // 4. فتح النافذة الرئيسية
             OpenMainScreen();
         }
 
         // افتح الفورم الرئيسي
         private void OpenMainScreen()
         {
-            var main = new frmGamesClub();
+            // ملاحظة: حسب التصميم، إما
+            // frmDashboard أو frmGamesClub
+            var main = new frmDashboard(); // أو new frmGamesClub()
             this.Hide();
             main.Show();
         }
@@ -112,27 +120,6 @@ namespace GamesClub
         {
             // زر إظهار كلمة المرور
             chkShowPassword.CheckedChanged += (s, e) => txtbPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
-        }
-
-        private bool _isEmptyUsernameAndPasswordTxtb()
-        {
-            _user = txtbUsername.Text.Trim();
-            _pass = txtbPassword.Text;
-
-            if (string.IsNullOrWhiteSpace(_user) || string.IsNullOrWhiteSpace(_pass))
-            {
-                btnLogin.Enabled = false;
-                chkShowPassword.Enabled = false;
-                lnkForgotPassword.Enabled = false;
-                return false;
-            }
-            else
-            {
-                btnLogin.Enabled = true;
-                chkShowPassword.Enabled = true;
-                lnkForgotPassword.Enabled = true;
-                return true;
-            }
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
@@ -148,12 +135,12 @@ namespace GamesClub
 
         private void txtbUsername_TextChanged(object sender, EventArgs e)
         {
-            _isEmptyUsernameAndPasswordTxtb();
+            //_isEmptyUsernameAndPasswordTxtb();
         }
 
         private void txtbPassword_TextChanged(object sender, EventArgs e)
         {
-            _isEmptyUsernameAndPasswordTxtb();
+            //_isEmptyUsernameAndPasswordTxtb();
         }
     }
 }

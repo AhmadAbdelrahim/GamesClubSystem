@@ -42,10 +42,10 @@ namespace GamesClub
             lblCurrentTime = new Label();
             timer2 = new System.Windows.Forms.Timer(components);
             toolTip1 = new ToolTip(components);
-            ctrl8Pool1 = new ctrl8Pool();
-            ctrlPlayStation1 = new ctrlPlayStation();
-            ctrlPlayStation2 = new ctrlPlayStation();
-            ctrlPlayStation3 = new ctrlPlayStation();
+            uc8Pool1 = new uc8Pool();
+            ucPlayStation1 = new ucPlayStation();
+            ucPlayStation2 = new ucPlayStation();
+            ucPlayStation3 = new ucPlayStation();
             btnDashboard = new Button();
             SuspendLayout();
             // 
@@ -159,57 +159,57 @@ namespace GamesClub
             timer2.Interval = 1000;
             timer2.Tick += timer2_Tick;
             // 
-            // ctrl8Pool1
+            // uc8Pool1
             // 
-            ctrl8Pool1.BorderStyle = BorderStyle.FixedSingle;
-            ctrl8Pool1.Font = new Font("Segoe UI", 12F);
-            ctrl8Pool1.HourlyRate = new decimal(new int[] { 100, 0, 0, 0 });
-            ctrl8Pool1.Location = new Point(548, 491);
-            ctrl8Pool1.Margin = new Padding(4);
-            ctrl8Pool1.Name = "ctrl8Pool1";
-            ctrl8Pool1.RightToLeft = RightToLeft.Yes;
-            ctrl8Pool1.Size = new Size(518, 392);
-            ctrl8Pool1.TabIndex = 12;
-            ctrl8Pool1.TableTitle = "ترابيزة";
+            uc8Pool1.BorderStyle = BorderStyle.FixedSingle;
+            uc8Pool1.Font = new Font("Segoe UI", 12F);
+            uc8Pool1.HourlyRate = new decimal(new int[] { 100, 0, 0, 0 });
+            uc8Pool1.Location = new Point(548, 491);
+            uc8Pool1.Margin = new Padding(4);
+            uc8Pool1.Name = "uc8Pool1";
+            uc8Pool1.RightToLeft = RightToLeft.Yes;
+            uc8Pool1.Size = new Size(518, 392);
+            uc8Pool1.TabIndex = 12;
+            uc8Pool1.TableTitle = "ترابيزة";
             // 
-            // ctrlPlayStation1
+            // ucPlayStation1
             // 
-            ctrlPlayStation1.BorderStyle = BorderStyle.FixedSingle;
-            ctrlPlayStation1.Font = new Font("Segoe UI", 12F);
-            ctrlPlayStation1.HourlyRate = new decimal(new int[] { 100, 0, 0, 0 });
-            ctrlPlayStation1.Location = new Point(11, 79);
-            ctrlPlayStation1.Margin = new Padding(4);
-            ctrlPlayStation1.Name = "ctrlPlayStation1";
-            ctrlPlayStation1.RightToLeft = RightToLeft.Yes;
-            ctrlPlayStation1.Size = new Size(518, 392);
-            ctrlPlayStation1.TabIndex = 13;
-            ctrlPlayStation1.TableTitle = "جهاز";
+            ucPlayStation1.BorderStyle = BorderStyle.FixedSingle;
+            ucPlayStation1.Font = new Font("Segoe UI", 12F);
+            ucPlayStation1.HourlyRate = new decimal(new int[] { 100, 0, 0, 0 });
+            ucPlayStation1.Location = new Point(11, 79);
+            ucPlayStation1.Margin = new Padding(4);
+            ucPlayStation1.Name = "ucPlayStation1";
+            ucPlayStation1.RightToLeft = RightToLeft.Yes;
+            ucPlayStation1.Size = new Size(518, 392);
+            ucPlayStation1.TabIndex = 13;
+            ucPlayStation1.TableTitle = "جهاز";
             // 
-            // ctrlPlayStation2
+            // ucPlayStation2
             // 
-            ctrlPlayStation2.BorderStyle = BorderStyle.FixedSingle;
-            ctrlPlayStation2.Font = new Font("Segoe UI", 12F);
-            ctrlPlayStation2.HourlyRate = new decimal(new int[] { 100, 0, 0, 0 });
-            ctrlPlayStation2.Location = new Point(548, 79);
-            ctrlPlayStation2.Margin = new Padding(4);
-            ctrlPlayStation2.Name = "ctrlPlayStation2";
-            ctrlPlayStation2.RightToLeft = RightToLeft.Yes;
-            ctrlPlayStation2.Size = new Size(518, 392);
-            ctrlPlayStation2.TabIndex = 13;
-            ctrlPlayStation2.TableTitle = "جهاز";
+            ucPlayStation2.BorderStyle = BorderStyle.FixedSingle;
+            ucPlayStation2.Font = new Font("Segoe UI", 12F);
+            ucPlayStation2.HourlyRate = new decimal(new int[] { 100, 0, 0, 0 });
+            ucPlayStation2.Location = new Point(548, 79);
+            ucPlayStation2.Margin = new Padding(4);
+            ucPlayStation2.Name = "ucPlayStation2";
+            ucPlayStation2.RightToLeft = RightToLeft.Yes;
+            ucPlayStation2.Size = new Size(518, 392);
+            ucPlayStation2.TabIndex = 13;
+            ucPlayStation2.TableTitle = "جهاز";
             // 
-            // ctrlPlayStation3
+            // ucPlayStation3
             // 
-            ctrlPlayStation3.BorderStyle = BorderStyle.FixedSingle;
-            ctrlPlayStation3.Font = new Font("Segoe UI", 12F);
-            ctrlPlayStation3.HourlyRate = new decimal(new int[] { 100, 0, 0, 0 });
-            ctrlPlayStation3.Location = new Point(11, 491);
-            ctrlPlayStation3.Margin = new Padding(4);
-            ctrlPlayStation3.Name = "ctrlPlayStation3";
-            ctrlPlayStation3.RightToLeft = RightToLeft.Yes;
-            ctrlPlayStation3.Size = new Size(518, 392);
-            ctrlPlayStation3.TabIndex = 13;
-            ctrlPlayStation3.TableTitle = "جهاز";
+            ucPlayStation3.BorderStyle = BorderStyle.FixedSingle;
+            ucPlayStation3.Font = new Font("Segoe UI", 12F);
+            ucPlayStation3.HourlyRate = new decimal(new int[] { 100, 0, 0, 0 });
+            ucPlayStation3.Location = new Point(11, 491);
+            ucPlayStation3.Margin = new Padding(4);
+            ucPlayStation3.Name = "ucPlayStation3";
+            ucPlayStation3.RightToLeft = RightToLeft.Yes;
+            ucPlayStation3.Size = new Size(518, 392);
+            ucPlayStation3.TabIndex = 13;
+            ucPlayStation3.TableTitle = "جهاز";
             // 
             // btnDashboard
             // 
@@ -227,10 +227,10 @@ namespace GamesClub
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1069, 898);
             Controls.Add(btnDashboard);
-            Controls.Add(ctrlPlayStation3);
-            Controls.Add(ctrlPlayStation2);
-            Controls.Add(ctrlPlayStation1);
-            Controls.Add(ctrl8Pool1);
+            Controls.Add(ucPlayStation3);
+            Controls.Add(ucPlayStation2);
+            Controls.Add(ucPlayStation1);
+            Controls.Add(uc8Pool1);
             Controls.Add(lblCurrentTime);
             Controls.Add(btnLogout);
             Controls.Add(btnBackup);
@@ -264,10 +264,10 @@ namespace GamesClub
         private Label lblCurrentTime;
         private System.Windows.Forms.Timer timer2;
         private ToolTip toolTip1;
-        private ctrl8Pool ctrl8Pool1;
-        private ctrlPlayStation ctrlPlayStation1;
-        private ctrlPlayStation ctrlPlayStation2;
-        private ctrlPlayStation ctrlPlayStation3;
+        private uc8Pool uc8Pool1;
+        private ucPlayStation ucPlayStation1;
+        private ucPlayStation ucPlayStation2;
+        private ucPlayStation ucPlayStation3;
         private Button btnDashboard;
     }
 }
