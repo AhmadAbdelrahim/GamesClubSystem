@@ -1,9 +1,9 @@
 # Games Club System
 A Windows desktop app for running a gaming club: members, device sessions, rentals, waiting queue and reports, with a server/client setup for the club's stations.
-Built with C# and Windows Forms. Data is stored locally in SQLite.
+Built with C# (.NET 8), Windows Forms and the SunnyUI control library. Data is stored locally in SQLite.
 
-## Why this project exists
-I built it for a real games club use case, as my own project after finishing the ProgrammingAdvices C# and database roadmap. It is the project where I put the layered-design habits I learned into something I actually use.
+## Origin
+This started from a project in the ProgrammingAdvices roadmap. I then extended it and grew it well beyond the course version. The features below describe what the app does today.
 
 ## Features
 - Member management: add members, view member details
@@ -21,8 +21,8 @@ I built it for a real games club use case, as my own project after finishing the
 ## Tech stack
 | Area | Choice |
 | --- | --- |
-| Language | C# |
-| UI | Windows Forms (.NET Framework) |
+| Language | C# (.NET 8) |
+| UI | Windows Forms + SunnyUI |
 | Database | SQLite (System.Data.SQLite) |
 | Networking | TCP server and client classes |
 | IDE | Visual Studio |
@@ -36,13 +36,14 @@ GamesClub/
 ```
 
 ## Getting started
-1. Clone the repo.
-2. Open `GamesClub.slnx` in a recent Visual Studio.
-3. Restore NuGet packages and build.
-4. Run the app. The first-run setup screen creates the initial configuration.
+1. Install the .NET 8 SDK and Visual Studio 2022 or later.
+2. Clone the repo.
+3. Open `GamesClub.slnx` in Visual Studio.
+4. Restore NuGet packages and build.
+5. Run the app. The first-run setup screen creates the initial configuration.
 
 ## Status
-Active personal project. Features and screens are still changing.
+Work in progress. The core features above are working, and I'm continuing to develop it, including a possible move from SQLite to SQL Server.
 
 ## Author
-Ahmad AbdulRahim. Graphic designer learning software development.
+Ahmad AbdulRahim
