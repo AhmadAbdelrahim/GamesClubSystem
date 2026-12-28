@@ -1,4 +1,7 @@
-﻿namespace GamesClub
+﻿
+using GamesClub.UserControls.Cards;
+
+namespace GamesClub
 {
     partial class frmAddMember
     {
@@ -28,10 +31,19 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "frmAddMember";
+            SuspendLayout();
+            // 
+            // frmAddMember
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(13, 17, 23);
+            ClientSize = new Size(392, 825);
+            FormBorderStyle = FormBorderStyle.None;
+            Name = "frmAddMember";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "frmAddMember";
+            ResumeLayout(false);
         }
 
         #endregion

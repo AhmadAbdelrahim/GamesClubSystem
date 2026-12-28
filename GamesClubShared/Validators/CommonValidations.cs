@@ -31,11 +31,18 @@ namespace GamesClubShared.Validators
         /// </summary>
         public static bool IsValidEmail(string email)
         {
-            if (string.IsNullOrWhiteSpace(email)) return true; // البريد اختياري
+            if (string.IsNullOrWhiteSpace(email)) return true;
+
+            string trimmedEmail = email.Trim();
+            string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$";
+
+            if (!System.Text.RegularExpressions.Regex.IsMatch(trimmedEmail, pattern))
+                return false;
+
             try
             {
-                var addr = new System.Net.Mail.MailAddress(email);
-                return addr.Address == email;
+                var addr = new System.Net.Mail.MailAddress(trimmedEmail);
+                return addr.Address == trimmedEmail;
             }
             catch
             {
@@ -49,7 +56,11 @@ namespace GamesClubShared.Validators
         public static bool IsValidPhone(string phone)
         {
             if (string.IsNullOrWhiteSpace(phone)) return true;
-            return phone.All(char.IsDigit);
+
+            string trimmedPhone = phone.Trim();
+            string digits = trimmedPhone.StartsWith("+")? trimmedPhone.Substring(1) : trimmedPhone;
+
+            return digits.Length >= 10 && digits.Length <= 15 && digits.All(char.IsDigit);
         }
 
         /// <summary>

@@ -24,6 +24,7 @@
         public DateTime? LastSessionDate { get; init; }   // nullable — قد لا يلعب بعد
         public DateTime UpdatedAt { get; init; } = DateTime.Now;
         public string? Notes { get; init; }
+        public byte[]? ProfileImage { get; init; }
 
         // ══════════════════════════════════════
         // خصائص مساعدة (تحتاج إلى بيانات إضافية من جداول أخرى، لكن يمكن إضافتها لاحقاً)

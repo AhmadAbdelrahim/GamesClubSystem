@@ -27,6 +27,7 @@ namespace GamesClub_BeL.Entities
         public DateTime? LastSessionDate { get; set; }
         public DateTime UpdatedAt { get; set; }
         public string? Notes { get; set; }
+        public byte[]? ProfileImage { get; set; } // ⭐ تخزين صورة العضو كبايتات
 
         // التبعية المحقونة (تعرف الواجهة فقط)
         private readonly IPlayerRepository _repository;
@@ -59,6 +60,7 @@ namespace GamesClub_BeL.Entities
             this.LastSessionDate = player.LastSessionDate;
             this.UpdatedAt = player.UpdatedAt;
             this.Notes = player.Notes;
+            this.ProfileImage = player.ProfileImage; // ★ تحميل الصورة من قاعدة البيانات
             Mode = enMode.Update;
         }
 
@@ -187,6 +189,7 @@ namespace GamesClub_BeL.Entities
             LastSessionDate = null;
             UpdatedAt = DateTime.Now;
             Notes = null;
+            ProfileImage = null;
         }
 
         // ★ بناء كائن PlayerModel (مرة واحدة عند الحفظ فقط)
@@ -209,7 +212,8 @@ namespace GamesClub_BeL.Entities
                 CreatedAt = this.CreatedAt,
                 LastSessionDate = this.LastSessionDate,
                 UpdatedAt = this.UpdatedAt,
-                Notes = this.Notes
+                Notes = this.Notes,
+                ProfileImage = this.ProfileImage
             };
         }
     }

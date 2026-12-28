@@ -18,6 +18,26 @@ namespace GamesClub_DataAL.Repositories
     /// </summary>
     public sealed class PLAYERS_DA : DbUtilities, IPlayerRepository
     {
+
+        // ✅ 1. إضافة حقل Lazy لضمان التهيئة مرة واحدة فقط
+        private readonly Lazy<object> _ensureTableCreated;
+
+        // ══════════════════════════════════════
+        // Constructor
+        // ══════════════════════════════════════
+        public PLAYERS_DA()
+        {
+            // ✅ تهيئة الدالة Lazy: سيتم تنفيذ InitPlayersDatabase() فقط عند أول استدعاء لـ EnsureTableExists()
+            _ensureTableCreated = new Lazy<object>(() =>
+            {
+                InitPlayersDatabase();
+                return new object();
+            });
+        }
+
+        // ✅ 2. دالة مساعدة لتفعيل التهيئة
+        private void EnsureTableExists() => _ = _ensureTableCreated.Value;
+
         // ══════════════════════════════════════
         // INIT
         // ══════════════════════════════════════
@@ -27,33 +47,61 @@ namespace GamesClub_DataAL.Repositories
             using var transaction = conn.BeginTransaction();
 
             try
-            {
-                const string sql = @"
-                    CREATE TABLE IF NOT EXISTS Players (
-                        PlayerId            INTEGER PRIMARY KEY AUTOINCREMENT,
-                        PlayerName          TEXT NOT NULL UNIQUE,
-                        PhoneNumber         TEXT UNIQUE,
-                        Email               TEXT UNIQUE,
-                        TotalSessions       INTEGER NOT NULL DEFAULT 0,
-                        TotalSpent          REAL NOT NULL DEFAULT 0.0,
-                        IsRegular           INTEGER NOT NULL DEFAULT 0,
-                        DiscountPercentage  REAL NOT NULL DEFAULT 0.0,
-                        PreferredGameTypeId INTEGER REFERENCES GameTypes(Id),
-                        PreferredTableId    INTEGER REFERENCES GameTables(Id),
-                        IsActive            INTEGER NOT NULL DEFAULT 1,
-                        CreatedAt           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
-                        LastSessionDate     TEXT,
-                        UpdatedAt           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
-                        Notes               TEXT
-                    );
+            {             
+                // جدول Players (الجدول الفرعي)
+                const string sqlPlayers = @" CREATE TABLE IF NOT EXISTS Players (
+                                                PlayerId            INTEGER PRIMARY KEY AUTOINCREMENT,
+                                                PlayerName          TEXT NOT NULL UNIQUE,
+                                                PhoneNumber         TEXT UNIQUE,
+                                                Email               TEXT UNIQUE,
+                                                TotalSessions       INTEGER NOT NULL DEFAULT 0,
+                                                TotalSpent          REAL NOT NULL DEFAULT 0.0,
+                                                IsRegular           INTEGER NOT NULL DEFAULT 0,
+                                                DiscountPercentage  REAL NOT NULL DEFAULT 0.0,
+                                                PreferredGameTypeId INTEGER REFERENCES GameTypes(Id),
+                                                PreferredTableId    INTEGER REFERENCES GameTables(Id),
+                                                IsActive            INTEGER NOT NULL DEFAULT 1,
+                                                CreatedAt           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
+                                                LastSessionDate     TEXT,
+                                                UpdatedAt           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
+                                                Notes               TEXT,
+                                                ProfileImage        BLOB
+                                            );
 
-                    CREATE INDEX IF NOT EXISTS idx_players_name ON Players(PlayerName);
-                    CREATE INDEX IF NOT EXISTS idx_players_phone ON Players(PhoneNumber);
-                    CREATE INDEX IF NOT EXISTS idx_players_email ON Players(Email);
-                    CREATE INDEX IF NOT EXISTS idx_players_active ON Players(IsActive);";
+                                            CREATE INDEX IF NOT EXISTS idx_players_name ON Players(PlayerName);
+                                            CREATE INDEX IF NOT EXISTS idx_players_phone ON Players(PhoneNumber);
+                                            CREATE INDEX IF NOT EXISTS idx_players_email ON Players(Email);
+                                            CREATE INDEX IF NOT EXISTS idx_players_active ON Players(IsActive);";
 
-                using var cmd = new SQLiteCommand(sql, conn, transaction);
+
+                // ✅ تنفيذ الأوامر بالتسلسل الصحيح
+                using var cmd = new SQLiteCommand(sqlPlayers, conn, transaction);
                 cmd.ExecuteNonQuery();
+             
+                // ترقية قاعدة البيانات القديمة إذا كان عمود الصورة غير موجود
+                var hasProfileImage = false;
+                cmd.CommandText = "PRAGMA table_info(Players);";
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        if (string.Equals(
+                                reader["name"]?.ToString(),
+                                "ProfileImage",
+                                StringComparison.OrdinalIgnoreCase))
+                        {
+                            hasProfileImage = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (!hasProfileImage)
+                {
+                    cmd.CommandText = "ALTER TABLE Players ADD COLUMN ProfileImage BLOB;";
+                    cmd.ExecuteNonQuery();
+                }
 
                 transaction.Commit();
                 Logger.Log("✅ Players table initialized successfully");
@@ -71,17 +119,17 @@ namespace GamesClub_DataAL.Repositories
         // ══════════════════════════════════════
         public PlayerModel? GetPlayerById(int playerId)
         {
+            EnsureTableExists(); // ✅ أول سطر
             try
             {
                 using var conn = OpenConnection();
-                const string sql = @"
-                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
-                           TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
-                           PreferredGameTypeId, PreferredTableId, IsActive,
-                           CreatedAt, LastSessionDate, UpdatedAt, Notes
-                    FROM Players
-                    WHERE PlayerId = @id
-                    LIMIT 1";
+                const string sql = @" SELECT PlayerId, PlayerName, PhoneNumber, Email,
+                                           TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
+                                           PreferredGameTypeId, PreferredTableId, IsActive,
+                                           CreatedAt, LastSessionDate, UpdatedAt, Notes, ProfileImage
+                                    FROM Players
+                                    WHERE PlayerId = @id
+                                    LIMIT 1";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@id", playerId);
@@ -98,19 +146,20 @@ namespace GamesClub_DataAL.Repositories
 
         public PlayerModel? GetPlayerByName(string playerName)
         {
+            EnsureTableExists(); // ✅
+
             if (string.IsNullOrWhiteSpace(playerName)) return null;
 
             try
             {
                 using var conn = OpenConnection();
-                const string sql = @"
-                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
-                           TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
-                           PreferredGameTypeId, PreferredTableId, IsActive,
-                           CreatedAt, LastSessionDate, UpdatedAt, Notes
-                    FROM Players
-                    WHERE PlayerName = @name
-                    LIMIT 1";
+                const string sql = @" SELECT PlayerId, PlayerName, PhoneNumber, Email,
+                                           TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
+                                           PreferredGameTypeId, PreferredTableId, IsActive,
+                                           CreatedAt, LastSessionDate, UpdatedAt, Notes, ProfileImage
+                                    FROM Players
+                                    WHERE PlayerName = @name
+                                    LIMIT 1";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@name", playerName.Trim());
@@ -127,18 +176,19 @@ namespace GamesClub_DataAL.Repositories
 
         public DataTable GetAllPlayers()
         {
+            EnsureTableExists(); // ✅
+
             try
             {
                 var dt = new DataTable();
                 using var conn = OpenConnection();
-                const string sql = @"
-                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
-                           TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
-                           PreferredGameTypeId, PreferredTableId, IsActive,
-                           CreatedAt, LastSessionDate, UpdatedAt, Notes,
-                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
-                    FROM Players
-                    ORDER BY PlayerName";
+                const string sql = @" SELECT PlayerId, PlayerName, PhoneNumber, Email,
+                                           TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
+                                           PreferredGameTypeId, PreferredTableId, IsActive,
+                                           CreatedAt, LastSessionDate, UpdatedAt, Notes, ProfileImage,
+                                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
+                                    FROM Players
+                                    ORDER BY PlayerName";
 
                 using var adapter = new SQLiteDataAdapter(new SQLiteCommand(sql, conn));
                 adapter.Fill(dt);
@@ -156,17 +206,18 @@ namespace GamesClub_DataAL.Repositories
         // ══════════════════════════════════════
         public async Task<PlayerModel?> GetPlayerByIdAsync(int playerId, CancellationToken ct = default)
         {
+            EnsureTableExists(); // ✅
+
             try
             {
                 using var conn = await OpenConnectionAsync(ct);
-                const string sql = @"
-                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
-                           TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
-                           PreferredGameTypeId, PreferredTableId, IsActive,
-                           CreatedAt, LastSessionDate, UpdatedAt, Notes
-                    FROM Players
-                    WHERE PlayerId = @id
-                    LIMIT 1";
+                const string sql = @" SELECT PlayerId, PlayerName, PhoneNumber, Email,
+                                           TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
+                                           PreferredGameTypeId, PreferredTableId, IsActive,
+                                           CreatedAt, LastSessionDate, UpdatedAt, Notes, ProfileImage
+                                    FROM Players
+                                    WHERE PlayerId = @id
+                                    LIMIT 1";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@id", playerId);
@@ -193,14 +244,13 @@ namespace GamesClub_DataAL.Repositories
             try
             {
                 using var conn = await OpenConnectionAsync(ct);
-                const string sql = @"
-                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
-                           TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
-                           PreferredGameTypeId, PreferredTableId, IsActive,
-                           CreatedAt, LastSessionDate, UpdatedAt, Notes
-                    FROM Players
-                    WHERE PlayerName = @name
-                    LIMIT 1";
+                const string sql = @" SELECT PlayerId, PlayerName, PhoneNumber, Email,
+                                           TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
+                                           PreferredGameTypeId, PreferredTableId, IsActive,
+                                           CreatedAt, LastSessionDate, UpdatedAt, Notes, ProfileImage
+                                    FROM Players
+                                    WHERE PlayerName = @name
+                                    LIMIT 1";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@name", playerName.Trim());
@@ -226,14 +276,13 @@ namespace GamesClub_DataAL.Repositories
             {
                 var dt = new DataTable();
                 using var conn = await OpenConnectionAsync(ct);
-                const string sql = @"
-                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
-                           TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
-                           PreferredGameTypeId, PreferredTableId, IsActive,
-                           CreatedAt, LastSessionDate, UpdatedAt, Notes,
-                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
-                    FROM Players
-                    ORDER BY PlayerName";
+                const string sql = @" SELECT PlayerId, PlayerName, PhoneNumber, Email,
+                                           TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
+                                           PreferredGameTypeId, PreferredTableId, IsActive,
+                                           CreatedAt, LastSessionDate, UpdatedAt, Notes, ProfileImage,
+                                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
+                                    FROM Players
+                                    ORDER BY PlayerName";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 using var reader = await cmd.ExecuteReaderAsync(ct);
@@ -257,23 +306,25 @@ namespace GamesClub_DataAL.Repositories
         // ══════════════════════════════════════
         public int AddPlayer(PlayerModel player)
         {
+            EnsureTableExists(); // ✅ هذا السطر الحاسم
+
             if (!ValidatePlayer(player)) return -1;
 
             try
             {
                 using var conn = OpenConnection();
                 const string sql = @"
-                    INSERT INTO Players
-                        (PlayerName, PhoneNumber, Email,
-                         TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
-                         PreferredGameTypeId, PreferredTableId, IsActive,
-                         LastSessionDate, Notes)
-                    VALUES
-                        (@name, @phone, @email,
-                         @sessions, @spent, @regular, @discount,
-                         @gameType, @table, @active,
-                         @lastSession, @notes);
-                    SELECT last_insert_rowid();";
+                                    INSERT INTO Players
+                                        (PlayerName, PhoneNumber, Email,
+                                         TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
+                                         PreferredGameTypeId, PreferredTableId, IsActive,
+                                         LastSessionDate, Notes, ProfileImage)
+                                    VALUES
+                                        (@name, @phone, @email,
+                                         @sessions, @spent, @regular, @discount,
+                                         @gameType, @table, @active,
+                                         @lastSession, @notes, @profileImage);
+                                    SELECT last_insert_rowid();";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 BindPlayer(cmd, player);
@@ -290,27 +341,30 @@ namespace GamesClub_DataAL.Repositories
 
         public bool UpdatePlayer(PlayerModel player)
         {
+            EnsureTableExists(); // ✅
+
             if (!ValidatePlayer(player) || player.PlayerId <= 0) return false;
 
             try
             {
                 using var conn = OpenConnection();
                 const string sql = @"
-                    UPDATE Players SET
-                        PlayerName          = @name,
-                        PhoneNumber         = @phone,
-                        Email               = @email,
-                        TotalSessions       = @sessions,
-                        TotalSpent          = @spent,
-                        IsRegular           = @regular,
-                        DiscountPercentage  = @discount,
-                        PreferredGameTypeId = @gameType,
-                        PreferredTableId    = @table,
-                        IsActive            = @active,
-                        LastSessionDate     = @lastSession,
-                        Notes               = @notes,
-                        UpdatedAt           = strftime('%Y-%m-%d %H:%M:%S','now','localtime')
-                    WHERE PlayerId = @id";
+                                    UPDATE Players SET
+                                        PlayerName          = @name,
+                                        PhoneNumber         = @phone,
+                                        Email               = @email,
+                                        TotalSessions       = @sessions,
+                                        TotalSpent          = @spent,
+                                        IsRegular           = @regular,
+                                        DiscountPercentage  = @discount,
+                                        PreferredGameTypeId = @gameType,
+                                        PreferredTableId    = @table,
+                                        IsActive            = @active,
+                                        LastSessionDate     = @lastSession,
+                                        Notes               = @notes,
+                                        UpdatedAt           = strftime('%Y-%m-%d %H:%M:%S','now','localtime'),
+                                        ProfileImage        = @profileImage
+                                    WHERE PlayerId = @id";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@id", player.PlayerId);
@@ -327,14 +381,16 @@ namespace GamesClub_DataAL.Repositories
 
         public bool DeactivatePlayer(int playerId)
         {
+            EnsureTableExists(); // ✅
+
             try
             {
                 using var conn = OpenConnection();
                 const string sql = @"
-                    UPDATE Players
-                    SET IsActive = 0,
-                        UpdatedAt = strftime('%Y-%m-%d %H:%M:%S','now','localtime')
-                    WHERE PlayerId = @id";
+                                    UPDATE Players
+                                    SET IsActive = 0,
+                                        UpdatedAt = strftime('%Y-%m-%d %H:%M:%S','now','localtime')
+                                    WHERE PlayerId = @id";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@id", playerId);
@@ -349,6 +405,8 @@ namespace GamesClub_DataAL.Repositories
 
         public bool DeletePlayer(int playerId)
         {
+            EnsureTableExists(); // ✅
+
             try
             {
                 using var conn = OpenConnection();
@@ -370,23 +428,25 @@ namespace GamesClub_DataAL.Repositories
         // ══════════════════════════════════════
         public async Task<int> AddPlayerAsync(PlayerModel player, CancellationToken ct = default)
         {
+            EnsureTableExists(); // ✅
+
             if (!ValidatePlayer(player)) return -1;
 
             try
             {
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-                    INSERT INTO Players
-                        (PlayerName, PhoneNumber, Email,
-                         TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
-                         PreferredGameTypeId, PreferredTableId, IsActive,
-                         LastSessionDate, Notes)
-                    VALUES
-                        (@name, @phone, @email,
-                         @sessions, @spent, @regular, @discount,
-                         @gameType, @table, @active,
-                         @lastSession, @notes);
-                    SELECT last_insert_rowid();";
+                                    INSERT INTO Players
+                                        (PlayerName, PhoneNumber, Email,
+                                         TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
+                                         PreferredGameTypeId, PreferredTableId, IsActive,
+                                         LastSessionDate, Notes, ProfileImage)
+                                    VALUES
+                                        (@name, @phone, @email,
+                                         @sessions, @spent, @regular, @discount,
+                                         @gameType, @table, @active,
+                                         @lastSession, @notes, @profileImage);
+                                    SELECT last_insert_rowid();";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 BindPlayer(cmd, player);
@@ -414,21 +474,22 @@ namespace GamesClub_DataAL.Repositories
             {
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-                    UPDATE Players SET
-                        PlayerName          = @name,
-                        PhoneNumber         = @phone,
-                        Email               = @email,
-                        TotalSessions       = @sessions,
-                        TotalSpent          = @spent,
-                        IsRegular           = @regular,
-                        DiscountPercentage  = @discount,
-                        PreferredGameTypeId = @gameType,
-                        PreferredTableId    = @table,
-                        IsActive            = @active,
-                        LastSessionDate     = @lastSession,
-                        Notes               = @notes,
-                        UpdatedAt           = strftime('%Y-%m-%d %H:%M:%S','now','localtime')
-                    WHERE PlayerId = @id";
+                                    UPDATE Players SET
+                                        PlayerName          = @name,
+                                        PhoneNumber         = @phone,
+                                        Email               = @email,
+                                        TotalSessions       = @sessions,
+                                        TotalSpent          = @spent,
+                                        IsRegular           = @regular,
+                                        DiscountPercentage  = @discount,
+                                        PreferredGameTypeId = @gameType,
+                                        PreferredTableId    = @table,
+                                        IsActive            = @active,
+                                        LastSessionDate     = @lastSession,
+                                        Notes               = @notes,
+                                        UpdatedAt           = strftime('%Y-%m-%d %H:%M:%S','now','localtime'),
+                                        ProfileImage        = @profileImage
+                                    WHERE PlayerId = @id";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@id", player.PlayerId);
@@ -454,10 +515,10 @@ namespace GamesClub_DataAL.Repositories
             {
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-                    UPDATE Players
-                    SET IsActive = 0,
-                        UpdatedAt = strftime('%Y-%m-%d %H:%M:%S','now','localtime')
-                    WHERE PlayerId = @id";
+                                    UPDATE Players
+                                    SET IsActive = 0,
+                                        UpdatedAt = strftime('%Y-%m-%d %H:%M:%S','now','localtime')
+                                    WHERE PlayerId = @id";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@id", playerId);
@@ -595,11 +656,11 @@ namespace GamesClub_DataAL.Repositories
             {
                 using var conn = OpenConnection();
                 const string sql = @"
-                    UPDATE Players SET
-                        LastSessionDate = @lastSession,
-                        TotalSessions = TotalSessions + 1,
-                        UpdatedAt = strftime('%Y-%m-%d %H:%M:%S','now','localtime')
-                    WHERE PlayerId = @id";
+                                    UPDATE Players SET
+                                        LastSessionDate = @lastSession,
+                                        TotalSessions = TotalSessions + 1,
+                                        UpdatedAt = strftime('%Y-%m-%d %H:%M:%S','now','localtime')
+                                    WHERE PlayerId = @id";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@lastSession", lastSessionDate.ToString("yyyy-MM-dd HH:mm:ss"));
@@ -620,11 +681,11 @@ namespace GamesClub_DataAL.Repositories
             {
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-                    UPDATE Players SET
-                        LastSessionDate = @lastSession,
-                        TotalSessions = TotalSessions + 1,
-                        UpdatedAt = strftime('%Y-%m-%d %H:%M:%S','now','localtime')
-                    WHERE PlayerId = @id";
+                                    UPDATE Players SET
+                                        LastSessionDate = @lastSession,
+                                        TotalSessions = TotalSessions + 1,
+                                        UpdatedAt = strftime('%Y-%m-%d %H:%M:%S','now','localtime')
+                                    WHERE PlayerId = @id";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@lastSession", lastSessionDate.ToString("yyyy-MM-dd HH:mm:ss"));
@@ -660,14 +721,14 @@ namespace GamesClub_DataAL.Repositories
                 var dt = new DataTable();
                 using var conn = OpenConnection();
                 const string sql = @"
-                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
-                           TotalSessions, TotalSpent, IsRegular,
-                           LastSessionDate, IsActive,
-                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
-                    FROM Players
-                    WHERE IsActive = 1
-                    ORDER BY TotalSpent DESC
-                    LIMIT @count";
+                                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
+                                           TotalSessions, TotalSpent, IsRegular,
+                                           LastSessionDate, IsActive,
+                                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
+                                    FROM Players
+                                    WHERE IsActive = 1
+                                    ORDER BY TotalSpent DESC
+                                    LIMIT @count";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@count", count);
@@ -694,14 +755,14 @@ namespace GamesClub_DataAL.Repositories
                 var dt = new DataTable();
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
-                           TotalSessions, TotalSpent, IsRegular,
-                           LastSessionDate, IsActive,
-                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
-                    FROM Players
-                    WHERE IsActive = 1
-                    ORDER BY TotalSpent DESC
-                    LIMIT @count";
+                                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
+                                           TotalSessions, TotalSpent, IsRegular,
+                                           LastSessionDate, IsActive,
+                                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
+                                    FROM Players
+                                    WHERE IsActive = 1
+                                    ORDER BY TotalSpent DESC
+                                    LIMIT @count";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@count", count);
@@ -731,13 +792,13 @@ namespace GamesClub_DataAL.Repositories
                 var dt = new DataTable();
                 using var conn = OpenConnection();
                 const string sql = @"
-                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
-                           TotalSessions, TotalSpent, DiscountPercentage,
-                           LastSessionDate, IsActive,
-                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
-                    FROM Players
-                    WHERE IsRegular = 1
-                    ORDER BY TotalSpent DESC";
+                                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
+                                           TotalSessions, TotalSpent, DiscountPercentage,
+                                           LastSessionDate, IsActive,
+                                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
+                                    FROM Players
+                                    WHERE IsRegular = 1
+                                    ORDER BY TotalSpent DESC";
 
                 using var adapter = new SQLiteDataAdapter(new SQLiteCommand(sql, conn));
                 adapter.Fill(dt);
@@ -760,13 +821,13 @@ namespace GamesClub_DataAL.Repositories
                 var dt = new DataTable();
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
-                           TotalSessions, TotalSpent, DiscountPercentage,
-                           LastSessionDate, IsActive,
-                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
-                    FROM Players
-                    WHERE IsRegular = 1
-                    ORDER BY TotalSpent DESC";
+                                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
+                                           TotalSessions, TotalSpent, DiscountPercentage,
+                                           LastSessionDate, IsActive,
+                                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
+                                    FROM Players
+                                    WHERE IsRegular = 1
+                                    ORDER BY TotalSpent DESC";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 using var reader = await cmd.ExecuteReaderAsync(ct);
@@ -795,13 +856,13 @@ namespace GamesClub_DataAL.Repositories
                 var dt = new DataTable();
                 using var conn = OpenConnection();
                 const string sql = @"
-                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
-                           TotalSessions, TotalSpent, IsRegular,
-                           LastSessionDate, IsActive,
-                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
-                    FROM Players
-                    WHERE PreferredGameTypeId = @gameTypeId
-                    ORDER BY TotalSpent DESC";
+                                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
+                                           TotalSessions, TotalSpent, IsRegular,
+                                           LastSessionDate, IsActive,
+                                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
+                                    FROM Players
+                                    WHERE PreferredGameTypeId = @gameTypeId
+                                    ORDER BY TotalSpent DESC";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@gameTypeId", gameTypeId);
@@ -826,13 +887,13 @@ namespace GamesClub_DataAL.Repositories
                 var dt = new DataTable();
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
-                           TotalSessions, TotalSpent, IsRegular,
-                           LastSessionDate, IsActive,
-                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
-                    FROM Players
-                    WHERE PreferredGameTypeId = @gameTypeId
-                    ORDER BY TotalSpent DESC";
+                                    SELECT PlayerId, PlayerName, PhoneNumber, Email,
+                                           TotalSessions, TotalSpent, IsRegular,
+                                           LastSessionDate, IsActive,
+                                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
+                                    FROM Players
+                                    WHERE PreferredGameTypeId = @gameTypeId
+                                    ORDER BY TotalSpent DESC";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@gameTypeId", gameTypeId);
@@ -867,13 +928,13 @@ namespace GamesClub_DataAL.Repositories
                 {
                     // استعلام حساب الإحصائيات من جدول Sessions
                     const string calcSql = @"
-                        SELECT
-                            COUNT(*) AS TotalSessions,
-                            COALESCE(SUM(NetAmount), 0) AS TotalSpent
-                        FROM Sessions
-                        WHERE PlayerId = @playerId
-                          AND IsCancelled = 0
-                          AND PaymentStatus = 'Paid'";
+                                            SELECT
+                                                COUNT(*) AS TotalSessions,
+                                                COALESCE(SUM(NetAmount), 0) AS TotalSpent
+                                            FROM Sessions
+                                            WHERE PlayerId = @playerId
+                                              AND IsCancelled = 0
+                                              AND PaymentStatus = 'Paid'";
 
                     int totalSessions = 0;
                     decimal totalSpent = 0;
@@ -889,11 +950,11 @@ namespace GamesClub_DataAL.Repositories
 
                     // تحديث جدول Players
                     const string updateSql = @"
-                        UPDATE Players
-                        SET TotalSessions = @sessions,
-                            TotalSpent = @spent,
-                            UpdatedAt = strftime('%Y-%m-%d %H:%M:%S','now','localtime')
-                        WHERE PlayerId = @id";
+                                                UPDATE Players
+                                                SET TotalSessions = @sessions,
+                                                    TotalSpent = @spent,
+                                                    UpdatedAt = strftime('%Y-%m-%d %H:%M:%S','now','localtime')
+                                                WHERE PlayerId = @id";
 
                     using var updateCmd = new SQLiteCommand(updateSql, conn, transaction);
                     updateCmd.Parameters.AddWithValue("@sessions", totalSessions);
@@ -932,13 +993,13 @@ namespace GamesClub_DataAL.Repositories
                 {
                     // استعلام حساب الإحصائيات من جدول Sessions
                     const string calcSql = @"
-                        SELECT
-                            COUNT(*) AS TotalSessions,
-                            COALESCE(SUM(NetAmount), 0) AS TotalSpent
-                        FROM Sessions
-                        WHERE PlayerId = @playerId
-                          AND IsCancelled = 0
-                          AND PaymentStatus = 'Paid'";
+                                            SELECT
+                                                COUNT(*) AS TotalSessions,
+                                                COALESCE(SUM(NetAmount), 0) AS TotalSpent
+                                            FROM Sessions
+                                            WHERE PlayerId = @playerId
+                                              AND IsCancelled = 0
+                                              AND PaymentStatus = 'Paid'";
 
                     int totalSessions = 0;
                     decimal totalSpent = 0;
@@ -954,11 +1015,11 @@ namespace GamesClub_DataAL.Repositories
 
                     // تحديث جدول Players
                     const string updateSql = @"
-                        UPDATE Players
-                        SET TotalSessions = @sessions,
-                            TotalSpent = @spent,
-                            UpdatedAt = strftime('%Y-%m-%d %H:%M:%S','now','localtime')
-                        WHERE PlayerId = @id";
+                                                UPDATE Players
+                                                SET TotalSessions = @sessions,
+                                                    TotalSpent = @spent,
+                                                    UpdatedAt = strftime('%Y-%m-%d %H:%M:%S','now','localtime')
+                                                WHERE PlayerId = @id";
 
                     using var updateCmd = new SQLiteCommand(updateSql, conn, transaction);
                     updateCmd.Parameters.AddWithValue("@sessions", totalSessions);
@@ -1011,7 +1072,8 @@ namespace GamesClub_DataAL.Repositories
             CreatedAt = DateTime.Parse(r.GetString(r.GetOrdinal("CreatedAt"))),
             LastSessionDate = r.IsDBNull(r.GetOrdinal("LastSessionDate")) ? null : DateTime.Parse(r.GetString(r.GetOrdinal("LastSessionDate"))),
             UpdatedAt = DateTime.Parse(r.GetString(r.GetOrdinal("UpdatedAt"))),
-            Notes = r.IsDBNull(r.GetOrdinal("Notes")) ? null : r.GetString(r.GetOrdinal("Notes"))
+            Notes = r.IsDBNull(r.GetOrdinal("Notes")) ? null : r.GetString(r.GetOrdinal("Notes")),
+            ProfileImage = r.IsDBNull(r.GetOrdinal("ProfileImage")) ? null : (byte[])r["ProfileImage"]
         };
 
         private static void BindPlayer(SQLiteCommand cmd, PlayerModel p)
@@ -1028,6 +1090,7 @@ namespace GamesClub_DataAL.Repositories
             cmd.Parameters.AddWithValue("@active", p.IsActive ? 1 : 0);
             cmd.Parameters.AddWithValue("@lastSession", (object?)p.LastSessionDate?.ToString("yyyy-MM-dd HH:mm:ss") ?? DBNull.Value);
             cmd.Parameters.AddWithValue("@notes", (object?)p.Notes ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@profileImage", (object?)p.ProfileImage ?? DBNull.Value);
         }
     }
 }
