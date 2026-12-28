@@ -1,4 +1,5 @@
 ﻿using GamesClubShared.Enums;
+using GamesClub.UserControls.Navigation;
 
 namespace GamesClub.Services
 {
@@ -31,7 +32,6 @@ namespace GamesClub.Services
             {
                 // لوحة التحكم — زر سريع للألعاب
                 case ucControlPanel cp:
-                    cp.OnGameTypeClicked += gameType => NavigationRequested?.Invoke(enScreenType.Games, gameType);
                     cp.OnRoomClicked += roomId => NavigationRequested?.Invoke(enScreenType.RoomDetail, roomId);
                     break;
 

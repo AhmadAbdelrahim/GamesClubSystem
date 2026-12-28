@@ -2,6 +2,7 @@
 using GamesClub.Managers;
 using GamesClub.Services;
 using GamesClub_BeL.Core;
+using GamesClub_BeL.Entities;
 using GamesClub_BeL.Services;
 using GamesClub_DataAL.Repositories;
 using GamesClubShared.Enums;
@@ -31,15 +32,8 @@ namespace GamesClub
         private readonly ScreenFactory _screenFactory;
         private readonly StationManager _stationManager;
         private readonly RoomRepository _roomRepository;
-        private readonly Navigator? _navigator;     //private Navigator _navigator = null!;
+        private readonly Navigator? _navigator;
         private readonly Timer _uiTimer;
-
-        // قاموس البطاقات (محطات اللعب)
-        // قاموس: StationId → UserControl الخاص به
-        private readonly Dictionary<string, ucStationCard> _cards = new();
-
-        // الشاشة الحالية
-        private UserControl? _current;              //private UserControl _current = null;
 
         // الخطوط
         private readonly Font _regularFont = new("Segoe UI", 10f, FontStyle.Regular);
@@ -48,6 +42,8 @@ namespace GamesClub
 
         // مدير الـ Sidebar
         private SidebarManager? _sidebarManager;
+
+        private bool _closeConfirmed;
 
         // ══════════════════════════════
         // Constructor
@@ -71,11 +67,15 @@ namespace GamesClub
 
             // 5. إنشاء SessionManager من Bel وتمرير التبعيات
             _sessionManager = new SessionManager(sessionRepo, printer);
-            // إنشاء SessionManager وتمرير الواجهة (وليس الكائن المباشر)
-            //_sessionManager = new SessionManager(DatabaseHelper.Instance, printer);
+              
+            // 6. الـ Screen Factory و Navigator            
+            IReportRepository reportRepo = new Reports_DA();
 
-            // 6. الـ Screen Factory و Navigator
-            _screenFactory = new ScreenFactory(_roomRepository);
+            Reports_BL reportsBL = new Reports_BL(reportRepo);
+
+            // تمرير _server و reportsBL
+            _screenFactory = new ScreenFactory(_roomRepository, _server, reportsBL);
+
             _navigator = new Navigator(pnlContent, _screenFactory);
 
             // 7.  StationManager وتمرير SessionManager
@@ -174,7 +174,7 @@ namespace GamesClub
         // ══════════════════════════════
         // إرسال الأوامر للمحطات
         // ══════════════════════════════
-        private async Task SendToStation(string stationId, string command)
+        private async Task<bool> SendToStation(string stationId, string command)
         {
             try
             {
@@ -182,19 +182,30 @@ namespace GamesClub
                 {
                     Command = command,
                     StationId = stationId
-                }).ConfigureAwait(false); // يُحسّن الأداء
+                }).ConfigureAwait(false);
+
+                return true;
             }
             catch (Exception ex)
             {
-                // عرض الرسالة على الخيط الرئيسي فقط
-                this.BeginInvoke(() =>
+                Logger.Log(ex, $"Failed to send command to station {stationId}.");
+
+                if (!IsDisposed && IsHandleCreated)
                 {
-                    MessageBox.Show(
-                        $"فشل إرسال الأمر إلى الجهاز{stationId}\n\n{ex.Message}",
-                        "خطأ في الاتصال",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
-                });
+                    BeginInvoke(() =>
+                    {
+                        if (IsDisposed)
+                            return;
+
+                        MessageBox.Show(
+                            $"فشل إرسال الأمر إلى الجهاز {stationId}\n\n{ex.Message}",
+                            "خطأ في الاتصال",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+                    });
+                }
+
+                return false;
             }
         }
 
@@ -206,12 +217,24 @@ namespace GamesClub
                 return;
             }
 
-            await _server.SendAsync(stationId, new NetworkMessage
+            try
             {
-                StationId = stationId,
-                Command = NetCmd.Message,
-                Data = message
-            });
+                await _server.SendAsync(stationId, new NetworkMessage
+                {
+                    StationId = stationId,
+                    Command = NetCmd.Message,
+                    Data = message
+                });
+            }
+            catch (Exception ex)
+            {
+                Logger.Log(ex, $"Failed to send message to station {stationId}.");
+                MessageBox.Show(
+                    $"فشل إرسال الرسالة إلى الجهاز {stationId}\n\n{ex.Message}",
+                    "خطأ في الاتصال",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private void ShowMemberDetail(string memberId)
@@ -226,23 +249,28 @@ namespace GamesClub
         // ══════════════════════════════
         private void OnRoomChanged(object? sender, RoomState room)
         {
-            // ★ يتم استدعاؤها من خيط الـ Timer، لذا ننقلها إلى خيط الـ UI
-            if (this.InvokeRequired)
-                this.BeginInvoke(new Action(() => UpdateUIBasedOnRoom(room)));
-            
+            if (IsDisposed || !IsHandleCreated)
+                return;
+
+            if (InvokeRequired)
+            {
+                BeginInvoke(new Action(() =>
+                {
+                    if (!IsDisposed)
+                        UpdateUIBasedOnRoom(room);
+                }));
+            }
             else
-                UpdateUIBasedOnRoom(room);            
+            {
+                UpdateUIBasedOnRoom(room);
+            }  
         }      
 
         private void UpdateUIBasedOnRoom(RoomState room)
-        {
-            // 1. تحديث البطاقة (ucStationCard) الخاصة بهذه المحطة إن وجدت
-            if (_cards.TryGetValue(room.StationId, out var card))
-                card.UpdateRoomState(room); // تحتاج إلى إضافة هذه الدالة في ucStationCard            
-
-            // 2. إذا كانت الشاشة الحالية هي ucPlayRoom وتعرض هذه المحطة، حدّثها
-            if (_current is ucPlayRoom playRoom && playRoom.RoomId == room.StationId)
-                playRoom.UpdateLiveState(room); // تحتاج إلى إضافة هذه الدالة في ucPlayRoom            
+        {            
+            // إذا كانت الشاشة الحالية هي ucPlayRoom وتعرض هذه المحطة، حدّثها            
+            if (_navigator?.CurrentControl is ucPlayRoom playRoom && playRoom.RoomId == room.StationId)
+                playRoom.UpdateLiveState(room);
         }    
 
         // ══════════════════════════════
@@ -281,14 +309,6 @@ namespace GamesClub
                                 "خطأ حرج", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 lblServerStatus.Text = $"🔴 Server متوقف";
             }
-
-
-            //استرجاع المستخدم الحالي
-            var currentUser = UserSession.CurrentUser;
-            //lblWelcome.Text = $"مرحباً{currentUser?.FullName ?? "زائر"}";
-
-            // إظهار/إخفاء بعض الأزرار حسب الصلاحية
-            //btnAdminPanel.Visible = UserSession.IsCurrentUserAdmin();
         }
 
         private void WireNavigationButtons()
@@ -302,7 +322,6 @@ namespace GamesClub
                 { btnNav_Members,   enScreenType.Members   },
                 { btnNav_Reports,   enScreenType.Reports   },
                 { btnNav_Settings,  enScreenType.Settings  },
-                { btnNav_Logout,    enScreenType.Logout    },
             };
             foreach (var (btn, screen) in navMap)
             {
@@ -317,17 +336,13 @@ namespace GamesClub
         // ══════════════════════════════
         // Logout
         // ══════════════════════════════
-        private async Task OnLogout()
+        private Task OnLogout()
         {
             var confirm = MessageBox.Show("هل تريد تسجيل الخروج؟", "خروج", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (confirm != DialogResult.Yes) return;
+            if (confirm == DialogResult.Yes) 
+                Close();
 
-            await _server.BroadcastAsync(new NetworkMessage
-            { 
-                Command = "SERVER_CLOSING",
-                Data = "Manager logged out" 
-            });
-            Application.Exit();
+            return Task.CompletedTask;
         }
 
         // ══════════════════════════════
@@ -407,16 +422,12 @@ namespace GamesClub
             // إرسال متوازي للجميع
             var tasks = stations.Select(async id =>
             {
-                try
+                bool sent = await SendToStation(id, NetCmd.Stop);
+                if (!sent)
                 {
-                    await SendToStation(id, NetCmd.Stop);
-                }
-                catch (Exception ex)
-                {
-                    // تخزين الخطأ بدلاً من عرضه فوراً
                     lock (errors)
                     {
-                        errors.Add($"الجهاز {id}: {ex.Message}");
+                        errors.Add($"الجهاز {id}");
                     }
                 }
             });
@@ -455,8 +466,6 @@ namespace GamesClub
         {
             if (_navigator?.GoBack() != true) return;            
 
-            //UpdateSidebar(_navigator.CurrentScreen);
-
             // ★ تحديث الـ Sidebar عبر المدير
             int index = SidebarManager.GetScreenIndex(_navigator.CurrentScreen);
             _sidebarManager?.UpdateSidebar(index);
@@ -470,38 +479,50 @@ namespace GamesClub
         // ══════════════════════════════     
         protected override async void OnFormClosing(FormClosingEventArgs e)
         {
-            base.OnFormClosing(e);
+            if (_closeConfirmed)
+            {
+                base.OnFormClosing(e);
+                return;
+            }
+
+            // ✅ منع الإغلاق مؤقتاً للانتظار
+            e.Cancel = true;
 
             try
             {
-                // أبلغ كل الأجهزة بإغلاق المسؤول
-                // مهلة 1 ثانية كحد أقصى حتى لا تؤخر الإغلاق
-                await _server.BroadcastAsync(new NetworkMessage { Command = "SERVER_CLOSING" }).WaitAsync(TimeSpan.FromSeconds(1));
+                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(1));
+                await _server.BroadcastAsync(new NetworkMessage { Command = "SERVER_CLOSING" }).WaitAsync(cts.Token);
             }
             catch (Exception ex)
             {
-                // تسجيل الخطأ دون إزعاج المستخدم
-                Logger.Log(ex, "Failed to notify clients while closing.");
+                Logger.Log(ex, "Failed to notify clients");
             }
-        }
+            finally
+            {
+                _closeConfirmed = true;
+                Close();
+            }            
+        }        
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
+            // ✅ 1. إيقاف Timers وفك اشتراكاتها قبل Dispose
             // ★ إيقاف المؤقتات وفك الاشتراك من الأحداث
+            tmrClock.Stop();
             _uiTimer.Stop();
-            _uiTimer.Dispose();
-            _uiTimer.Tick -= UiTimer_Tick;
+            _uiTimer.Tick -= UiTimer_Tick;            // ✅ فك قبل Dispose
 
-            _stationManager.Dispose();
-
+            // ✅ 2. فك اشتراكات Repository
             // ★ فك الاشتراك من حدث الـ Repository وتحريره
             _roomRepository.RoomChanged -= OnRoomChanged;
+
+            // ✅ 3. Dispose بالترتيب الصحيح
+            _uiTimer.Dispose();
+            _stationManager.Dispose();
             _roomRepository.Dispose();
-
             _server.Dispose();
-            _current?.Dispose();
 
-            // تحرير الخطوط
+            // ✅ 4. موارد UI
             _regularFont?.Dispose();
             _boldFont?.Dispose();
             _smallFont?.Dispose();

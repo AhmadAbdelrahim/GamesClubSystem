@@ -29,20 +29,20 @@ namespace GamesClub
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle16 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle26 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle27 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle28 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle17 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle18 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle19 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle20 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle21 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle22 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle23 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle24 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle25 = new DataGridViewCellStyle();
             dgvMembers = new Sunny.UI.UIDataGridView();
             colIndex = new DataGridViewTextBoxColumn();
             colMember = new DataGridViewTextBoxColumn();
@@ -53,9 +53,6 @@ namespace GamesClub
             colLastSession = new DataGridViewTextBoxColumn();
             colStatus = new DataGridViewTextBoxColumn();
             colActions = new DataGridViewTextBoxColumn();
-            colPlayerId = new DataGridViewTextBoxColumn();
-            colIsRegular = new DataGridViewTextBoxColumn();
-            colEmail = new DataGridViewTextBoxColumn();
             lblFooter = new Sunny.UI.UILabel();
             txtbSearch = new Sunny.UI.UITextBox();
             pnlTotalCount = new Sunny.UI.UIPanel();
@@ -99,15 +96,15 @@ namespace GamesClub
             uiLabel17 = new Sunny.UI.UILabel();
             uiPanel9 = new Sunny.UI.UIPanel();
             uiPanel12 = new Sunny.UI.UIPanel();
+            btnNext = new Sunny.UI.UIButton();
             btnPrev = new Sunny.UI.UIButton();
             btnPage1 = new Sunny.UI.UIButton();
+            uiButton3 = new Sunny.UI.UIButton();
+            uiButton2 = new Sunny.UI.UIButton();
+            uiButton1 = new Sunny.UI.UIButton();
             btnPage2 = new Sunny.UI.UIButton();
             uiPanel11 = new Sunny.UI.UIPanel();
             uiPanel10 = new Sunny.UI.UIPanel();
-            uiButton1 = new Sunny.UI.UIButton();
-            uiButton2 = new Sunny.UI.UIButton();
-            btnNext = new Sunny.UI.UIButton();
-            uiButton3 = new Sunny.UI.UIButton();
             ((System.ComponentModel.ISupportInitialize)dgvMembers).BeginInit();
             pnlTotalCount.SuspendLayout();
             uiTableLayoutPanel4.SuspendLayout();
@@ -139,33 +136,33 @@ namespace GamesClub
             dgvMembers.AllowUserToAddRows = false;
             dgvMembers.AllowUserToDeleteRows = false;
             dgvMembers.AllowUserToOrderColumns = true;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(22, 27, 34);
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dgvMembers.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle15.BackColor = Color.FromArgb(22, 27, 34);
+            dataGridViewCellStyle15.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dgvMembers.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle15;
             dgvMembers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvMembers.BackgroundColor = Color.FromArgb(13, 17, 23);
             dgvMembers.BorderStyle = BorderStyle.None;
             dgvMembers.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvMembers.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(22, 27, 34);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvMembers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle16.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle16.BackColor = Color.FromArgb(22, 27, 34);
+            dataGridViewCellStyle16.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle16.ForeColor = Color.White;
+            dataGridViewCellStyle16.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle16.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle16.WrapMode = DataGridViewTriState.True;
+            dgvMembers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle16;
             dgvMembers.ColumnHeadersHeight = 42;
             dgvMembers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvMembers.Columns.AddRange(new DataGridViewColumn[] { colIndex, colMember, colPhone, colSessions, colSpent, colGame, colLastSession, colStatus, colActions, colPlayerId, colIsRegular, colEmail });
-            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle12.BackColor = Color.FromArgb(13, 17, 23);
-            dataGridViewCellStyle12.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle12.ForeColor = Color.FromArgb(48, 48, 48);
-            dataGridViewCellStyle12.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle12.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle12.WrapMode = DataGridViewTriState.False;
-            dgvMembers.DefaultCellStyle = dataGridViewCellStyle12;
+            dgvMembers.Columns.AddRange(new DataGridViewColumn[] { colIndex, colMember, colPhone, colSessions, colSpent, colGame, colLastSession, colStatus, colActions });
+            dataGridViewCellStyle26.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle26.BackColor = Color.FromArgb(13, 17, 23);
+            dataGridViewCellStyle26.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle26.ForeColor = Color.FromArgb(48, 48, 48);
+            dataGridViewCellStyle26.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle26.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle26.WrapMode = DataGridViewTriState.False;
+            dgvMembers.DefaultCellStyle = dataGridViewCellStyle26;
             dgvMembers.Dock = DockStyle.Fill;
             dgvMembers.EnableHeadersVisualStyles = false;
             dgvMembers.Font = new Font("Microsoft Sans Serif", 12F);
@@ -175,18 +172,18 @@ namespace GamesClub
             dgvMembers.Name = "dgvMembers";
             dgvMembers.ReadOnly = true;
             dgvMembers.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle13.BackColor = Color.FromArgb(235, 243, 255);
-            dataGridViewCellStyle13.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle13.ForeColor = Color.FromArgb(48, 48, 48);
-            dataGridViewCellStyle13.SelectionBackColor = Color.FromArgb(80, 160, 255);
-            dataGridViewCellStyle13.SelectionForeColor = Color.White;
-            dataGridViewCellStyle13.WrapMode = DataGridViewTriState.True;
-            dgvMembers.RowHeadersDefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle27.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle27.BackColor = Color.FromArgb(235, 243, 255);
+            dataGridViewCellStyle27.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle27.ForeColor = Color.FromArgb(48, 48, 48);
+            dataGridViewCellStyle27.SelectionBackColor = Color.FromArgb(80, 160, 255);
+            dataGridViewCellStyle27.SelectionForeColor = Color.White;
+            dataGridViewCellStyle27.WrapMode = DataGridViewTriState.True;
+            dgvMembers.RowHeadersDefaultCellStyle = dataGridViewCellStyle27;
             dgvMembers.RowHeadersVisible = false;
-            dataGridViewCellStyle14.BackColor = Color.White;
-            dataGridViewCellStyle14.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dgvMembers.RowsDefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle28.BackColor = Color.White;
+            dataGridViewCellStyle28.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dgvMembers.RowsDefaultCellStyle = dataGridViewCellStyle28;
             dgvMembers.RowTemplate.Height = 48;
             dgvMembers.SelectedIndex = -1;
             dgvMembers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -197,32 +194,34 @@ namespace GamesClub
             // colIndex
             // 
             colIndex.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(72, 79, 88);
-            colIndex.DefaultCellStyle = dataGridViewCellStyle3;
+            colIndex.DataPropertyName = "PlayerId";
+            dataGridViewCellStyle17.ForeColor = Color.FromArgb(72, 79, 88);
+            colIndex.DefaultCellStyle = dataGridViewCellStyle17;
             colIndex.FillWeight = 0.05036272F;
-            colIndex.HeaderText = "#";
+            colIndex.HeaderText = "م";
             colIndex.Name = "colIndex";
             colIndex.ReadOnly = true;
             colIndex.Width = 36;
             // 
             // colMember
             // 
-            colMember.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colMember.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             colMember.DataPropertyName = "PlayerName";
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            colMember.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle18.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            colMember.DefaultCellStyle = dataGridViewCellStyle18;
             colMember.FillWeight = 717.259033F;
-            colMember.HeaderText = "العضو";
+            colMember.HeaderText = "اسم العضو";
             colMember.Name = "colMember";
             colMember.ReadOnly = true;
+            colMember.Width = 200;
             // 
             // colPhone
             // 
             colPhone.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             colPhone.DataPropertyName = "PhoneNumber";
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle5.ForeColor = Color.FromArgb(139, 148, 158);
-            colPhone.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle19.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle19.ForeColor = Color.FromArgb(139, 148, 158);
+            colPhone.DefaultCellStyle = dataGridViewCellStyle19;
             colPhone.FillWeight = 1.85532081F;
             colPhone.HeaderText = "الهاتف";
             colPhone.Name = "colPhone";
@@ -233,8 +232,8 @@ namespace GamesClub
             // 
             colSessions.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             colSessions.DataPropertyName = "TotalSessions";
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            colSessions.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle20.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            colSessions.DefaultCellStyle = dataGridViewCellStyle20;
             colSessions.FillWeight = 1.85512161F;
             colSessions.HeaderText = "الجلسات";
             colSessions.Name = "colSessions";
@@ -245,11 +244,11 @@ namespace GamesClub
             // 
             colSpent.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             colSpent.DataPropertyName = "TotalSpent";
-            dataGridViewCellStyle7.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle7.ForeColor = Color.FromArgb(63, 185, 80);
-            dataGridViewCellStyle7.Format = "EGP #,##0";
-            dataGridViewCellStyle7.NullValue = null;
-            colSpent.DefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle21.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle21.ForeColor = Color.FromArgb(63, 185, 80);
+            dataGridViewCellStyle21.Format = "EGP #,##0";
+            dataGridViewCellStyle21.NullValue = null;
+            colSpent.DefaultCellStyle = dataGridViewCellStyle21;
             colSpent.FillWeight = 4.99446535F;
             colSpent.HeaderText = "الإنفاق";
             colSpent.Name = "colSpent";
@@ -259,8 +258,8 @@ namespace GamesClub
             // 
             colGame.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             colGame.DataPropertyName = "PreferredGameType";
-            dataGridViewCellStyle8.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            colGame.DefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle22.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            colGame.DefaultCellStyle = dataGridViewCellStyle22;
             colGame.FillWeight = 15.2897825F;
             colGame.HeaderText = "اللعبة المفضلة";
             colGame.Name = "colGame";
@@ -271,11 +270,11 @@ namespace GamesClub
             // 
             colLastSession.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             colLastSession.DataPropertyName = "LastSessionDate";
-            dataGridViewCellStyle9.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle9.ForeColor = Color.FromArgb(72, 79, 88);
-            dataGridViewCellStyle9.Format = "dd/MM/yyyy";
-            dataGridViewCellStyle9.NullValue = null;
-            colLastSession.DefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle23.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle23.ForeColor = Color.FromArgb(72, 79, 88);
+            dataGridViewCellStyle23.Format = "dd/MM/yyyy";
+            dataGridViewCellStyle23.NullValue = null;
+            colLastSession.DefaultCellStyle = dataGridViewCellStyle23;
             colLastSession.FillWeight = 31.7009468F;
             colLastSession.HeaderText = "آخر جلسة";
             colLastSession.Name = "colLastSession";
@@ -286,8 +285,8 @@ namespace GamesClub
             // 
             colStatus.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
             colStatus.DataPropertyName = "IsActive";
-            dataGridViewCellStyle10.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            colStatus.DefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle24.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            colStatus.DefaultCellStyle = dataGridViewCellStyle24;
             colStatus.FillWeight = 43.06568F;
             colStatus.HeaderText = "الحالة";
             colStatus.Name = "colStatus";
@@ -297,37 +296,13 @@ namespace GamesClub
             // colActions
             // 
             colActions.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            dataGridViewCellStyle11.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            colActions.DefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle25.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            colActions.DefaultCellStyle = dataGridViewCellStyle25;
             colActions.FillWeight = 83.9295349F;
             colActions.HeaderText = "إجراءات";
             colActions.Name = "colActions";
             colActions.ReadOnly = true;
             colActions.Width = 105;
-            // 
-            // colPlayerId
-            // 
-            colPlayerId.DataPropertyName = "PlayerId";
-            colPlayerId.HeaderText = "—";
-            colPlayerId.Name = "colPlayerId";
-            colPlayerId.ReadOnly = true;
-            colPlayerId.Visible = false;
-            // 
-            // colIsRegular
-            // 
-            colIsRegular.DataPropertyName = "IsRegular";
-            colIsRegular.HeaderText = "—";
-            colIsRegular.Name = "colIsRegular";
-            colIsRegular.ReadOnly = true;
-            colIsRegular.Visible = false;
-            // 
-            // colEmail
-            // 
-            colEmail.DataPropertyName = "Email";
-            colEmail.HeaderText = "—";
-            colEmail.Name = "colEmail";
-            colEmail.ReadOnly = true;
-            colEmail.Visible = false;
             // 
             // lblFooter
             // 
@@ -362,7 +337,6 @@ namespace GamesClub
             txtbSearch.TabIndex = 2;
             txtbSearch.TextAlignment = ContentAlignment.MiddleLeft;
             txtbSearch.Watermark = "🔍  البحث باسم اللاعب أو الهاتف...";
-            txtbSearch.TextChanged += txtbSearch_TextChanged;
             // 
             // pnlTotalCount
             // 
@@ -563,6 +537,7 @@ namespace GamesClub
             btnAddMember.TabIndex = 5;
             btnAddMember.Text = "+ عضو جديد";
             btnAddMember.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            btnAddMember.Click += btnAddMember_Click;
             // 
             // btnExport
             // 
@@ -1041,7 +1016,8 @@ namespace GamesClub
             uiPanel9.Controls.Add(uiPanel1);
             uiPanel9.Dock = DockStyle.Fill;
             uiPanel9.FillColor = Color.Transparent;
-            uiPanel9.Font = new Font("Microsoft Sans Serif", 12F);
+            uiPanel9.FillColor2 = Color.Transparent;
+            uiPanel9.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             uiPanel9.Location = new Point(20, 20);
             uiPanel9.Margin = new Padding(4, 5, 4, 5);
             uiPanel9.MinimumSize = new Size(1, 1);
@@ -1077,6 +1053,20 @@ namespace GamesClub
             uiPanel12.Text = null;
             uiPanel12.TextAlignment = ContentAlignment.MiddleCenter;
             // 
+            // btnNext
+            // 
+            btnNext.FillColor = Color.FromArgb(33, 38, 45);
+            btnNext.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnNext.ForeColor = Color.FromArgb(139, 148, 158);
+            btnNext.Location = new Point(10, 8);
+            btnNext.MinimumSize = new Size(1, 1);
+            btnNext.Name = "btnNext";
+            btnNext.Radius = 1;
+            btnNext.Size = new Size(32, 31);
+            btnNext.TabIndex = 2;
+            btnNext.Text = "‹";
+            btnNext.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            // 
             // btnPrev
             // 
             btnPrev.FillColor = Color.FromArgb(33, 38, 45);
@@ -1102,6 +1092,51 @@ namespace GamesClub
             btnPage1.TabIndex = 2;
             btnPage1.Text = "1";
             btnPage1.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            // 
+            // uiButton3
+            // 
+            uiButton3.Cursor = Cursors.Hand;
+            uiButton3.FillColor = Color.FromArgb(33, 38, 45);
+            uiButton3.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            uiButton3.ForeColor = Color.FromArgb(139, 148, 158);
+            uiButton3.Location = new Point(203, 8);
+            uiButton3.MinimumSize = new Size(1, 1);
+            uiButton3.Name = "uiButton3";
+            uiButton3.RectColor = Color.FromArgb(48, 54, 61);
+            uiButton3.Size = new Size(32, 31);
+            uiButton3.TabIndex = 2;
+            uiButton3.Text = "...";
+            uiButton3.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            // 
+            // uiButton2
+            // 
+            uiButton2.Cursor = Cursors.Hand;
+            uiButton2.FillColor = Color.FromArgb(33, 38, 45);
+            uiButton2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            uiButton2.ForeColor = Color.FromArgb(139, 148, 158);
+            uiButton2.Location = new Point(165, 8);
+            uiButton2.MinimumSize = new Size(1, 1);
+            uiButton2.Name = "uiButton2";
+            uiButton2.RectColor = Color.FromArgb(48, 54, 61);
+            uiButton2.Size = new Size(32, 31);
+            uiButton2.TabIndex = 2;
+            uiButton2.Text = "4";
+            uiButton2.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            // 
+            // uiButton1
+            // 
+            uiButton1.Cursor = Cursors.Hand;
+            uiButton1.FillColor = Color.FromArgb(33, 38, 45);
+            uiButton1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            uiButton1.ForeColor = Color.FromArgb(139, 148, 158);
+            uiButton1.Location = new Point(127, 8);
+            uiButton1.MinimumSize = new Size(1, 1);
+            uiButton1.Name = "uiButton1";
+            uiButton1.RectColor = Color.FromArgb(48, 54, 61);
+            uiButton1.Size = new Size(32, 31);
+            uiButton1.TabIndex = 2;
+            uiButton1.Text = "3";
+            uiButton1.TipsFont = new Font("Microsoft Sans Serif", 9F);
             // 
             // btnPage2
             // 
@@ -1150,65 +1185,6 @@ namespace GamesClub
             uiPanel10.TabIndex = 8;
             uiPanel10.Text = null;
             uiPanel10.TextAlignment = ContentAlignment.MiddleCenter;
-            // 
-            // uiButton1
-            // 
-            uiButton1.Cursor = Cursors.Hand;
-            uiButton1.FillColor = Color.FromArgb(33, 38, 45);
-            uiButton1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            uiButton1.ForeColor = Color.FromArgb(139, 148, 158);
-            uiButton1.Location = new Point(127, 8);
-            uiButton1.MinimumSize = new Size(1, 1);
-            uiButton1.Name = "uiButton1";
-            uiButton1.RectColor = Color.FromArgb(48, 54, 61);
-            uiButton1.Size = new Size(32, 31);
-            uiButton1.TabIndex = 2;
-            uiButton1.Text = "3";
-            uiButton1.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            // 
-            // uiButton2
-            // 
-            uiButton2.Cursor = Cursors.Hand;
-            uiButton2.FillColor = Color.FromArgb(33, 38, 45);
-            uiButton2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            uiButton2.ForeColor = Color.FromArgb(139, 148, 158);
-            uiButton2.Location = new Point(165, 8);
-            uiButton2.MinimumSize = new Size(1, 1);
-            uiButton2.Name = "uiButton2";
-            uiButton2.RectColor = Color.FromArgb(48, 54, 61);
-            uiButton2.Size = new Size(32, 31);
-            uiButton2.TabIndex = 2;
-            uiButton2.Text = "4";
-            uiButton2.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            // 
-            // btnNext
-            // 
-            btnNext.FillColor = Color.FromArgb(33, 38, 45);
-            btnNext.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnNext.ForeColor = Color.FromArgb(139, 148, 158);
-            btnNext.Location = new Point(10, 8);
-            btnNext.MinimumSize = new Size(1, 1);
-            btnNext.Name = "btnNext";
-            btnNext.Radius = 1;
-            btnNext.Size = new Size(32, 31);
-            btnNext.TabIndex = 2;
-            btnNext.Text = "‹";
-            btnNext.TipsFont = new Font("Microsoft Sans Serif", 9F);
-            // 
-            // uiButton3
-            // 
-            uiButton3.Cursor = Cursors.Hand;
-            uiButton3.FillColor = Color.FromArgb(33, 38, 45);
-            uiButton3.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            uiButton3.ForeColor = Color.FromArgb(139, 148, 158);
-            uiButton3.Location = new Point(203, 8);
-            uiButton3.MinimumSize = new Size(1, 1);
-            uiButton3.Name = "uiButton3";
-            uiButton3.RectColor = Color.FromArgb(48, 54, 61);
-            uiButton3.Size = new Size(32, 31);
-            uiButton3.TabIndex = 2;
-            uiButton3.Text = "...";
-            uiButton3.TipsFont = new Font("Microsoft Sans Serif", 9F);
             // 
             // ucMembers
             // 
@@ -1303,6 +1279,10 @@ namespace GamesClub
         private Sunny.UI.UIButton btnPrev;
         private Sunny.UI.UIButton btnPage1;
         private Sunny.UI.UIButton btnPage2;
+        private Sunny.UI.UIButton btnNext;
+        private Sunny.UI.UIButton uiButton2;
+        private Sunny.UI.UIButton uiButton1;
+        private Sunny.UI.UIButton uiButton3;
         private DataGridViewTextBoxColumn colIndex;
         private DataGridViewTextBoxColumn colMember;
         private DataGridViewTextBoxColumn colPhone;
@@ -1312,12 +1292,5 @@ namespace GamesClub
         private DataGridViewTextBoxColumn colLastSession;
         private DataGridViewTextBoxColumn colStatus;
         private DataGridViewTextBoxColumn colActions;
-        private DataGridViewTextBoxColumn colPlayerId;
-        private DataGridViewTextBoxColumn colIsRegular;
-        private DataGridViewTextBoxColumn colEmail;
-        private Sunny.UI.UIButton btnNext;
-        private Sunny.UI.UIButton uiButton2;
-        private Sunny.UI.UIButton uiButton1;
-        private Sunny.UI.UIButton uiButton3;
     }
 }

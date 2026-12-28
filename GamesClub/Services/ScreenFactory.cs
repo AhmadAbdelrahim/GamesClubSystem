@@ -1,7 +1,10 @@
-﻿using GamesClub_BeL.Core;
+﻿using GamesClub.UserControls.Navigation;
+using GamesClub_BeL.Core;
+using GamesClub_BeL.Entities;
 using GamesClubShared.Enums;
 using GamesClubShared.Interfaces.Services;
 using GamesClubShared.Navigation;
+using GamesClubShared.Network;
 
 namespace GamesClub.Services
 {
@@ -11,17 +14,21 @@ namespace GamesClub.Services
     public sealed class ScreenFactory : IScreenFactory
     {
         private readonly RoomRepository _roomRepository;
-           
-        public ScreenFactory(RoomRepository roomRepository)
+        private readonly NetworkServer _networkServer;
+        private readonly Reports_BL _reportsBL;
+
+        public ScreenFactory(RoomRepository roomRepository, NetworkServer networkServer, Reports_BL reportsBL)
         {
             _roomRepository = roomRepository ?? throw new ArgumentNullException(nameof(roomRepository));
+            _networkServer = networkServer ?? throw new ArgumentNullException(nameof(networkServer));
+            _reportsBL = reportsBL ?? throw new ArgumentNullException(nameof(reportsBL));
         }
 
         public UserControl Build(NavigationRequest request)
         {
             return request.Screen switch
             {
-                enScreenType.Dashboard => new ucControlPanel(),
+                enScreenType.Dashboard => new ucControlPanel(_roomRepository, _networkServer, _reportsBL),
                 enScreenType.Games => new ucGames(),
                 enScreenType.Rooms => new ucPlayRooms(_roomRepository),
 
@@ -32,7 +39,7 @@ namespace GamesClub.Services
                 enScreenType.Members => new ucMembers(),
                 enScreenType.Reports => new ucReports(),
                 enScreenType.Settings => new ucSettings(),
-                _ => new ucControlPanel()
+                _ => new ucControlPanel(_roomRepository, _networkServer, _reportsBL)
             };
         }
     }
