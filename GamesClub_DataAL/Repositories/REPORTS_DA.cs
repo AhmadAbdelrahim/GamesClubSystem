@@ -331,6 +331,24 @@ namespace GamesClub_DataAL.Repositories
             }
         }
 
+        public int GetTotalTablesCount()
+        {
+            try
+            {
+                using var conn = OpenConnection();
+                const string sql = "SELECT COUNT(*) FROM GameTables";
+                using var cmd = new SQLiteCommand(sql, conn);
+                return Convert.ToInt32(cmd.ExecuteScalar());
+            }
+            catch (Exception ex)
+            {
+                Logger.Log($"❌ GetTotalTablesCount: {ex.Message}");
+                return 0;
+            }
+        }
+
+      
+
         // ══════════════════════════════════════════════════════════
         // SYNC - Analytics (دوال مساعدة للتحليلات السريعة)
         // ══════════════════════════════════════════════════════════
@@ -437,6 +455,34 @@ namespace GamesClub_DataAL.Repositories
                 return list;
             }
         }
+
+
+        /*
+        public Task<List<LatestSessionReportModel>> GetLatestSessionsAsync(int count = 20, CancellationToken ct = default)
+                            => QueryListAsync("SELECT * FROM vw_LatestSessions LIMIT @count", MapLatestSession,
+                                                cmd => cmd.Parameters.AddWithValue("@count", count), ct);
+
+
+        private async Task<List<T>> QueryListAsync<T>(string sql, Func<DbDataReader, T> mapper, Action<SQLiteCommand>? addParams = null, CancellationToken ct = default)
+        {
+            var list = new List<T>();
+            try
+            {
+                using var conn = await OpenConnectionAsync(ct);
+                using var cmd = new SQLiteCommand(sql, conn);
+                addParams?.Invoke(cmd);
+                using var reader = await cmd.ExecuteReaderAsync(ct);
+                while (await reader.ReadAsync(ct))
+                    list.Add(mapper(reader));
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception ex) { Logger.Log($"QueryListAsync: {ex.Message}"); }
+            return list;
+        }
+        */
+
+
+
 
         public async Task<List<RevenueByGameTypeReportModel>> GetRevenueByGameTypeTodayAsync(CancellationToken ct = default)
         {
@@ -596,6 +642,19 @@ namespace GamesClub_DataAL.Repositories
             }
         }
 
+        public async Task<int> GetTotalTablesCountAsync(CancellationToken ct = default)
+        {
+            try
+            {
+                using var conn = await OpenConnectionAsync(ct);
+                const string sql = "SELECT COUNT(*) FROM GameTables";
+                using var cmd = new SQLiteCommand(sql, conn);
+                var result = await cmd.ExecuteScalarAsync(ct);
+                return Convert.ToInt32(result);
+            }
+            catch { return 0; }
+        }
+
         /// <summary>
         /// إحصائيات الإيرادات حسب نوع اللعبة - غير متزامن
         /// </summary>
@@ -615,9 +674,13 @@ namespace GamesClub_DataAL.Repositories
                     WHERE s.IsCancelled = 0
                     GROUP BY gt.Name
                     ORDER BY SUM(s.NetAmount) DESC";
+
+                using var cmd = new SQLiteCommand(sql, conn);
                 var dt = new DataTable();
-                using var adapter = new SQLiteDataAdapter(new SQLiteCommand(sql, conn));
-                adapter.Fill(dt);
+
+                using var reader = await cmd.ExecuteReaderAsync(ct);
+                dt.Load(reader);
+
                 return dt;
             }
             catch (OperationCanceledException) { return new DataTable(); }
@@ -630,30 +693,33 @@ namespace GamesClub_DataAL.Repositories
 
         public async Task<DataTable> GetDailyRevenueAsync(int days = 30, CancellationToken ct = default)
         {
-            days = Math.Max(1, Math.Min(days, 365));
+            days = Math.Clamp(days, 1, 365);
             try
             {
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-                    SELECT DATE(SessionStartTime) AS 'Date',
-                           COUNT(*) AS 'Sessions',
-                           ROUND(SUM(NetAmount), 2) AS 'Revenue (EGP)'
-                    FROM Sessions
-                    WHERE SessionStartTime >= DATE('now', @offset, 'localtime')
-                      AND IsCancelled = 0
-                    GROUP BY DATE(SessionStartTime)
-                    ORDER BY DATE(SessionStartTime) DESC";
+                                    SELECT DATE(SessionStartTime) AS 'Date',
+                                           COUNT(*) AS 'Sessions',
+                                           ROUND(SUM(NetAmount), 2) AS 'Revenue (EGP)'
+                                    FROM Sessions
+                                    WHERE SessionStartTime >= DATE('now', @offset, 'localtime')
+                                      AND IsCancelled = 0
+                                    GROUP BY DATE(SessionStartTime)
+                                    ORDER BY DATE(SessionStartTime) DESC";
                 using var cmd = new SQLiteCommand(sql, conn);
-                cmd.Parameters.AddWithValue("@offset", $"-{days} days");
+                cmd.Parameters.AddWithValue("@offset", $"-{days} days");                
+                using var reader = await cmd.ExecuteReaderAsync(ct);
                 var dt = new DataTable();
-                using var adapter = new SQLiteDataAdapter(cmd);
-                adapter.Fill(dt);
+                dt.Load(reader);
                 return dt;
             }
-            catch (OperationCanceledException) { return new DataTable(); }
+            catch (OperationCanceledException)
+            { 
+                return new DataTable(); 
+            }
             catch (Exception ex)
             {
-                Logger.Log($"❌ GetDailyRevenueAsync: {ex.Message}");
+                Logger.Log($"GetDailyRevenueAsync: {ex.Message}");
                 return new DataTable();
             }
         }
@@ -672,9 +738,11 @@ namespace GamesClub_DataAL.Repositories
                     WHERE IsCancelled = 0
                     GROUP BY strftime('%Y-%m', SessionStartTime)
                     ORDER BY Month DESC";
+                using var cmd = new SQLiteCommand(sql, conn);
                 var dt = new DataTable();
-                using var adapter = new SQLiteDataAdapter(new SQLiteCommand(sql, conn));
-                adapter.Fill(dt);
+                using var reader = await cmd.ExecuteReaderAsync(ct);
+                dt.Load(reader);
+                
                 return dt;
             }
             catch (OperationCanceledException) { return new DataTable(); }
@@ -702,9 +770,10 @@ namespace GamesClub_DataAL.Repositories
                     WHERE s.IsCancelled = 0
                     GROUP BY t.TableName
                     ORDER BY COUNT(s.Id) DESC";
+                using var cmd = new SQLiteCommand(sql, conn);
                 var dt = new DataTable();
-                using var adapter = new SQLiteDataAdapter(new SQLiteCommand(sql, conn));
-                adapter.Fill(dt);
+                using var reader = await cmd.ExecuteReaderAsync(ct);
+                dt.Load(reader);
                 return dt;
             }
             catch (OperationCanceledException) { return new DataTable(); }
@@ -860,5 +929,15 @@ namespace GamesClub_DataAL.Repositories
             SessionsToday = r.GetInt32(r.GetOrdinal("SessionsToday")),
             RevenueToday = r.GetDecimal(r.GetOrdinal("RevenueToday"))
         };
+
+
+
+
+
+   
+
+
+
+
     }
 }

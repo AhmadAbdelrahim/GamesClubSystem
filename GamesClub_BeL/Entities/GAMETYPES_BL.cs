@@ -86,6 +86,8 @@ namespace GamesClub_BeL.Entities
         }
 
         public DataTable GetAllGameTypes() => _repository.GetAllGameTypes();
+        public DataTable GetActiveGameTypes() => _repository.GetActiveGameTypes();
+
         public bool DeleteGameType(int id) => _repository.DeleteGameType(id);
         public bool IsGameTypeExists(int id) => _repository.IsGameTypeExists(id);
         public bool IsGameTypeExists(string name) => _repository.IsGameTypeExists(name);

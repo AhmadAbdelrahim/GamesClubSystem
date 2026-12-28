@@ -11,6 +11,7 @@ namespace GamesClubShared.Interfaces.Repositories
         GameTypeModel? GetGameTypeById(int id);
         GameTypeModel? GetGameTypeByName(string name);
         DataTable GetAllGameTypes();
+        DataTable GetActiveGameTypes();
         int AddGameType(GameTypeModel gameType);
         bool UpdateGameType(GameTypeModel gameType);
         bool DeleteGameType(int id);

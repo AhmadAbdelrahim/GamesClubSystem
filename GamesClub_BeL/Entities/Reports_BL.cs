@@ -28,6 +28,14 @@ namespace GamesClub_BeL.Entities
 
         public DataTable GetSessionsByDateRange(DateTime from, DateTime to) => _repository.GetSessionsByDateRange(from, to);
 
+        // خيار 1: أضف Validation
+        //public DataTable GetSessionsByDateRange(DateTime from, DateTime to)
+        //{
+        //    if (from > to) (from, to) = (to, from); // Swap 
+        //    if ((to - from).TotalDays > 365) throw new ArgumentException("النطاق لا يتجاوز 365 يوم");
+        //    return _repository.GetSessionsByDateRange(from, to);
+        //}
+
         public DataTable GetRevenueByDateRange(DateTime from, DateTime to) => _repository.GetRevenueByDateRange(from, to);
 
         public int GetAverageSessionDuration() => _repository.GetAverageSessionDuration();
@@ -42,9 +50,24 @@ namespace GamesClub_BeL.Entities
 
         public decimal GetTodayRevenue() => _repository.GetTodayRevenue();
 
+        // خيار 2: أضف Caching 
+        //private decimal? _cachedTodayRevenue;
+        //private DateTime _revenueLastFetch;
+        //public decimal GetTodayRevenue()
+        //{
+        //    if (_cachedTodayRevenue.HasValue && DateTime.Now - _revenueLastFetch < TimeSpan.FromMinutes(5)) return _cachedTodayRevenue.Value;
+        //    // ✅ Cache 
+        //    _cachedTodayRevenue = _repository.GetTodayRevenue();
+        //    _revenueLastFetch = DateTime.Now;
+        //    return _cachedTodayRevenue.Value;
+        //}
+
+
         public decimal GetTotalRevenue() => _repository.GetTotalRevenue();
 
         public decimal GetTotalRevenueByDateRange(DateTime from, DateTime to) => _repository.GetTotalRevenueByDateRange(from, to);
+
+        public int GetTotalTablesCount() => _repository.GetTotalTablesCount();
 
         // ─── Async ───
         public async Task<List<LatestSessionReportModel>> GetLatestSessionsAsync(int count = 20, CancellationToken ct = default) => await _repository.GetLatestSessionsAsync(count, ct);
@@ -68,5 +91,8 @@ namespace GamesClub_BeL.Entities
         public async Task<DataTable> GetRevenueByGameTypeAsync(CancellationToken ct = default) => await _repository.GetRevenueByGameTypeAsync(ct);
 
         public async Task<DataTable> GetDailyRevenueAsync(int days = 30, CancellationToken ct = default) => await _repository.GetDailyRevenueAsync(days, ct);
+
+        public async Task<int> GetTotalTablesCountAsync(CancellationToken ct = default) => await _repository.GetTotalTablesCountAsync(ct);
+
     }
 }

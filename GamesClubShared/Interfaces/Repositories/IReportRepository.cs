@@ -51,6 +51,9 @@ namespace GamesClubShared.Interfaces.Repositories
 
         decimal GetTotalRevenueByDateRange(DateTime from, DateTime to);
 
+        int GetTotalTablesCount();
+
+
         // ─── Async ───
         Task<List<LatestSessionReportModel>> GetLatestSessionsAsync(int count = 20, CancellationToken ct = default);
 
@@ -66,6 +69,8 @@ namespace GamesClubShared.Interfaces.Repositories
 
         Task<decimal> GetTotalRevenueAsync(CancellationToken ct = default);
 
+        Task<int> GetTotalTablesCountAsync(CancellationToken ct = default);
+
         Task<DataTable> GetDailyRevenueAsync(int days = 30, CancellationToken ct = default);
 
         /// <summary>
@@ -79,6 +84,14 @@ namespace GamesClubShared.Interfaces.Repositories
         Task<DataTable> GetRevenueByDateRangeAsync(DateTime from, DateTime to, CancellationToken ct = default);
 
         Task<int> GetAvailableTablesCountAsync(CancellationToken ct = default);
+
+        Task<DataTable> GetMonthlyRevenueAsync(CancellationToken ct = default);
+
+        Task<DataTable> GetTableStatsAsync(CancellationToken ct = default);
+
+        Task<decimal> GetTotalRevenueByDateRangeAsync(DateTime from, DateTime to, CancellationToken ct = default);
+
+        Task<int> GetAverageSessionDurationAsync(CancellationToken ct = default);
 
     }
 }
