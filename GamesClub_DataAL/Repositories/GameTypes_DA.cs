@@ -18,26 +18,146 @@ namespace GamesClub_DataAL.Repositories
             using var conn = OpenConnection();
             using var transaction = conn.BeginTransaction();
             try
-            {
-                const string sql = @"
-                    CREATE TABLE IF NOT EXISTS GameTypes (
-                        Id          INTEGER PRIMARY KEY AUTOINCREMENT,
-                        Name        TEXT NOT NULL UNIQUE,
-                        Description TEXT,
-                        Icon        TEXT,
-                        Color       TEXT,
-                        IsActive    INTEGER NOT NULL DEFAULT 1,
-                        DisplayOrder INTEGER DEFAULT 0,
-                        CreatedAt   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
-                        UpdatedAt   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime'))
-                    );
-                    INSERT OR IGNORE INTO GameTypes (Id, Name, Description, DisplayOrder) VALUES
-                        (1, 'Pool', 'Billiard Pool Tables', 1),
-                        (2, 'PlayStation', 'PlayStation Gaming Consoles', 2),
-                        (3, 'TableTennis', 'Ping Pong Tables', 3);";
+            {              
+                const string createSql = @"
+                                            CREATE TABLE IF NOT EXISTS GameTypes (
+                                                Id           INTEGER PRIMARY KEY AUTOINCREMENT,
+                                                Name         TEXT NOT NULL UNIQUE,
+                                                Description  TEXT,
+                                                Icon         TEXT,
+                                                Color        TEXT,
+                                                IsActive     INTEGER NOT NULL DEFAULT 1,
+                                                DisplayOrder INTEGER DEFAULT 0,
+                                                CreatedAt    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
+                                                UpdatedAt    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime'))
+                                            );";
 
-                using var cmd = new SQLiteCommand(sql, conn, transaction);
+                using var cmd = new SQLiteCommand(createSql, conn, transaction);
                 cmd.ExecuteNonQuery();
+
+                // ترقية الجدول القديم إذا كان ناقصًا بعض الأعمدة
+                var existingColumns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+                cmd.CommandText = "PRAGMA table_info(GameTypes);";
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var columnName = reader["name"]?.ToString();
+                        if (!string.IsNullOrWhiteSpace(columnName))
+                            existingColumns.Add(columnName);
+                    }
+                }
+
+                var requiredColumns = new Dictionary<string, string>
+                {
+                    ["Description"] = "TEXT",
+                    ["Icon"] = "TEXT",
+                    ["Color"] = "TEXT",
+                    ["IsActive"] = "INTEGER NOT NULL DEFAULT 1",
+                    ["DisplayOrder"] = "INTEGER DEFAULT 0",
+                    ["CreatedAt"] = "TEXT",
+                    ["UpdatedAt"] = "TEXT"
+                };
+
+                foreach (var column in requiredColumns)
+                {
+                    if (existingColumns.Contains(column.Key))
+                        continue;
+
+                    cmd.CommandText = $"ALTER TABLE GameTypes ADD COLUMN {column.Key} {column.Value};";
+                    cmd.ExecuteNonQuery();
+                }
+
+                cmd.CommandText = @"
+                                    UPDATE GameTypes
+                                    SET CreatedAt = COALESCE(
+                                            CreatedAt,
+                                            strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
+                                        UpdatedAt = COALESCE(
+                                            UpdatedAt,
+                                            strftime('%Y-%m-%d %H:%M:%S','now','localtime'));";
+                cmd.ExecuteNonQuery();
+
+                cmd.CommandText = @"
+                                    UPDATE GameTypes
+                                    SET Name = 'تنس طاولة',
+                                        Description = 'طاولات تنس الطاولة',
+                                        DisplayOrder = 4
+                                    WHERE Name = 'طاولة'
+                                      AND NOT EXISTS (
+                                          SELECT 1
+                                          FROM GameTypes
+                                          WHERE Name = 'تنس طاولة'
+                                      );";
+                cmd.ExecuteNonQuery();
+
+                var referenceChecks = new List<string>();
+                var references = new[]
+                {
+                    ("GameTables", "GameTypeId"),
+                    ("Players", "PreferredGameTypeId"),
+                    ("WaitingQueue", "GameTypeId")
+                };
+
+                foreach (var reference in references)
+                {
+                    cmd.Parameters.Clear();
+                    cmd.CommandText = @"
+                                        SELECT COUNT(*)
+                                        FROM sqlite_master
+                                        WHERE type = 'table'
+                                          AND name = @tableName;";
+                    cmd.Parameters.AddWithValue("@tableName", reference.Item1);
+
+                    if (Convert.ToInt32(cmd.ExecuteScalar()) > 0)
+                    {
+                        referenceChecks.Add(
+                            $"NOT EXISTS (SELECT 1 FROM {reference.Item1} " +
+                            $"WHERE {reference.Item2} = GameTypes.Id)");
+                    }
+                }
+
+                cmd.Parameters.Clear();
+                cmd.CommandText = "DELETE FROM GameTypes WHERE Name = 'بوكر'";
+
+                if (referenceChecks.Count > 0)
+                    cmd.CommandText += " AND " + string.Join(" AND ", referenceChecks);
+
+                cmd.CommandText += ";";
+                cmd.ExecuteNonQuery();
+
+                cmd.CommandText = @"
+                                    INSERT OR IGNORE INTO GameTypes
+                                        (Name, Description, IsActive, DisplayOrder)
+                                    VALUES
+                                        ('بلياردو', 'طاولات البلياردو', 1, 1),
+                                        ('بلاي ستيشن', 'أجهزة البلاي ستيشن', 1, 2),
+                                        ('شطرنج', 'طاولات الشطرنج', 1, 3),
+                                        ('تنس طاولة', 'طاولات تنس الطاولة', 1, 4),
+                                        ('طاولة', 'طاولات الطاولة', 1, 5);";
+                cmd.ExecuteNonQuery();
+
+                cmd.CommandText = @"
+                                    UPDATE GameTypes
+                                    SET DisplayOrder = CASE Name
+                                        WHEN 'بلياردو' THEN 1
+                                        WHEN 'بلاي ستيشن' THEN 2
+                                        WHEN 'شطرنج' THEN 3
+                                        WHEN 'تنس طاولة' THEN 4
+                                        WHEN 'طاولة' THEN 5
+                                        ELSE DisplayOrder
+                                    END
+                                    WHERE Name IN (
+                                        'بلياردو',
+                                        'بلاي ستيشن',
+                                        'شطرنج',
+                                        'تنس طاولة',
+                                        'طاولة'
+                                    );";
+                cmd.ExecuteNonQuery();
+
                 transaction.Commit();
                 Logger.Log("✅ GameTypes table initialized");
             }
@@ -78,20 +198,31 @@ namespace GamesClub_DataAL.Repositories
             }
         }
 
-        public DataTable GetAllGameTypes()
+        public DataTable GetAllGameTypes() => _getGameTypes(activeOnly: false);
+
+        public DataTable GetActiveGameTypes() => _getGameTypes(activeOnly: true);
+
+        private DataTable _getGameTypes(bool activeOnly)
         {
-            try 
-            { 
+            try
+            {
                 var dt = new DataTable();
                 using var conn = OpenConnection();
-                const string sql = "SELECT Id, Name, Description, IsActive, DisplayOrder, Color FROM GameTypes ORDER BY DisplayOrder";
+
+                string sql = @"
+                                SELECT Id, Name, Description, IsActive, DisplayOrder, Color
+                                FROM GameTypes
+                                " + (activeOnly ? "WHERE IsActive = 1" : "") + @"
+                                ORDER BY DisplayOrder, Name";
+
                 using var adapter = new SQLiteDataAdapter(new SQLiteCommand(sql, conn));
-                adapter.Fill(dt); 
-                return dt; 
+                adapter.Fill(dt);
+                return dt;
             }
             catch (Exception ex)
-            { 
-                Logger.Log($"❌ GetAllGameTypes: {ex.Message}"); return new DataTable(); 
+            {
+                Logger.Log($"❌ GetGameTypes: {ex.Message}");
+                return new DataTable();
             }
         }
 

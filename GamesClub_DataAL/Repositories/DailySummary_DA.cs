@@ -36,7 +36,7 @@ namespace GamesClub_DataAL.Repositories
                         NetProfit           REAL DEFAULT 0.0,
                         GeneratedByUserId   INTEGER,
                         GeneratedAt         TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
-                        FOREIGN KEY (GeneratedByUserId) REFERENCES Users(Id)
+                        FOREIGN KEY (GeneratedByUserId) REFERENCES Users(UserId)
                     );
                     CREATE INDEX IF NOT EXISTS idx_summary_date ON DailySummary(SummaryDate);";
 

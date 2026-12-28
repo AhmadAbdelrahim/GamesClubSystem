@@ -39,17 +39,23 @@ namespace GamesClub_DataAL.Core
         private static void CreateTables()
         {
             try
-            {
-                new WaitingQueue_DA().InitWaitingQueueDatabase();
-                new USERS_DA().InitUsersDatabase();
-                new SESSIONS_DA().InitSessionsDatabase();
-                new PlayerStatistics_DA().InitPlayerStatisticsDatabase();
-                new PLAYERS_DA().InitPlayersDatabase();
-                new Payments_DA().InitPaymentsDatabase();
-                new MonthlySummary_DA().InitMonthlySummaryDatabase();
+            {               
+                // الجداول الأساسية أولًا
                 new GAMETYPES_DA().InitGameTypesDatabase();
                 new GameTables_DA().InitGameTablesDatabase();
+                new PLAYERS_DA().InitPlayersDatabase();
+                new USERS_DA().InitUsersDatabase();
+
+                // الجداول المعتمدة على الجداول الأساسية
+                new SESSIONS_DA().InitSessionsDatabase();
+                new Payments_DA().InitPaymentsDatabase();
+                new WaitingQueue_DA().InitWaitingQueueDatabase();
+                new PlayerStatistics_DA().InitPlayerStatisticsDatabase();
+                new PlayerHistory_DA().InitPlayerHistoryDatabase();
+
+                // جداول الملخصات والتدقيق
                 new DailySummary_DA().InitDailySummaryDatabase();
+                new MonthlySummary_DA().InitMonthlySummaryDatabase();
                 new AuditLog_DA().InitAuditLogDatabase();
 
                 Logger.Log("✅ All tables created successfully.");
@@ -80,7 +86,7 @@ namespace GamesClub_DataAL.Core
                         gt.Icon,
                         t.TableName,
                         s.PlayerName,
-                        p.Id AS PlayerId,
+                        p.PlayerId AS PlayerId,
                         s.SessionStartTime,
                         s.SessionEndTime,
                         s.DurationSeconds,
@@ -93,7 +99,7 @@ namespace GamesClub_DataAL.Core
                     FROM Sessions s
                     INNER JOIN GameTables t ON s.GameTableId = t.Id
                     INNER JOIN GameTypes gt ON t.GameTypeId = gt.Id
-                    LEFT JOIN Players p ON s.PlayerId = p.Id
+                    LEFT JOIN Players p ON s.PlayerId = p.PlayerId
                     ORDER BY s.SessionStartTime DESC;";
                 cmd.ExecuteNonQuery();
                 Logger.Log("✅ View vw_LatestSessions created successfully.");
@@ -137,7 +143,7 @@ namespace GamesClub_DataAL.Core
                 cmd.CommandText = @"
                     CREATE VIEW IF NOT EXISTS vw_PlayerPerformance AS
                     SELECT
-                        p.Id AS PlayerId,
+                        p.PlayerId AS PlayerId,
                         p.PlayerName,
                         p.TotalSessions,
                         p.TotalSpent,
@@ -147,8 +153,8 @@ namespace GamesClub_DataAL.Core
                         COUNT(CASE WHEN s.IsCancelled = 0 THEN 1 END) AS CompletedSessions,
                         COUNT(CASE WHEN s.IsCancelled = 1 THEN 1 END) AS CancelledSessions
                     FROM Players p
-                    LEFT JOIN Sessions s ON p.Id = s.PlayerId
-                    GROUP BY p.Id
+                    LEFT JOIN Sessions s ON p.PlayerId = s.PlayerId
+                    GROUP BY p.PlayerId
                     ORDER BY p.TotalSpent DESC;";
                 cmd.ExecuteNonQuery();
                 Logger.Log("✅ View vw_PlayerPerformance created successfully.");

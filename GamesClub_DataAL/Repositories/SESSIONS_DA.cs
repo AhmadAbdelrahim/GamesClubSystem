@@ -44,15 +44,15 @@ namespace GamesClub_DataAL.Repositories
                         CreatedAt           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
                         UpdatedAt           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
                         FOREIGN KEY (GameTableId) REFERENCES GameTables(Id),
-                        FOREIGN KEY (PlayerId) REFERENCES Players(Id),
-                        FOREIGN KEY (CanceledByUserId) REFERENCES Users(Id),
-                        FOREIGN KEY (UpdatedBy) REFERENCES Users(Id)
+                        FOREIGN KEY (PlayerId) REFERENCES Players(PlayerId),
+                        FOREIGN KEY (CanceledByUserId) REFERENCES Users(UserId),
+                        FOREIGN KEY (UpdatedBy) REFERENCES Users(UserId)
                     );
-                    CREATE INDEX idx_sessions_table ON Sessions(GameTableId);
-                    CREATE INDEX idx_sessions_player ON Sessions(PlayerId);
-                    CREATE INDEX idx_sessions_date ON Sessions(SessionStartTime);
-                    CREATE INDEX idx_sessions_status ON Sessions(PaymentStatus);
-                    CREATE INDEX idx_sessions_cancelled ON Sessions(IsCancelled);";
+                    CREATE INDEX IF NOT EXISTS idx_sessions_table ON Sessions(GameTableId);
+                    CREATE INDEX IF NOT EXISTS idx_sessions_player ON Sessions(PlayerId);
+                    CREATE INDEX IF NOT EXISTS idx_sessions_date ON Sessions(SessionStartTime);
+                    CREATE INDEX IF NOT EXISTS idx_sessions_status ON Sessions(PaymentStatus);
+                    CREATE INDEX IF NOT EXISTS idx_sessions_cancelled ON Sessions(IsCancelled);";
 
                 using var cmd = new SQLiteCommand(sql, conn, transaction);
                 cmd.ExecuteNonQuery();

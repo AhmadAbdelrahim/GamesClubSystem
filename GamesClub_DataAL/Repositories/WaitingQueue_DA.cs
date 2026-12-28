@@ -34,7 +34,7 @@ namespace GamesClub_DataAL.Repositories
                     ServedAt            TEXT,
                     CancelledAt         TEXT,
                     CancelledReason     TEXT,
-                    FOREIGN KEY (PlayerId) REFERENCES Players(Id),
+                    FOREIGN KEY (PlayerId) REFERENCES Players(PlayerId),
                     FOREIGN KEY (GameTypeId) REFERENCES GameTypes(Id)
                 );
                 CREATE INDEX IF NOT EXISTS idx_queue_status ON WaitingQueue(Status);

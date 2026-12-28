@@ -37,7 +37,7 @@ namespace GamesClub_DataAL.Repositories
                         LastSessionDate     TEXT,
                         DaysSinceLastPlay   INTEGER DEFAULT 0,
                         UpdatedAt           TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
-                        FOREIGN KEY (PlayerId) REFERENCES Players(Id)
+                        FOREIGN KEY (PlayerId) REFERENCES Players(PlayerId)
                     );
                     CREATE INDEX IF NOT EXISTS idx_playerstats_player ON PlayerStatistics(PlayerId);
                     CREATE INDEX IF NOT EXISTS idx_playerstats_lastdate ON PlayerStatistics(LastSessionDate);";

@@ -39,7 +39,7 @@ namespace GamesClub_DataAL.Repositories
                         UpdatedBy       INTEGER,
                         Notes           TEXT,
                         FOREIGN KEY (SessionId) REFERENCES Sessions(Id),
-                        FOREIGN KEY (PaidByUserId) REFERENCES Users(Id)
+                        FOREIGN KEY (PaidByUserId) REFERENCES Users(UserId)
                     );
                     CREATE INDEX IF NOT EXISTS idx_payments_method ON Payments(PaymentMethod);
                     CREATE INDEX IF NOT EXISTS idx_payments_userid ON Payments(PaidByUserId);

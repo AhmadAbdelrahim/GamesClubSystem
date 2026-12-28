@@ -32,9 +32,9 @@ namespace GamesClub_DataAL.Repositories
                         FirstVisitDate          TEXT,
                         LastModifiedDate        TEXT,
                         UpdatedAt               TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
-                        FOREIGN KEY (PlayerId) REFERENCES Players(Id)
+                        FOREIGN KEY (PlayerId) REFERENCES Players(PlayerId)
                     );
-                    CREATE INDEX idx_playerhistory_player ON PlayerHistory(PlayerId);";
+                    CREATE INDEX IF NOT EXISTS idx_playerhistory_player ON PlayerHistory(PlayerId);";
 
                 using var cmd = new SQLiteCommand(sql, conn, transaction);
                 cmd.ExecuteNonQuery();

@@ -3,6 +3,7 @@ using GamesClub.Services;
 using GamesClubShared.Utilities;
 using System.Globalization;
 using System.Text;
+using GamesClub_DataAL.Core;
 
 namespace GamesClub
 {
@@ -37,11 +38,33 @@ namespace GamesClub
             //Application.Run(new Form1());
             //Application.Run(new frmLogin());
             //Application.Run(new frmDashboard());
+            //Application.Run(new frmAddMember());
 
+
+            // تهيئة قاعدة البيانات قبل فتح أي شاشة
+            try
+            {
+                DbSchemaManager.InitializeDatabase();
+            }
+            catch (Exception ex)
+            {
+                LogError(ex);
+
+                MessageBox.Show(
+                    "تعذر تهيئة قاعدة البيانات. سيتم إغلاق البرنامج.",
+                    "خطأ في قاعدة البيانات",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error,
+                    MessageBoxDefaultButton.Button1,
+                    MessageBoxOptions.RightAlign | MessageBoxOptions.RtlReading);
+
+                return;
+            }
 
             using var mainForm = new frmDashboard();
 
             //using var mainForm = new Form1();
+            //using var mainForm = new frmAddMember();
 
             try { Application.Run(mainForm); }
             finally { mainForm.Dispose(); }

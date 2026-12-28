@@ -73,22 +73,41 @@ namespace GamesClubShared.Configuration
         // Database Settings
         // ══════════════════════════════════════
 
-        public string DatabasePath =>
-            _configuration["Database:Path"] ?? DefaultDatabasePath;
+        public string DatabasePath => _configuration["Database:Path"] ?? DefaultDatabasePath;
 
-        public int DatabaseConnectionTimeout =>
-            GetConfigInt("Database:ConnectionTimeout", DefaultConnectionTimeout);
+        public int DatabaseConnectionTimeout => GetConfigInt("Database:ConnectionTimeout", DefaultConnectionTimeout);
 
-        public int DatabasePoolSize =>
-            GetConfigInt("Database:PoolSize", DefaultPoolSize);
+        public int DatabasePoolSize => GetConfigInt("Database:PoolSize", DefaultPoolSize);
 
         public string GetConnectionString()
         {
             var provider = _configuration["Database:Provider"] ?? "SQLite";
 
-            var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, DatabasePath);
+            var path = _configuration["Database:Path"] ?? "GamesClub.db";
 
+            // ✅ منطق ذكي للتعامل مع المسارات
+            // إذا كان المسار المحدد في JSON مساراً مطلقاً (يبدأ بـ C:\ أو /)، نستخدمه كما هو.
+            // وإلا ندمجه مع مجلد التطبيق الأساسي.
+
+            if (!Path.IsPathRooted(path))
+            {
+                path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, path);
+            }
+
+            //ar path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, DatabasePath);
             //var path1 = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+
+
+
+            // ✅ إضافة: فحص وجود المجلد وإنشائه تلقائياً (مرة واحدة)
+            var directory = Path.GetDirectoryName(path);
+            if (!string.IsNullOrEmpty(directory) && !Directory.Exists(directory))
+            {
+                Directory.CreateDirectory(directory);
+            }
+
+            // طباعة المسار الفعلي للتأكد (الذي أضفته أنت سابقاً، لكن مسموح به هنا)
+            Console.WriteLine($"📁 مسار قاعدة البيانات النهائي هو: {path}");
 
             return provider.ToLower() switch
             {
@@ -110,17 +129,13 @@ namespace GamesClubShared.Configuration
         // Network Settings
         // ══════════════════════════════════════
 
-        public int ServerPort =>
-            GetConfigInt("Network:ServerPort", DefaultServerPort);
+        public int ServerPort => GetConfigInt("Network:ServerPort", DefaultServerPort);
 
-        public int HeartbeatInterval =>
-            GetConfigInt("Network:HeartbeatInterval", DefaultHeartbeatInterval);
+        public int HeartbeatInterval => GetConfigInt("Network:HeartbeatInterval", DefaultHeartbeatInterval);
 
-        public int MaxClients =>
-            GetConfigInt("Network:MaxClients", DefaultMaxClients);
+        public int MaxClients => GetConfigInt("Network:MaxClients", DefaultMaxClients);
 
-        public int NetworkConnectionTimeout =>
-            GetConfigInt("Network:ConnectionTimeout", DefaultConnectionTimeout);
+        public int NetworkConnectionTimeout => GetConfigInt("Network:ConnectionTimeout", DefaultConnectionTimeout);
 
         // ══════════════════════════════════════
         // Logging Settings

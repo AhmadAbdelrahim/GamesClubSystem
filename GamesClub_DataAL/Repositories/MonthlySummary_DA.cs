@@ -41,7 +41,7 @@ namespace GamesClub_DataAL.Repositories
                         TopGame                 TEXT,
                         TopPlayer               TEXT,
                         AverageSessionDuration  INTEGER,
-                        FOREIGN KEY (GeneratedByUserId) REFERENCES Users(Id)
+                        FOREIGN KEY (GeneratedByUserId) REFERENCES Users(UserId)
                     );
                     CREATE INDEX IF NOT EXISTS idx_summary_year_month ON MonthlySummary(Year, Month);
                     CREATE INDEX IF NOT EXISTS idx_summary_month ON MonthlySummary(SummaryMonth);";

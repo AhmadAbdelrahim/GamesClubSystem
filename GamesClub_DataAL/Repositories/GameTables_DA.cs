@@ -23,26 +23,123 @@ namespace GamesClub_DataAL.Repositories
 
             try
             {
-                const string sql = @"
-                    CREATE TABLE IF NOT EXISTS GameTables (
-                        Id          INTEGER PRIMARY KEY AUTOINCREMENT,
-                        GameTypeId  INTEGER NOT NULL REFERENCES GameTypes(Id),
-                        TableNumber INTEGER NOT NULL,
-                        TableName   TEXT NOT NULL UNIQUE,
-                        Location    TEXT,
-                        HourlyRate  REAL NOT NULL DEFAULT 100.0,
-                        IsAvailable INTEGER NOT NULL DEFAULT 1,
-                        MaxPlayers  INTEGER DEFAULT 2,
-                        Notes       TEXT,
-                        CreatedAt   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
-                        UpdatedAt   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
-                        UNIQUE(GameTypeId, TableNumber)
-                    );
+                const string createSql = @"
+                                            CREATE TABLE IF NOT EXISTS GameTables (
+                                                Id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                                                GameTypeId  INTEGER NOT NULL REFERENCES GameTypes(Id),
+                                                TableNumber INTEGER NOT NULL,
+                                                TableName   TEXT NOT NULL UNIQUE,
+                                                Location    TEXT,
+                                                HourlyRate  REAL NOT NULL DEFAULT 100.0,
+                                                IsAvailable INTEGER NOT NULL DEFAULT 1,
+                                                MaxPlayers  INTEGER DEFAULT 2,
+                                                Notes       TEXT,
+                                                CreatedAt   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
+                                                UpdatedAt   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
+                                                UNIQUE(GameTypeId, TableNumber)
+                                            );";
 
-                    CREATE INDEX IF NOT EXISTS idx_gametables_type ON GameTables(GameTypeId);
-                    CREATE INDEX IF NOT EXISTS idx_gametables_available ON GameTables(IsAvailable);";
+                using var cmd = new SQLiteCommand(createSql, conn, transaction);
+                cmd.ExecuteNonQuery();
 
-                using var cmd = new SQLiteCommand(sql, conn, transaction);
+                // ترقية الجدول القديم إذا كان ناقصًا بعض الأعمدة
+                var existingColumns = new HashSet<string>(
+                    StringComparer.OrdinalIgnoreCase);
+
+                cmd.CommandText = "PRAGMA table_info(GameTables);";
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var columnName = reader["name"]?.ToString();
+                        if (!string.IsNullOrWhiteSpace(columnName))
+                            existingColumns.Add(columnName);
+                    }
+                }
+
+                var requiredColumns = new Dictionary<string, string>
+                {
+                    ["GameTypeId"] = "INTEGER",
+                    ["TableNumber"] = "INTEGER",
+                    ["TableName"] = "TEXT",
+                    ["Location"] = "TEXT",
+                    ["HourlyRate"] = "REAL NOT NULL DEFAULT 100.0",
+                    ["IsAvailable"] = "INTEGER NOT NULL DEFAULT 1",
+                    ["MaxPlayers"] = "INTEGER DEFAULT 2",
+                    ["Notes"] = "TEXT",
+                    ["CreatedAt"] = "TEXT",
+                    ["UpdatedAt"] = "TEXT"
+                };
+
+                foreach (var column in requiredColumns)
+                {
+                    if (existingColumns.Contains(column.Key))
+                        continue;
+
+                    cmd.CommandText =
+                        $"ALTER TABLE GameTables ADD COLUMN {column.Key} {column.Value};";
+                    cmd.ExecuteNonQuery();
+                }
+
+                // نقل الاسم القديم إلى TableName إن وجد
+                if (existingColumns.Contains("Name"))
+                {
+                    cmd.CommandText = @"
+                                        UPDATE GameTables
+                                        SET TableName = COALESCE(TableName, Name)
+                                        WHERE TableName IS NULL;";
+                    cmd.ExecuteNonQuery();
+                }
+
+                cmd.CommandText = @"
+                                    UPDATE GameTables
+                                    SET CreatedAt = COALESCE(
+                                            CreatedAt,
+                                            strftime('%Y-%m-%d %H:%M:%S','now','localtime')),
+                                        UpdatedAt = COALESCE(
+                                            UpdatedAt,
+                                            strftime('%Y-%m-%d %H:%M:%S','now','localtime'));";
+                cmd.ExecuteNonQuery();
+
+                cmd.CommandText = @"
+                                    CREATE INDEX IF NOT EXISTS idx_gametables_type
+                                        ON GameTables(GameTypeId);
+
+                                    CREATE INDEX IF NOT EXISTS idx_gametables_available
+                                        ON GameTables(IsAvailable);
+
+                                    CREATE UNIQUE INDEX IF NOT EXISTS ux_gametables_name
+                                        ON GameTables(TableName);
+
+                                    CREATE UNIQUE INDEX IF NOT EXISTS ux_gametables_type_number
+                                        ON GameTables(GameTypeId, TableNumber);";
+                cmd.ExecuteNonQuery();
+
+                cmd.CommandText = @"
+                                    INSERT OR IGNORE INTO GameTables
+                                        (GameTypeId, TableNumber, TableName, IsAvailable, MaxPlayers)
+                                    SELECT Id, 1, 'طاولة بلياردو 1', 1, 2
+                                    FROM GameTypes
+                                    WHERE Name = 'بلياردو';
+
+                                    INSERT OR IGNORE INTO GameTables
+                                        (GameTypeId, TableNumber, TableName, IsAvailable, MaxPlayers)
+                                    SELECT Id, 2, 'طاولة بلياردو 2', 1, 2
+                                    FROM GameTypes
+                                    WHERE Name = 'بلياردو';
+
+                                    INSERT OR IGNORE INTO GameTables
+                                        (GameTypeId, TableNumber, TableName, IsAvailable, MaxPlayers)
+                                    SELECT Id, 1, 'بلاي ستيشن 1', 1, 4
+                                    FROM GameTypes
+                                    WHERE Name = 'بلاي ستيشن';
+
+                                    INSERT OR IGNORE INTO GameTables
+                                        (GameTypeId, TableNumber, TableName, IsAvailable, MaxPlayers)
+                                    SELECT Id, 2, 'بلاي ستيشن 2', 1, 4
+                                    FROM GameTypes
+                                    WHERE Name = 'بلاي ستيشن';";
                 cmd.ExecuteNonQuery();
 
                 transaction.Commit();
