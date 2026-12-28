@@ -4,7 +4,6 @@ using GamesClubShared.Logging;
 using GamesClubShared.Models;
 using GamesClubShared.Validators;
 using System;
-using System.Collections.Generic;
 using System.Data;
 
 namespace GamesClub_BeL.Entities
@@ -96,6 +95,9 @@ namespace GamesClub_BeL.Entities
 
         public bool Save()
         {
+            //دفعة من غير مستخدم أو من غير جلسة أو بمبلغ سالب ما تتحفظش من أي طريق
+            if (PaidByUserId <= 0 || SessionId <= 0 || Amount < 0) return false;
+
             switch (Mode)
             {
                 case enMode.AddNew:
@@ -111,7 +113,12 @@ namespace GamesClub_BeL.Entities
         public DataTable GetAllPayments() => _repository.GetAllPayments();
         public DataTable GetPaymentsByUserId(int userId) => _repository.GetPaymentsByUserId(userId);
         public DataTable GetPaymentsByDateRange(DateTime from, DateTime to) => _repository.GetPaymentsByDateRange(from, to);
-        public bool DeletePayment(int paymentId) => _repository.DeletePayment(paymentId);
+        //رقم دفعة غلط ما يتبعتش لطبقة البيانات. وحمايتها بصلاحية مدير هتيجي مع خطوة الشاشات والصلاحيات، زي حذف كل الجلسات، لأن حذف سجل دفع عملية خطيرة.
+        public bool DeletePayment(int paymentId)
+        {
+            if (paymentId <= 0) return false;
+            return _repository.DeletePayment(paymentId);
+        }
         public bool IsPaymentExists(int paymentId) => _repository.IsPaymentExists(paymentId);
         public bool IsPaymentExistsBySessionId(int sessionId) => _repository.IsPaymentExistsBySessionId(sessionId);
 
@@ -136,6 +143,12 @@ namespace GamesClub_BeL.Entities
                 Logger.Log($"⚠️ Payment already exists for session {sessionId}");
                 return -1; // أو يمكن رمي استثناء مخصص
             }
+
+            var session = _sessionsBL.Find(sessionId);
+            if (session == null || session.IsCancelled) return -1;
+            if (session.SessionEndTime == null) return -1;
+            if (session.PaymentStatus == "Paid" || session.PaymentStatus == "Cancelled") return -1;
+            if (amount != session.NetAmount) return -1;
 
             // 3. إنشاء رقم إيصال فريد (تنسيق: REC-YYYYMMDD-HHMMSS-XXXX)
             string receiptNumber = GenerateReceiptNumber();
@@ -163,12 +176,14 @@ namespace GamesClub_BeL.Entities
             if (newPaymentId > 0)
             {
                 Logger.Log($"✅ Payment recorded: {receiptNumber} for session {sessionId}, amount {amount:F2}");
-
-                // 6. (اختياري) تحديث حالة الدفع في جدول Sessions
-                // يمكن إضافة استدعاء لـ SESSIONS_BL لتحديث Session.PaymentStatus = "Paid"
-                // هذا يعتمد على ما إذا كان لديك SESSIONS_BL محقون أم لا.
-                // تحديث حالة الدفع في الجلسة
-                _sessionsBL.UpdatePaymentStatus(sessionId, "Paid", paymentMethod);
+                            
+                // 6. تحديث حالة الدفع في الجلسة
+                bool statusUpdated = _sessionsBL.UpdatePaymentStatus(sessionId, "Paid", paymentMethod);
+                if (!statusUpdated)
+                {
+                    Logger.Log($"⚠️ Payment {receiptNumber} saved but session {sessionId} status was not updated");
+                    return -1;
+                }
                 return newPaymentId;
             }
 
@@ -194,29 +209,26 @@ namespace GamesClub_BeL.Entities
             if (string.IsNullOrWhiteSpace(reason)) throw new ArgumentException("Discount reason is required.", nameof(reason));
             if (userId <= 0) throw new ArgumentException("User ID is required.", nameof(userId));
 
-            // 2. التحقق من وجود الجلسة (نحتاج إلى SESSIONS_BL أو استعلام مباشر)
-            // يمكن حقن SESSIONS_BL في Constructor، أو استخدام Repository مباشرة.
-            // بما أننا لا نملك SESSIONS_BL هنا، سنفترض وجود طريقة في IPaymentRepository
-            // أو سنقوم باستعلام مباشر باستخدام DbUtilities (غير موصى به في BL).
-            // الأفضل: إضافة دالة GetSessionTotal في IPaymentRepository أو استخدام SESSIONS_BL.
-            // لحل سريع، سنفترض وجود دالة GetSessionAmount في IPaymentRepository.
-
-            // 3. جلب المبلغ الإجمالي للجلسة (من جدول Sessions)
-            // لهذا سنحتاج إلى إضافة دالة في IPaymentRepository: GetSessionTotalAmount(int sessionId)
-            // أو يمكننا حقن SESSIONS_BL في Constructor.
-            // سنفترض أننا سنستخدم طريقة مباشرة (مع إضافة دالة في الـ Repository لاحقاً).
-
             // 4. حساب قيمة الخصم
             decimal discountAmount = 0;
-            decimal sessionTotal = _sessionsBL.GetSessionTotalAmount(sessionId); // دالة مساعدة سنضيفها لاحقاً
+
+            // لو الجلسة مش موجودة أو مفيهاش مبلغ، الفشل يتسجل بسبب واضح بدل ما الدالة ترجع فشل ساكت
+            decimal sessionTotal = _sessionsBL.GetSessionTotalAmount(sessionId);
+            if (sessionTotal <= 0)
+            {
+                Logger.Log($"❌ Discount failed: session {sessionId} not found or has no fees");
+                return false;
+            }
 
             if (discountType.Equals("Percentage", StringComparison.OrdinalIgnoreCase))
             {
-                discountAmount = sessionTotal * (discountValue / 100);
+                if (discountValue > 100) return false;
+                discountAmount = Math.Round(sessionTotal * (discountValue / 100), 2);
             }
             else if (discountType.Equals("Fixed", StringComparison.OrdinalIgnoreCase))
             {
-                discountAmount = Math.Min(discountValue, sessionTotal); // لا يتجاوز المبلغ الإجمالي
+                if (discountValue > sessionTotal) return false;
+                discountAmount = Math.Round(discountValue, 2);
             }
             else
             {
@@ -225,9 +237,7 @@ namespace GamesClub_BeL.Entities
 
             if (discountAmount <= 0) return false;
 
-            // 5. تحديث جدول Sessions بحقل DiscountAmount
-            // نحتاج إلى دالة UpdateSessionDiscount في IPaymentRepository أو استخدام SESSIONS_BL
-            // تطبيق الخصم عبر SESSIONS_BL
+            // 5. تطبيق الخصم عبر SESSIONS_BL
             bool updated = _sessionsBL.ApplyDiscountToSession(sessionId, discountAmount, reason, userId);
 
             if (updated)
@@ -247,13 +257,10 @@ namespace GamesClub_BeL.Entities
         /// <summary>
         /// توليد رقم إيصال فريد
         /// التنسيق: REC-YYYYMMDD-HHMMSS-XXXX
-        /// </summary>
+        /// </summary>   
         private static string GenerateReceiptNumber()
         {
-            string datePart = DateTime.Now.ToString("yyyyMMdd");
-            string timePart = DateTime.Now.ToString("HHmmss");
-            string randomPart = new Random().Next(1000, 9999).ToString();
-            return $"REC-{datePart}-{timePart}-{randomPart}";
+            return $"REC-{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid().ToString("N")[..6].ToUpper()}";
         }
 
         // ─── دوال مساعدة ───

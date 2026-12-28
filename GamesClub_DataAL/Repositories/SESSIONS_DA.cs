@@ -9,6 +9,7 @@ using System.Data.Common;
 using System.Data.SQLite;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 
 namespace GamesClub_DataAL.Repositories
 {
@@ -56,6 +57,35 @@ namespace GamesClub_DataAL.Repositories
 
                 using var cmd = new SQLiteCommand(sql, conn, transaction);
                 cmd.ExecuteNonQuery();
+
+                var existingColumns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                using (var pragmaCmd = new SQLiteCommand("PRAGMA table_info(Sessions)", conn, transaction))
+                using (var reader = pragmaCmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                        existingColumns.Add(reader.GetString(reader.GetOrdinal("name")));
+                }
+
+                var requiredColumns = new Dictionary<string, string>
+                {
+                    ["DiscountAmount"] = "REAL DEFAULT 0.0",
+                    ["PaymentMethod"] = "TEXT",
+                    ["Notes"] = "TEXT",
+                    ["CanceledAt"] = "TEXT",
+                    ["CanceledByUserId"] = "INTEGER",
+                    ["UpdatedBy"] = "INTEGER",
+                    ["CancellationReason"] = "TEXT"
+                };
+
+                foreach (var column in requiredColumns)
+                {
+                    if (!existingColumns.Contains(column.Key))
+                    {
+                        using var alterCmd = new SQLiteCommand($"ALTER TABLE Sessions ADD COLUMN {column.Key} {column.Value}", conn, transaction);
+                        alterCmd.ExecuteNonQuery();
+                    }
+                }
+
                 transaction.Commit();
                 Logger.Log("✅ Sessions table initialized");
             }
@@ -87,7 +117,8 @@ namespace GamesClub_DataAL.Repositories
             { 
                 var dt = new DataTable();
                 using var conn = OpenConnection();
-                const string sql = "SELECT Id, GameTableId, PlayerName, SessionStartTime, HourlyRate, (strftime('%s','now') - strftime('%s', SessionStartTime)) AS ElapsedSeconds FROM Sessions WHERE SessionEndTime IS NULL AND IsCancelled=0 ORDER BY SessionStartTime";
+                //وقت بدء الجلسة محفوظ بالتوقيت المحلي، فلازم الوقت الحالي يتحسب بنفس التوقيت، وإلا مدة اللعب تطلع غلط.
+                const string sql = "SELECT Id, GameTableId, PlayerName, SessionStartTime, HourlyRate, (strftime('%s','now','localtime') - strftime('%s', SessionStartTime)) AS ElapsedSeconds FROM Sessions WHERE SessionEndTime IS NULL AND IsCancelled=0 ORDER BY SessionStartTime";
                 using var adapter = new SQLiteDataAdapter(new SQLiteCommand(sql, conn)); 
                 adapter.Fill(dt); 
                 return dt; 
@@ -208,8 +239,9 @@ namespace GamesClub_DataAL.Repositories
             try 
             { 
                 var dt = new DataTable();
-                using var conn = await OpenConnectionAsync(ct); 
-                const string sql = "SELECT Id, GameTableId, PlayerName, SessionStartTime, HourlyRate, (strftime('%s','now') - strftime('%s', SessionStartTime)) AS ElapsedSeconds FROM Sessions WHERE SessionEndTime IS NULL AND IsCancelled=0 ORDER BY SessionStartTime";
+                using var conn = await OpenConnectionAsync(ct);
+                //نفس تعديل النسخة العادية، مدة اللعب تتحسب بالتوقيت المحلي زي وقت البدء
+                const string sql = "SELECT Id, GameTableId, PlayerName, SessionStartTime, HourlyRate, (strftime('%s','now','localtime') - strftime('%s', SessionStartTime)) AS ElapsedSeconds FROM Sessions WHERE SessionEndTime IS NULL AND IsCancelled=0 ORDER BY SessionStartTime";
                 using var cmd = new SQLiteCommand(sql, conn);
                 using var r = await cmd.ExecuteReaderAsync(ct); 
                 dt.Load(r);
@@ -302,7 +334,7 @@ namespace GamesClub_DataAL.Repositories
         /// <summary>
         /// عدد الجلسات الكلي (غير متزامن) ⭐
         /// </summary>
-        public async Task<int> GetSessionsCountAsync()
+        public async Task<int> GetSessionsCountAsync(CancellationToken ct = default)
         {
             try
             {
@@ -326,9 +358,18 @@ namespace GamesClub_DataAL.Repositories
         {
             if (!ValidateSession(session)) return -1;
             try 
-            { 
+            {
+                //طاولة واحدة ما يبقاش عليها جلستين شغالين في نفس الوقت
                 using var conn = OpenConnection();
+                using var checkCmd = new SQLiteCommand("SELECT COUNT(*) FROM Sessions WHERE GameTableId=@tableId AND SessionEndTime IS NULL AND IsCancelled=0", conn);
+                checkCmd.Parameters.AddWithValue("@tableId", session.GameTableId);
+                if (Convert.ToInt32(checkCmd.ExecuteScalar()) > 0)
+                {
+                    Logger.Log($"⚠️ StartSession: table {session.GameTableId} already has an active session");
+                    return -1;
+                }
                 const string sql = "INSERT INTO Sessions (GameTableId, PlayerId, PlayerName, SessionStartTime, HourlyRate, Notes) VALUES (@tableId, @playerId, @playerName, @startTime, @hourlyRate, @notes); SELECT last_insert_rowid();";
+
                 using var cmd = new SQLiteCommand(sql, conn); 
                 BindSession(cmd, session);
                 var result = cmd.ExecuteScalar();
@@ -341,10 +382,13 @@ namespace GamesClub_DataAL.Repositories
             }
         }
 
-        public bool EndSession(int sessionId, decimal discountAmount, string paymentMethod, decimal amountPaid)
+        public bool EndSession(int sessionId, int userId, decimal discountAmount, string paymentMethod, decimal amountPaid)
         {
             try
             {
+                if (sessionId <= 0 || userId <= 0 || discountAmount < 0 || amountPaid < 0 || string.IsNullOrWhiteSpace(paymentMethod))
+                    return false;
+
                 using var conn = OpenConnection();
                 using var transaction = conn.BeginTransaction();
                 try
@@ -367,11 +411,22 @@ namespace GamesClub_DataAL.Repositories
                     // 2. حساب المدة والمبالغ
                     DateTime endTime = DateTime.Now;
                     int durationSeconds = (int)(endTime - startTime).TotalSeconds;
+                    if (durationSeconds < 0 || hourlyRate <= 0)
+                    {
+                        transaction.Rollback();
+                        return false;
+                    }
                     decimal totalFees = Math.Round((decimal)durationSeconds / 3600 * hourlyRate, 2);
                     decimal netAmount = Math.Max(0, totalFees - discountAmount);
+                    //الخصم ما يزيدش عن الإجمالي، والمدفوع ما يقلش عن الصافي المستحق
+                    if (discountAmount > totalFees || amountPaid < netAmount)
+                    {
+                        transaction.Rollback();
+                        return false;
+                    }
 
                     // 3. تحديث الجلسة
-                    const string updateSql = "UPDATE Sessions SET SessionEndTime=@endTime, DurationSeconds=@duration, TotalFees=@totalFees, DiscountAmount=@discount, NetAmount=@netAmount, PaymentStatus=@paymentStatus, PaymentMethod=@paymentMethod, UpdatedAt=strftime('%Y-%m-%d %H:%M:%S','now','localtime') WHERE Id=@id";
+                    const string updateSql = "UPDATE Sessions SET SessionEndTime=@endTime, DurationSeconds=@duration, TotalFees=@totalFees, DiscountAmount=@discount, NetAmount=@netAmount, PaymentStatus=@paymentStatus, PaymentMethod=@paymentMethod, UpdatedBy=@userId, UpdatedAt=strftime('%Y-%m-%d %H:%M:%S','now','localtime') WHERE Id=@id";
                     using var updateCmd = new SQLiteCommand(updateSql, conn, transaction);
                     updateCmd.Parameters.AddWithValue("@endTime", endTime.ToString("yyyy-MM-dd HH:mm:ss"));
                     updateCmd.Parameters.AddWithValue("@duration", durationSeconds);
@@ -380,19 +435,20 @@ namespace GamesClub_DataAL.Repositories
                     updateCmd.Parameters.AddWithValue("@netAmount", netAmount);
                     updateCmd.Parameters.AddWithValue("@paymentStatus", "Paid");
                     updateCmd.Parameters.AddWithValue("@paymentMethod", paymentMethod);
+                    updateCmd.Parameters.AddWithValue("@userId", userId);
                     updateCmd.Parameters.AddWithValue("@id", sessionId);
                     updateCmd.ExecuteNonQuery();
 
                     // 4. إدخال سجل الدفع
-                    const string paymentSql = "INSERT INTO Payments (SessionId, UserId, Amount, AmountPaid, ChangeGiven, PaymentMethod, CreatedAt) VALUES (@sessionId, @userId, @amount, @amountPaid, @change, @method, @createdAt)";
+                    string receiptNumber = $"REC-{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid().ToString("N")[..6].ToUpper()}";
+                    const string paymentSql = "INSERT INTO Payments (PaidByUserId, SessionId, ReceiptNumber, Amount, PaymentDate, PaymentMethod, Status, CreatedBy, UpdatedBy) VALUES (@userId, @sessionId, @receipt, @amount, @paymentDate, @method, 'Completed', @userId, @userId)";
                     using var paymentCmd = new SQLiteCommand(paymentSql, conn, transaction);
+                    paymentCmd.Parameters.AddWithValue("@userId", userId);
                     paymentCmd.Parameters.AddWithValue("@sessionId", sessionId);
-                    paymentCmd.Parameters.AddWithValue("@userId", 1); // تأكد من وجود مستخدم حالي أو تمرير UserId
-                    paymentCmd.Parameters.AddWithValue("@amount", totalFees);
-                    paymentCmd.Parameters.AddWithValue("@amountPaid", amountPaid);
-                    paymentCmd.Parameters.AddWithValue("@change", Math.Max(0, amountPaid - totalFees));
+                    paymentCmd.Parameters.AddWithValue("@receipt", receiptNumber);
+                    paymentCmd.Parameters.AddWithValue("@amount", netAmount);
+                    paymentCmd.Parameters.AddWithValue("@paymentDate", endTime.ToString("yyyy-MM-dd HH:mm:ss"));
                     paymentCmd.Parameters.AddWithValue("@method", paymentMethod);
-                    paymentCmd.Parameters.AddWithValue("@createdAt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
                     paymentCmd.ExecuteNonQuery();
 
                     // 5. تحديث إحصائيات اللاعب إن وجد
@@ -419,7 +475,7 @@ namespace GamesClub_DataAL.Repositories
             try
             {
                 using var conn = OpenConnection();
-                const string sql = "UPDATE Sessions SET SessionEndTime=strftime('%Y-%m-%d %H:%M:%S','now','localtime'), IsCancelled=1, CanceledAt=strftime('%Y-%m-%d %H:%M:%S','now','localtime'), CanceledByUserId=@userId, CancellationReason=@reason, PaymentStatus='Cancelled', UpdatedAt=strftime('%Y-%m-%d %H:%M:%S','now','localtime') WHERE Id=@id";
+                const string sql = "UPDATE Sessions SET SessionEndTime=strftime('%Y-%m-%d %H:%M:%S','now','localtime'), IsCancelled=1, CanceledAt=strftime('%Y-%m-%d %H:%M:%S','now','localtime'), CanceledByUserId=@userId, CancellationReason=@reason, PaymentStatus='Cancelled', UpdatedAt=strftime('%Y-%m-%d %H:%M:%S','now','localtime') WHERE Id=@id AND IsCancelled=0 AND PaymentStatus<>'Paid'";
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@userId", canceledByUserId);
                 cmd.Parameters.AddWithValue("@reason", reason);
@@ -430,9 +486,65 @@ namespace GamesClub_DataAL.Repositories
         }
 
         public bool UpdateSession(SessionModel session) 
-        { 
-            /* تطبيق مماثل للـ Update */ 
-            return false; 
+        {
+            if (session == null || session.Id <= 0) return false;
+            if (string.IsNullOrWhiteSpace(session.PlayerName)) return false;
+            if (session.HourlyRate <= 0 || session.TotalFees < 0 || session.DiscountAmount < 0 || session.NetAmount < 0) return false;
+            if (session.DiscountAmount > session.TotalFees) return false;
+
+            try
+            {
+                using var conn = OpenConnection();
+                const string sql = @"
+                                    UPDATE Sessions SET
+                                        GameTableId=@tableId,
+                                        PlayerId=@playerId,
+                                        PlayerName=@playerName,
+                                        SessionStartTime=@startTime,
+                                        SessionEndTime=@endTime,
+                                        DurationSeconds=@duration,
+                                        HourlyRate=@hourlyRate,
+                                        TotalFees=@totalFees,
+                                        DiscountAmount=@discount,
+                                        NetAmount=@netAmount,
+                                        PaymentStatus=@paymentStatus,
+                                        PaymentMethod=@paymentMethod,
+                                        Notes=@notes,
+                                        IsCancelled=@isCancelled,
+                                        CanceledAt=@canceledAt,
+                                        CanceledByUserId=@canceledBy,
+                                        CancellationReason=@cancelReason,
+                                        UpdatedBy=@updatedBy,
+                                        UpdatedAt=strftime('%Y-%m-%d %H:%M:%S','now','localtime')
+                                    WHERE Id=@id AND IsCancelled=0";
+
+                using var cmd = new SQLiteCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@id", session.Id);
+                cmd.Parameters.AddWithValue("@tableId", session.GameTableId);
+                cmd.Parameters.AddWithValue("@playerId", (object?)session.PlayerId ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@playerName", session.PlayerName.Trim());
+                cmd.Parameters.AddWithValue("@startTime", session.SessionStartTime.ToString("yyyy-MM-dd HH:mm:ss"));
+                cmd.Parameters.AddWithValue("@endTime", session.SessionEndTime.HasValue ? session.SessionEndTime.Value.ToString("yyyy-MM-dd HH:mm:ss") : DBNull.Value);
+                cmd.Parameters.AddWithValue("@duration", session.DurationSeconds);
+                cmd.Parameters.AddWithValue("@hourlyRate", session.HourlyRate);
+                cmd.Parameters.AddWithValue("@totalFees", session.TotalFees);
+                cmd.Parameters.AddWithValue("@discount", session.DiscountAmount);
+                cmd.Parameters.AddWithValue("@netAmount", session.NetAmount);
+                cmd.Parameters.AddWithValue("@paymentStatus", session.PaymentStatus);
+                cmd.Parameters.AddWithValue("@paymentMethod", (object?)session.PaymentMethod ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@notes", (object?)session.Notes ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@isCancelled", session.IsCancelled ? 1 : 0);
+                cmd.Parameters.AddWithValue("@canceledAt", session.CanceledAt.HasValue ? session.CanceledAt.Value.ToString("yyyy-MM-dd HH:mm:ss") : DBNull.Value);
+                cmd.Parameters.AddWithValue("@canceledBy", (object?)session.CanceledByUserId ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@cancelReason", (object?)session.CancellationReason ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@updatedBy", (object?)session.UpdatedBy ?? DBNull.Value);
+                return cmd.ExecuteNonQuery() > 0;
+            }
+            catch (Exception ex)
+            {
+                Logger.Log($"❌ UpdateSession: {ex.Message}");
+                return false;
+            }
         }
 
         public bool DeleteSession(int id) 
@@ -440,7 +552,8 @@ namespace GamesClub_DataAL.Repositories
             try 
             { 
                 using var conn = OpenConnection();
-                const string sql = "DELETE FROM Sessions WHERE Id=@id";
+                //الجلسة المدفوعة أو اللي ليها سجل دفع ما تتحذفش، علشان سجل الفلوس ما يضيعش
+                const string sql = "DELETE FROM Sessions WHERE Id=@id AND PaymentStatus<>'Paid' AND NOT EXISTS (SELECT 1 FROM Payments WHERE SessionId=@id)";
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@id", id);
                 return cmd.ExecuteNonQuery() > 0; 
@@ -463,7 +576,8 @@ namespace GamesClub_DataAL.Repositories
 
             try
             {
-                using var cmd = new SQLiteCommand("DELETE FROM Sessions", conn, transaction);
+                //حذف الكل ما يمسحش الجلسات المدفوعة ولا اللي ليها سجل دفع
+                using var cmd = new SQLiteCommand("DELETE FROM Sessions WHERE PaymentStatus<>'Paid' AND NOT EXISTS (SELECT 1 FROM Payments WHERE Payments.SessionId=Sessions.Id)", conn, transaction);
                 int rows = cmd.ExecuteNonQuery();
 
                 transaction.Commit();
@@ -491,25 +605,41 @@ namespace GamesClub_DataAL.Repositories
                     return false;
                 }
 
+                if (session.TimeInSecond <= 0 || session.RatePerHour <= 0 || string.IsNullOrWhiteSpace(session.TablePlayer))
+                    return false;
+
+                using (var dupConn = OpenConnection())
+                using (var dupCmd = new SQLiteCommand("SELECT COUNT(*) FROM Sessions WHERE GameTableId=@tableId AND PlayerName=@playerName AND SessionStartTime=@startTime AND IsCancelled=0", dupConn))
+                {
+                    dupCmd.Parameters.AddWithValue("@tableId", tableId);
+                    dupCmd.Parameters.AddWithValue("@playerName", session.TablePlayer.Trim());
+                    dupCmd.Parameters.AddWithValue("@startTime", session.SessionDate.ToString("yyyy-MM-dd HH:mm:ss"));
+                    if (Convert.ToInt32(dupCmd.ExecuteScalar()) > 0)
+                    {
+                        Logger.Log($"⚠️ SaveSession: duplicate session for table {tableId}");
+                        return false;
+                    }
+                }
+
                 // 2. حساب المدة بالثواني (TimeInSecond موجود بالفعل في EventArgs)
                 int durationSeconds = session.TimeInSecond;
 
                 // 3. حساب المبلغ الإجمالي (يمكن أن يكون محسوباً مسبقاً، لكننا نأخذ القيم)
-                decimal totalFees = session.TotalFees;
+                decimal totalFees = Math.Round((decimal)durationSeconds / 3600 * session.RatePerHour, 2);
                 decimal discount = 0; // لا يوجد خصم افتراضي، يمكن تمريره لاحقاً
                 decimal netAmount = totalFees - discount;
 
                 // 4. إدراج الجلسة في قاعدة البيانات
                 using var conn = OpenConnection();
                 const string sql = @"
-            INSERT INTO Sessions
-                (GameTableId, PlayerName, SessionStartTime, SessionEndTime, DurationSeconds,
-                 HourlyRate, TotalFees, DiscountAmount, NetAmount, PaymentStatus, PaymentMethod,
-                 IsCancelled, CreatedAt, UpdatedAt)
-            VALUES
-                (@tableId, @playerName, @startTime, @endTime, @duration,
-                 @hourlyRate, @totalFees, @discount, @netAmount, 'Paid', @paymentMethod,
-                 0, @createdAt, @updatedAt)";
+                                    INSERT INTO Sessions
+                                        (GameTableId, PlayerName, SessionStartTime, SessionEndTime, DurationSeconds,
+                                         HourlyRate, TotalFees, DiscountAmount, NetAmount, PaymentStatus, PaymentMethod,
+                                         IsCancelled, CreatedAt, UpdatedAt)
+                                    VALUES
+                                        (@tableId, @playerName, @startTime, @endTime, @duration,
+                                         @hourlyRate, @totalFees, @discount, @netAmount, 'Pending', @paymentMethod,
+                                         0, @createdAt, @updatedAt)";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@tableId", tableId);
@@ -521,7 +651,7 @@ namespace GamesClub_DataAL.Repositories
                 cmd.Parameters.AddWithValue("@totalFees", totalFees);
                 cmd.Parameters.AddWithValue("@discount", discount);
                 cmd.Parameters.AddWithValue("@netAmount", netAmount);
-                cmd.Parameters.AddWithValue("@paymentMethod", "Cash"); // يمكن تحديدها حسب السياق
+                cmd.Parameters.AddWithValue("@paymentMethod", DBNull.Value); // يمكن تحديدها حسب السياق
                 cmd.Parameters.AddWithValue("@createdAt", session.SessionDate.ToString("yyyy-MM-dd HH:mm:ss"));
                 cmd.Parameters.AddWithValue("@updatedAt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
 
@@ -555,10 +685,6 @@ namespace GamesClub_DataAL.Repositories
             }
         }
 
-
-
-
-
         public async Task<bool> SaveSessionAsync(SessionCompletedEventArgs session, CancellationToken ct = default)
         {
             try
@@ -570,21 +696,39 @@ namespace GamesClub_DataAL.Repositories
                     return false;
                 }
 
+                if (session.TimeInSecond <= 0 || session.RatePerHour <= 0 || string.IsNullOrWhiteSpace(session.TablePlayer))
+                    return false;
+
+                using (var dupConn = await OpenConnectionAsync(ct))
+                using (var dupCmd = new SQLiteCommand("SELECT COUNT(*) FROM Sessions WHERE GameTableId=@tableId AND PlayerName=@playerName AND SessionStartTime=@startTime AND IsCancelled=0", dupConn))
+                {
+                    dupCmd.Parameters.AddWithValue("@tableId", tableId);
+                    dupCmd.Parameters.AddWithValue("@playerName", session.TablePlayer.Trim());
+                    dupCmd.Parameters.AddWithValue("@startTime", session.SessionDate.ToString("yyyy-MM-dd HH:mm:ss"));
+                    var dupResult = await dupCmd.ExecuteScalarAsync(ct);
+                    if (Convert.ToInt32(dupResult) > 0)
+                    {
+                        Logger.Log($"⚠️ SaveSessionAsync: duplicate session for table {tableId}");
+                        return false;
+                    }
+                }
+
                 int durationSeconds = session.TimeInSecond;
-                decimal totalFees = session.TotalFees;
+
+                decimal totalFees = Math.Round((decimal)durationSeconds / 3600 * session.RatePerHour, 2);
                 decimal discount = 0;
                 decimal netAmount = totalFees - discount;
 
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-            INSERT INTO Sessions
-                (GameTableId, PlayerName, SessionStartTime, SessionEndTime, DurationSeconds,
-                 HourlyRate, TotalFees, DiscountAmount, NetAmount, PaymentStatus, PaymentMethod,
-                 IsCancelled, CreatedAt, UpdatedAt)
-            VALUES
-                (@tableId, @playerName, @startTime, @endTime, @duration,
-                 @hourlyRate, @totalFees, @discount, @netAmount, 'Paid', @paymentMethod,
-                 0, @createdAt, @updatedAt)";
+                                    INSERT INTO Sessions
+                                        (GameTableId, PlayerName, SessionStartTime, SessionEndTime, DurationSeconds,
+                                         HourlyRate, TotalFees, DiscountAmount, NetAmount, PaymentStatus, PaymentMethod,
+                                         IsCancelled, CreatedAt, UpdatedAt)
+                                    VALUES
+                                        (@tableId, @playerName, @startTime, @endTime, @duration,
+                                         @hourlyRate, @totalFees, @discount, @netAmount, 'Pending', @paymentMethod,
+                                         0, @createdAt, @updatedAt)";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@tableId", tableId);
@@ -596,7 +740,7 @@ namespace GamesClub_DataAL.Repositories
                 cmd.Parameters.AddWithValue("@totalFees", totalFees);
                 cmd.Parameters.AddWithValue("@discount", discount);
                 cmd.Parameters.AddWithValue("@netAmount", netAmount);
-                cmd.Parameters.AddWithValue("@paymentMethod", "Cash");
+                cmd.Parameters.AddWithValue("@paymentMethod", DBNull.Value);
                 cmd.Parameters.AddWithValue("@createdAt", session.SessionDate.ToString("yyyy-MM-dd HH:mm:ss"));
                 cmd.Parameters.AddWithValue("@updatedAt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
 
@@ -765,55 +909,37 @@ namespace GamesClub_DataAL.Repositories
         }
 
         // ─── WRITE (Async) ───
-        public async Task<int> StartSessionAsync(SessionModel session, CancellationToken ct = default) 
-        { 
-            /* مشابه للـ Sync ولكن مع Async */ 
-            await Task.Delay(0); 
-            return -1; 
-        }
+        public async Task<int> StartSessionAsync(SessionModel session, CancellationToken ct = default)
+         => await Task.Run(() => StartSession(session), ct);
 
-        public async Task<bool> EndSessionAsync(int sessionId, decimal discountAmount, string paymentMethod, decimal amountPaid, CancellationToken ct = default) 
-        { 
-            await Task.Delay(0);
-            return false;
-        }
+        public async Task<bool> EndSessionAsync(int sessionId, int userId, decimal discountAmount, string paymentMethod, decimal amountPaid, CancellationToken ct = default)
+            => await Task.Run(() => EndSession(sessionId, userId, discountAmount, paymentMethod, amountPaid), ct);
 
-        public async Task<bool> CancelSessionAsync(int sessionId, int canceledByUserId, string reason, CancellationToken ct = default) 
-        {
-            await Task.Delay(0); 
-            return false; 
-        }
+        public async Task<bool> CancelSessionAsync(int sessionId, int canceledByUserId, string reason, CancellationToken ct = default)
+            => await Task.Run(() => CancelSession(sessionId, canceledByUserId, reason), ct);
 
-        public async Task<bool> UpdateSessionAsync(SessionModel session, CancellationToken ct = default) 
-        { 
-            await Task.Delay(0); 
-            return false; 
-        }
+        public async Task<bool> UpdateSessionAsync(SessionModel session, CancellationToken ct = default)
+            => await Task.Run(() => UpdateSession(session), ct);
 
-        public async Task<bool> DeleteSessionAsync(int id, CancellationToken ct = default) 
-        { 
-            await Task.Delay(0);
-            return false; 
-        }
+        public async Task<bool> DeleteSessionAsync(int id, CancellationToken ct = default)
+            => await Task.Run(() => DeleteSession(id), ct);
 
         public async Task<bool> IsSessionExistsAsync(int id, CancellationToken ct = default)
-        {
-            await Task.Delay(0);
-            return false; 
-        }
+            => await Task.Run(() => IsSessionExists(id), ct);
 
         /// <summary>
         /// حذف جميع الجلسات (غير متزامن) ⭐
         /// ⚠️ عملية حساسة — استخدم بحذر
         /// </summary>
-        public async Task<bool> DeleteAllSessionsAsync()
+        public async Task<bool> DeleteAllSessionsAsync(CancellationToken ct = default)
         {
             using var conn = await OpenConnectionAsync();
             using var transaction = conn.BeginTransaction();
 
             try
             {
-                using var cmd = new SQLiteCommand("DELETE FROM Sessions", conn, transaction);
+                // نفس حماية النسخة العادية، حذف الكل ما يمسحش المدفوعة ولا اللي ليها سجل دفع
+                using var cmd = new SQLiteCommand("DELETE FROM Sessions WHERE PaymentStatus<>'Paid' AND NOT EXISTS (SELECT 1 FROM Payments WHERE Payments.SessionId=Sessions.Id)", conn, transaction);
                 int rows = await cmd.ExecuteNonQueryAsync();
 
                 transaction.Commit();
@@ -830,7 +956,8 @@ namespace GamesClub_DataAL.Repositories
 
 
         // ─── PRIVATE HELPERS ───
-        private static bool ValidateSession(SessionModel s) => s != null && s.GameTableId > 0 && !string.IsNullOrWhiteSpace(s.PlayerName);
+        //جلسة جديدة بسعر ساعة صفر أو سالب ما تتسجلش
+        private static bool ValidateSession(SessionModel s) => s != null && s.GameTableId > 0 && !string.IsNullOrWhiteSpace(s.PlayerName) && s.HourlyRate > 0;
 
         private static SessionModel MapSession(DbDataReader r) => new() 
         { 
@@ -851,6 +978,7 @@ namespace GamesClub_DataAL.Repositories
             IsCancelled = r.GetBoolean(r.GetOrdinal("IsCancelled")), 
             CanceledAt = r.IsDBNull(r.GetOrdinal("CanceledAt")) ? null : DateTime.Parse(r.GetString(r.GetOrdinal("CanceledAt"))),
             CanceledByUserId = r.IsDBNull(r.GetOrdinal("CanceledByUserId")) ? null : r.GetInt32(r.GetOrdinal("CanceledByUserId")),
+            UpdatedBy = r.IsDBNull(r.GetOrdinal("UpdatedBy")) ? null : r.GetInt32(r.GetOrdinal("UpdatedBy")),
             CancellationReason = r.IsDBNull(r.GetOrdinal("CancellationReason")) ? null : r.GetString(r.GetOrdinal("CancellationReason")),
             CreatedAt = DateTime.Parse(r.GetString(r.GetOrdinal("CreatedAt"))), 
             UpdatedAt = DateTime.Parse(r.GetString(r.GetOrdinal("UpdatedAt"))) 

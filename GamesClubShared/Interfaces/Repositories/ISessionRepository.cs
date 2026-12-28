@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Data;
 using System.Threading.Tasks;
 using GamesClubShared.Models;
@@ -55,7 +52,7 @@ namespace GamesClubShared.Interfaces.Repositories
         
         int StartSession(SessionModel session);
 
-        bool EndSession(int sessionId, decimal discountAmount, string paymentMethod, decimal amountPaid);
+        bool EndSession(int sessionId, int userId, decimal discountAmount, string paymentMethod, decimal amountPaid);
 
         bool CancelSession(int sessionId, int canceledByUserId, string reason);
 
@@ -76,12 +73,13 @@ namespace GamesClubShared.Interfaces.Repositories
         Task<DataTable> GetSessionsByTableAsync(int tableId, CancellationToken ct = default);
         Task<DataTable> GetSessionsByPlayerAsync(int playerId, CancellationToken ct = default);
         Task<int> StartSessionAsync(SessionModel session, CancellationToken ct = default);
-        Task<bool> EndSessionAsync(int sessionId, decimal discountAmount, string paymentMethod, decimal amountPaid, CancellationToken ct = default);
+        Task<bool> EndSessionAsync(int sessionId, int userId, decimal discountAmount, string paymentMethod, decimal amountPaid, CancellationToken ct = default);
         Task<bool> CancelSessionAsync(int sessionId, int canceledByUserId, string reason, CancellationToken ct = default);
         Task<bool> UpdateSessionAsync(SessionModel session, CancellationToken ct = default);
         Task<bool> DeleteSessionAsync(int id, CancellationToken ct = default);
+        Task<bool> DeleteAllSessionsAsync(CancellationToken ct = default);
         Task<bool> IsSessionExistsAsync(int id, CancellationToken ct = default);
 
-        Task<int> GetSessionsCountAsync();
+        Task<int> GetSessionsCountAsync(CancellationToken ct = default);
     }
 }
