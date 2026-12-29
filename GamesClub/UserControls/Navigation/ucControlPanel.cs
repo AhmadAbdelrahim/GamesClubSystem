@@ -48,6 +48,7 @@ namespace GamesClub.UserControls.Navigation
             LoadStaticData();
 
             _updateTimer.Start();
+            _wireQuickCards();
         }
 
         protected override void OnHandleDestroyed(EventArgs e)
@@ -144,6 +145,32 @@ namespace GamesClub.UserControls.Navigation
             {
                 Logger.Log(ex, "UpdateDynamicData error.");
             }
-        }              
+        }
+
+        private void _wireQuickCards()
+        {
+            _wireCard(pnlQuickCard, "Table1");
+            _wireCard(uiPanel8, "PS1");
+            _wireCard(uiPanel9, "Table2");
+            _wireCard(uiPanel10, "PS2");
+
+            pictureBox9.Image = Properties.Resources.Pool1Card_Gray;
+            pictureBox3.Image = Properties.Resources.Pool1Card_Gray;
+            pictureBox2.Image = Properties.Resources.PlayStation1Card_Gray;
+            pictureBox6.Image = Properties.Resources.PlayStation1Card_Gray;
+        }
+
+        //الضغط على أي جزء في البطاقة، ما عدا زر «تشغيل»، يطلق حدث الغرفة برقمها، والمؤشر يبقى يد
+        private void _wireCard(Control card, string roomId)
+        {
+            card.Cursor = Cursors.Hand;
+            card.Click += (s, e) => OnRoomClicked?.Invoke(roomId);
+
+            foreach (Control child in card.Controls)
+            {
+                if (child is Button) continue;
+                _wireCard(child, roomId);
+            }
+        }
     }
 }

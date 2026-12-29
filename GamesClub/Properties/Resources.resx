@@ -124,17 +124,14 @@
   <data name="start2_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\start2_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="PS_Black" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Images\PS_Black.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="table_48" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\table_48.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="pngwing.com (16) - Gray" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\pngwing.com (16) - Gray.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="PlayStation1_Gray" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\PlayStation1_Gray.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="table_48" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Images\table_48.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="games_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\games_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -150,6 +147,9 @@
   </data>
   <data name="Arrow-big-right_241" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Arrow-big-right_24.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Admin1_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\Admin1_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Prev_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Prev_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -187,8 +187,8 @@
   <data name="pngwing.com (6)" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\pngwing.com (6).png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Admin1_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Images\Admin1_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="forward_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\forward_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Backup-restore_48" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Backup-restore_48.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -223,6 +223,9 @@
   <data name="Print_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Print_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="Members3_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\Members3_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="start_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\start_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -244,11 +247,17 @@
   <data name="zoom_out_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\zoom_out_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="GamesRoom3_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\GamesRoom3_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="calendar_48" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\calendar_48.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="refresh_48" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\refresh_48.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="PS_Black" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\PS_Black.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="PS_Red" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\PS_Red.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -262,20 +271,17 @@
   <data name="PS_White" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\PS_White.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Members3_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Images\Members3_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Pool2" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\Pool2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="forward_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Images\forward_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="configure_page_document_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\configure_page_document_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="calendar_icon_161458" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\calendar_icon_161458.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="logout_48" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\logout_48.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Pool2" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Images\Pool2.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="report_48" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\report_48.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -295,9 +301,6 @@
   <data name="export_48" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\export_48.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="configure_page_document_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Images\configure_page_document_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Pool3_Gray" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\Pool3_Gray.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -313,7 +316,37 @@
   <data name="filter_48" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Images\filter_48.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="GamesRoom3_32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Images\GamesRoom3_32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="صورة لاعب شفافة" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\صورة لاعب شفافة.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Backgammon1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\Backgammon1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Backgammon1_Gray" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\Backgammon1_Gray.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Chess1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\Chess1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Chess1_Gray" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\Chess1_Gray.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="TableTennis1" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\TableTennis1.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="TableTennis1_Gray" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\TableTennis1_Gray.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Pool1Card" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\Pool1Card.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Pool1Card_Gray" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\Pool1Card_Gray.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="PlayStation1Card" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\PlayStation1Card.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="PlayStation1Card_Gray" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Images\PlayStation1Card_Gray.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

@@ -103,6 +103,26 @@ namespace GamesClub.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Backgammon1 {
+            get {
+                object obj = ResourceManager.GetObject("Backgammon1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Backgammon1_Gray {
+            get {
+                object obj = ResourceManager.GetObject("Backgammon1_Gray", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Backup_restore_48 {
             get {
                 object obj = ResourceManager.GetObject("Backup-restore_48", resourceCulture);
@@ -146,6 +166,26 @@ namespace GamesClub.Properties {
         internal static System.Drawing.Bitmap cancel_close_48 {
             get {
                 object obj = ResourceManager.GetObject("cancel_close_48", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Chess1 {
+            get {
+                object obj = ResourceManager.GetObject("Chess1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Chess1_Gray {
+            get {
+                object obj = ResourceManager.GetObject("Chess1_Gray", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -249,19 +289,27 @@ namespace GamesClub.Properties {
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap GamesRoom3_32
-        {
-            get
-            {
+        internal static System.Drawing.Bitmap GamesRoom_32 {
+            get {
+                object obj = ResourceManager.GetObject("GamesRoom_32", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap GamesRoom3_32 {
+            get {
                 object obj = ResourceManager.GetObject("GamesRoom3_32", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
@@ -365,6 +413,26 @@ namespace GamesClub.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap PlayStation1Card {
+            get {
+                object obj = ResourceManager.GetObject("PlayStation1Card", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap PlayStation1Card_Gray {
+            get {
+                object obj = ResourceManager.GetObject("PlayStation1Card_Gray", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap pngwing_com__16_ {
             get {
                 object obj = ResourceManager.GetObject("pngwing.com (16)", resourceCulture);
@@ -408,6 +476,26 @@ namespace GamesClub.Properties {
         internal static System.Drawing.Bitmap Pool1_Gray {
             get {
                 object obj = ResourceManager.GetObject("Pool1_Gray", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Pool1Card {
+            get {
+                object obj = ResourceManager.GetObject("Pool1Card", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Pool1Card_Gray {
+            get {
+                object obj = ResourceManager.GetObject("Pool1Card_Gray", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -665,6 +753,26 @@ namespace GamesClub.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap TableTennis1 {
+            get {
+                object obj = ResourceManager.GetObject("TableTennis1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap TableTennis1_Gray {
+            get {
+                object obj = ResourceManager.GetObject("TableTennis1_Gray", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap timeFilter_48 {
             get {
                 object obj = ResourceManager.GetObject("timeFilter_48", resourceCulture);
@@ -708,6 +816,16 @@ namespace GamesClub.Properties {
         internal static System.Drawing.Bitmap zoom_out_32 {
             get {
                 object obj = ResourceManager.GetObject("zoom_out_32", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap صورة_لاعب_شفافة {
+            get {
+                object obj = ResourceManager.GetObject("صورة لاعب شفافة", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

@@ -52,7 +52,7 @@ namespace GamesClub
             lblClock = new Label();
             uiTableLayoutPanel7 = new Sunny.UI.UITableLayoutPanel();
             separator9 = new ReaLTaiizor.Controls.Separator();
-            pnlContent = new Sunny.UI.UIPanel();
+            pnlContent = new Panel();
             uiTableLayoutPanel3 = new Sunny.UI.UITableLayoutPanel();
             pnlSidebar = new Sunny.UI.UIPanel();
             uiTableLayoutPanel4 = new Sunny.UI.UITableLayoutPanel();
@@ -349,19 +349,12 @@ namespace GamesClub
             // 
             // pnlContent
             // 
+            pnlContent.AutoScroll = true;
             pnlContent.Dock = DockStyle.Fill;
-            pnlContent.FillColor = Color.FromArgb(22, 27, 34);
-            pnlContent.Font = new Font("Microsoft Sans Serif", 12F);
-            pnlContent.Location = new Point(0, 12);
-            pnlContent.Margin = new Padding(0);
-            pnlContent.MinimumSize = new Size(1, 1);
+            pnlContent.Location = new Point(3, 15);
             pnlContent.Name = "pnlContent";
-            pnlContent.Radius = 19;
-            pnlContent.RectColor = Color.Transparent;
-            pnlContent.Size = new Size(1087, 664);
-            pnlContent.TabIndex = 47;
-            pnlContent.Text = null;
-            pnlContent.TextAlignment = ContentAlignment.MiddleCenter;
+            pnlContent.Size = new Size(1081, 658);
+            pnlContent.TabIndex = 49;
             // 
             // uiTableLayoutPanel3
             // 
@@ -891,6 +884,7 @@ namespace GamesClub
             FormBorderStyle = FormBorderStyle.Fixed3D;
             Icon = (Icon)resources.GetObject("$this.Icon");
             KeyPreview = true;
+            MinimumSize = new Size(1150, 760);
             Name = "frmDashboard";
             RightToLeft = RightToLeft.Yes;
             RightToLeftLayout = true;
@@ -965,10 +959,10 @@ namespace GamesClub
         private Sunny.UI.UIPanel pnlIndicator_Logout;
         private Button btnNav_Logout;
         private Sunny.UI.UITableLayoutPanel uiTableLayoutPanel7;
-        private Sunny.UI.UIPanel pnlContent;
         private ReaLTaiizor.Controls.Separator separator9;
         private Sunny.UI.UITableLayoutPanel pnlNavItem_ControlPanel;
         private Sunny.UI.UIPanel pnlIndicator_ControlPanel;
         private Button btnNav_Dashboard;
+        private Panel pnlContent;
     }
 }

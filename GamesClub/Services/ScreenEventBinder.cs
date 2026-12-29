@@ -18,12 +18,16 @@ namespace GamesClub.Services
         public event Action<string, string>? MessageRequested;
         public event Action<string>? MemberRequested;
 
+        private readonly HashSet<UserControl> _boundScreens = new();
+
         // ══════════════════════════════
         // Wire Events — ربط الأحداث
         // ══════════════════════════════
         public void Bind(UserControl screen)
         {
             if (screen == null) return;
+            // الشاشة اللي اتربطت مرة ما تتربطش تاني، فالضغطة الواحدة تنفذ مرة واحدة
+            if (!_boundScreens.Add(screen)) return;
             ProcessControl(screen);
         }
         private void ProcessControl(Control control)

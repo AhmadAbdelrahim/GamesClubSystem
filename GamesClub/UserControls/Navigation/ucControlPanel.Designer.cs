@@ -78,29 +78,30 @@ namespace GamesClub.UserControls.Navigation
             pictureBox9 = new PictureBox();
             tableLayoutPanel11 = new TableLayoutPanel();
             lblGameType = new Label();
-            btnPlay = new Button();
             lblGameName = new Label();
+            btnPlay = new Sunny.UI.UIButton();
             uiPanel8 = new Sunny.UI.UIPanel();
             tableLayoutPanel10 = new TableLayoutPanel();
             pictureBox2 = new PictureBox();
             tableLayoutPanel12 = new TableLayoutPanel();
+            uiButton1 = new Sunny.UI.UIButton();
             label2 = new Label();
-            button1 = new Button();
             label3 = new Label();
+            uiButton2 = new Sunny.UI.UIButton();
             uiPanel9 = new Sunny.UI.UIPanel();
             tableLayoutPanel13 = new TableLayoutPanel();
             pictureBox3 = new PictureBox();
             tableLayoutPanel14 = new TableLayoutPanel();
             label5 = new Label();
-            button2 = new Button();
             label6 = new Label();
+            uiButton3 = new Sunny.UI.UIButton();
             uiPanel10 = new Sunny.UI.UIPanel();
             tableLayoutPanel15 = new TableLayoutPanel();
             pictureBox6 = new PictureBox();
             tableLayoutPanel16 = new TableLayoutPanel();
             label9 = new Label();
-            button3 = new Button();
             label10 = new Label();
+            uiButton4 = new Sunny.UI.UIButton();
             uiPanel1.SuspendLayout();
             tableLayoutPanel4.SuspendLayout();
             uiPanel2.SuspendLayout();
@@ -715,8 +716,8 @@ namespace GamesClub.UserControls.Navigation
             tableLayoutPanel9.Controls.Add(tableLayoutPanel11, 0, 0);
             tableLayoutPanel9.Dock = DockStyle.Fill;
             tableLayoutPanel9.Location = new Point(0, 0);
-            tableLayoutPanel9.Margin = new Padding(0);
             tableLayoutPanel9.Name = "tableLayoutPanel9";
+            tableLayoutPanel9.Padding = new Padding(5);
             tableLayoutPanel9.RowCount = 1;
             tableLayoutPanel9.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tableLayoutPanel9.Size = new Size(237, 169);
@@ -726,11 +727,11 @@ namespace GamesClub.UserControls.Navigation
             // 
             pictureBox9.BackColor = Color.Transparent;
             pictureBox9.Dock = DockStyle.Fill;
-            pictureBox9.Image = Resources.pngwing_com__16_;
-            pictureBox9.Location = new Point(0, 0);
+            pictureBox9.Image = Resources.Pool1Card_Gray;
+            pictureBox9.Location = new Point(5, 5);
             pictureBox9.Margin = new Padding(0);
             pictureBox9.Name = "pictureBox9";
-            pictureBox9.Size = new Size(119, 169);
+            pictureBox9.Size = new Size(114, 159);
             pictureBox9.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox9.TabIndex = 4;
             pictureBox9.TabStop = false;
@@ -743,10 +744,10 @@ namespace GamesClub.UserControls.Navigation
             tableLayoutPanel11.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 86.32478F));
             tableLayoutPanel11.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 6.83760643F));
             tableLayoutPanel11.Controls.Add(lblGameType, 1, 2);
-            tableLayoutPanel11.Controls.Add(btnPlay, 1, 3);
             tableLayoutPanel11.Controls.Add(lblGameName, 1, 1);
+            tableLayoutPanel11.Controls.Add(btnPlay, 1, 3);
             tableLayoutPanel11.Dock = DockStyle.Fill;
-            tableLayoutPanel11.Location = new Point(119, 0);
+            tableLayoutPanel11.Location = new Point(119, 5);
             tableLayoutPanel11.Margin = new Padding(0);
             tableLayoutPanel11.Name = "tableLayoutPanel11";
             tableLayoutPanel11.RowCount = 5;
@@ -755,7 +756,7 @@ namespace GamesClub.UserControls.Navigation
             tableLayoutPanel11.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             tableLayoutPanel11.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             tableLayoutPanel11.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
-            tableLayoutPanel11.Size = new Size(118, 169);
+            tableLayoutPanel11.Size = new Size(113, 159);
             tableLayoutPanel11.TabIndex = 0;
             // 
             // lblGameType
@@ -763,49 +764,50 @@ namespace GamesClub.UserControls.Navigation
             lblGameType.AutoSize = true;
             lblGameType.BackColor = Color.Transparent;
             lblGameType.Dock = DockStyle.Top;
+            lblGameType.Font = new Font("Segoe UI", 9.75F);
             lblGameType.ForeColor = Color.FromArgb(139, 148, 158);
-            lblGameType.Location = new Point(9, 66);
+            lblGameType.Location = new Point(9, 62);
             lblGameType.Margin = new Padding(0);
             lblGameType.Name = "lblGameType";
-            lblGameType.Size = new Size(101, 20);
+            lblGameType.Size = new Size(97, 17);
             lblGameType.TabIndex = 2;
             lblGameType.Text = "بلياردو";
             lblGameType.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // btnPlay
-            // 
-            btnPlay.AutoSize = true;
-            btnPlay.BackColor = Color.FromArgb(29, 78, 216);
-            btnPlay.Cursor = Cursors.Hand;
-            btnPlay.Dock = DockStyle.Top;
-            btnPlay.FlatAppearance.BorderSize = 0;
-            btnPlay.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 64, 175);
-            btnPlay.FlatAppearance.MouseOverBackColor = Color.FromArgb(37, 99, 235);
-            btnPlay.FlatStyle = FlatStyle.Flat;
-            btnPlay.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btnPlay.ForeColor = Color.White;
-            btnPlay.Location = new Point(9, 99);
-            btnPlay.Margin = new Padding(0);
-            btnPlay.Name = "btnPlay";
-            btnPlay.Size = new Size(101, 29);
-            btnPlay.TabIndex = 3;
-            btnPlay.Text = "تشغيل";
-            btnPlay.UseVisualStyleBackColor = false;
             // 
             // lblGameName
             // 
             lblGameName.AutoSize = true;
             lblGameName.BackColor = Color.Transparent;
             lblGameName.Dock = DockStyle.Top;
-            lblGameName.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblGameName.Font = new Font("Segoe UI", 11F);
             lblGameName.ForeColor = Color.FromArgb(230, 237, 243);
-            lblGameName.Location = new Point(9, 33);
+            lblGameName.Location = new Point(9, 31);
             lblGameName.Margin = new Padding(0);
             lblGameName.Name = "lblGameName";
-            lblGameName.Size = new Size(101, 20);
+            lblGameName.Size = new Size(97, 20);
             lblGameName.TabIndex = 1;
             lblGameName.Text = "ترابيزة 1";
             lblGameName.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // btnPlay
+            // 
+            btnPlay.Cursor = Cursors.Hand;
+            btnPlay.Dock = DockStyle.Top;
+            btnPlay.FillColor = Color.FromArgb(37, 99, 235);
+            btnPlay.FillColor2 = Color.FromArgb(29, 78, 216);
+            btnPlay.FillColorGradient = true;
+            btnPlay.FillHoverColor = Color.FromArgb(59, 130, 246);
+            btnPlay.FillPressColor = Color.FromArgb(30, 64, 175);
+            btnPlay.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnPlay.Location = new Point(9, 93);
+            btnPlay.Margin = new Padding(0);
+            btnPlay.MinimumSize = new Size(1, 1);
+            btnPlay.Name = "btnPlay";
+            btnPlay.Radius = 12;
+            btnPlay.Size = new Size(97, 25);
+            btnPlay.TabIndex = 12;
+            btnPlay.Text = "تشغيل";
+            btnPlay.TipsFont = new Font("Microsoft Sans Serif", 9F);
             // 
             // uiPanel8
             // 
@@ -835,8 +837,8 @@ namespace GamesClub.UserControls.Navigation
             tableLayoutPanel10.Controls.Add(tableLayoutPanel12, 0, 0);
             tableLayoutPanel10.Dock = DockStyle.Fill;
             tableLayoutPanel10.Location = new Point(0, 0);
-            tableLayoutPanel10.Margin = new Padding(0);
             tableLayoutPanel10.Name = "tableLayoutPanel10";
+            tableLayoutPanel10.Padding = new Padding(5);
             tableLayoutPanel10.RowCount = 1;
             tableLayoutPanel10.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tableLayoutPanel10.Size = new Size(237, 169);
@@ -846,11 +848,11 @@ namespace GamesClub.UserControls.Navigation
             // 
             pictureBox2.BackColor = Color.Transparent;
             pictureBox2.Dock = DockStyle.Fill;
-            pictureBox2.Image = Resources.PS_Red;
-            pictureBox2.Location = new Point(0, 0);
+            pictureBox2.Image = Resources.PlayStation1Card_Gray;
+            pictureBox2.Location = new Point(5, 5);
             pictureBox2.Margin = new Padding(0);
             pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(119, 169);
+            pictureBox2.Size = new Size(114, 159);
             pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox2.TabIndex = 4;
             pictureBox2.TabStop = false;
@@ -862,11 +864,12 @@ namespace GamesClub.UserControls.Navigation
             tableLayoutPanel12.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 6.83760643F));
             tableLayoutPanel12.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 86.32478F));
             tableLayoutPanel12.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 6.83760643F));
+            tableLayoutPanel12.Controls.Add(uiButton1, 0, 0);
             tableLayoutPanel12.Controls.Add(label2, 1, 2);
-            tableLayoutPanel12.Controls.Add(button1, 1, 3);
             tableLayoutPanel12.Controls.Add(label3, 1, 1);
+            tableLayoutPanel12.Controls.Add(uiButton2, 1, 3);
             tableLayoutPanel12.Dock = DockStyle.Fill;
-            tableLayoutPanel12.Location = new Point(119, 0);
+            tableLayoutPanel12.Location = new Point(119, 5);
             tableLayoutPanel12.Margin = new Padding(0);
             tableLayoutPanel12.Name = "tableLayoutPanel12";
             tableLayoutPanel12.RowCount = 5;
@@ -875,57 +878,76 @@ namespace GamesClub.UserControls.Navigation
             tableLayoutPanel12.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             tableLayoutPanel12.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             tableLayoutPanel12.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
-            tableLayoutPanel12.Size = new Size(118, 169);
+            tableLayoutPanel12.Size = new Size(113, 159);
             tableLayoutPanel12.TabIndex = 0;
+            // 
+            // uiButton1
+            // 
+            uiButton1.Cursor = Cursors.Hand;
+            uiButton1.FillColor = Color.FromArgb(37, 99, 235);
+            uiButton1.FillColor2 = Color.FromArgb(29, 78, 216);
+            uiButton1.FillColorGradient = true;
+            uiButton1.FillHoverColor = Color.FromArgb(59, 130, 246);
+            uiButton1.FillPressColor = Color.FromArgb(30, 64, 175);
+            uiButton1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton1.Location = new Point(109, 3);
+            uiButton1.MinimumSize = new Size(1, 1);
+            uiButton1.Name = "uiButton1";
+            uiButton1.Radius = 1;
+            uiButton1.Size = new Size(1, 25);
+            uiButton1.TabIndex = 13;
+            uiButton1.Text = "تشغيل";
+            uiButton1.TipsFont = new Font("Microsoft Sans Serif", 9F);
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.BackColor = Color.Transparent;
             label2.Dock = DockStyle.Top;
+            label2.Font = new Font("Segoe UI", 9.75F);
             label2.ForeColor = Color.FromArgb(139, 148, 158);
-            label2.Location = new Point(9, 66);
+            label2.Location = new Point(9, 62);
             label2.Margin = new Padding(0);
             label2.Name = "label2";
-            label2.Size = new Size(101, 20);
+            label2.Size = new Size(97, 17);
             label2.TabIndex = 2;
             label2.Text = "PS";
             label2.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // button1
-            // 
-            button1.AutoSize = true;
-            button1.BackColor = Color.FromArgb(29, 78, 216);
-            button1.Cursor = Cursors.Hand;
-            button1.Dock = DockStyle.Top;
-            button1.FlatAppearance.BorderSize = 0;
-            button1.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 64, 175);
-            button1.FlatAppearance.MouseOverBackColor = Color.FromArgb(37, 99, 235);
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            button1.ForeColor = Color.White;
-            button1.Location = new Point(9, 99);
-            button1.Margin = new Padding(0);
-            button1.Name = "button1";
-            button1.Size = new Size(101, 29);
-            button1.TabIndex = 3;
-            button1.Text = "تشغيل";
-            button1.UseVisualStyleBackColor = false;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.BackColor = Color.Transparent;
             label3.Dock = DockStyle.Top;
-            label3.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            label3.Font = new Font("Segoe UI", 11F);
             label3.ForeColor = Color.FromArgb(230, 237, 243);
-            label3.Location = new Point(9, 33);
+            label3.Location = new Point(9, 31);
             label3.Margin = new Padding(0);
             label3.Name = "label3";
-            label3.Size = new Size(101, 20);
+            label3.Size = new Size(97, 20);
             label3.TabIndex = 1;
             label3.Text = "جهاز 1";
             label3.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // uiButton2
+            // 
+            uiButton2.Cursor = Cursors.Hand;
+            uiButton2.Dock = DockStyle.Top;
+            uiButton2.FillColor = Color.FromArgb(37, 99, 235);
+            uiButton2.FillColor2 = Color.FromArgb(29, 78, 216);
+            uiButton2.FillColorGradient = true;
+            uiButton2.FillHoverColor = Color.FromArgb(59, 130, 246);
+            uiButton2.FillPressColor = Color.FromArgb(30, 64, 175);
+            uiButton2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton2.Location = new Point(9, 93);
+            uiButton2.Margin = new Padding(0);
+            uiButton2.MinimumSize = new Size(1, 1);
+            uiButton2.Name = "uiButton2";
+            uiButton2.Radius = 12;
+            uiButton2.Size = new Size(97, 25);
+            uiButton2.TabIndex = 14;
+            uiButton2.Text = "تشغيل";
+            uiButton2.TipsFont = new Font("Microsoft Sans Serif", 9F);
             // 
             // uiPanel9
             // 
@@ -955,8 +977,8 @@ namespace GamesClub.UserControls.Navigation
             tableLayoutPanel13.Controls.Add(tableLayoutPanel14, 0, 0);
             tableLayoutPanel13.Dock = DockStyle.Fill;
             tableLayoutPanel13.Location = new Point(0, 0);
-            tableLayoutPanel13.Margin = new Padding(0);
             tableLayoutPanel13.Name = "tableLayoutPanel13";
+            tableLayoutPanel13.Padding = new Padding(5);
             tableLayoutPanel13.RowCount = 1;
             tableLayoutPanel13.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tableLayoutPanel13.Size = new Size(237, 169);
@@ -966,11 +988,11 @@ namespace GamesClub.UserControls.Navigation
             // 
             pictureBox3.BackColor = Color.Transparent;
             pictureBox3.Dock = DockStyle.Fill;
-            pictureBox3.Image = Resources.pngwing_com__16_;
-            pictureBox3.Location = new Point(0, 0);
+            pictureBox3.Image = Resources.Pool1Card_Gray;
+            pictureBox3.Location = new Point(5, 5);
             pictureBox3.Margin = new Padding(0);
             pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(119, 169);
+            pictureBox3.Size = new Size(114, 159);
             pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox3.TabIndex = 4;
             pictureBox3.TabStop = false;
@@ -983,10 +1005,10 @@ namespace GamesClub.UserControls.Navigation
             tableLayoutPanel14.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 86.32478F));
             tableLayoutPanel14.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 6.83760643F));
             tableLayoutPanel14.Controls.Add(label5, 1, 2);
-            tableLayoutPanel14.Controls.Add(button2, 1, 3);
             tableLayoutPanel14.Controls.Add(label6, 1, 1);
+            tableLayoutPanel14.Controls.Add(uiButton3, 1, 3);
             tableLayoutPanel14.Dock = DockStyle.Fill;
-            tableLayoutPanel14.Location = new Point(119, 0);
+            tableLayoutPanel14.Location = new Point(119, 5);
             tableLayoutPanel14.Margin = new Padding(0);
             tableLayoutPanel14.Name = "tableLayoutPanel14";
             tableLayoutPanel14.RowCount = 5;
@@ -995,7 +1017,7 @@ namespace GamesClub.UserControls.Navigation
             tableLayoutPanel14.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             tableLayoutPanel14.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             tableLayoutPanel14.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
-            tableLayoutPanel14.Size = new Size(118, 169);
+            tableLayoutPanel14.Size = new Size(113, 159);
             tableLayoutPanel14.TabIndex = 0;
             // 
             // label5
@@ -1003,49 +1025,50 @@ namespace GamesClub.UserControls.Navigation
             label5.AutoSize = true;
             label5.BackColor = Color.Transparent;
             label5.Dock = DockStyle.Top;
+            label5.Font = new Font("Segoe UI", 9.75F);
             label5.ForeColor = Color.FromArgb(139, 148, 158);
-            label5.Location = new Point(9, 66);
+            label5.Location = new Point(9, 62);
             label5.Margin = new Padding(0);
             label5.Name = "label5";
-            label5.Size = new Size(101, 20);
+            label5.Size = new Size(97, 17);
             label5.TabIndex = 2;
             label5.Text = "بلياردو";
             label5.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // button2
-            // 
-            button2.AutoSize = true;
-            button2.BackColor = Color.FromArgb(29, 78, 216);
-            button2.Cursor = Cursors.Hand;
-            button2.Dock = DockStyle.Top;
-            button2.FlatAppearance.BorderSize = 0;
-            button2.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 64, 175);
-            button2.FlatAppearance.MouseOverBackColor = Color.FromArgb(37, 99, 235);
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            button2.ForeColor = Color.White;
-            button2.Location = new Point(9, 99);
-            button2.Margin = new Padding(0);
-            button2.Name = "button2";
-            button2.Size = new Size(101, 29);
-            button2.TabIndex = 3;
-            button2.Text = "تشغيل";
-            button2.UseVisualStyleBackColor = false;
             // 
             // label6
             // 
             label6.AutoSize = true;
             label6.BackColor = Color.Transparent;
             label6.Dock = DockStyle.Top;
-            label6.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            label6.Font = new Font("Segoe UI", 11F);
             label6.ForeColor = Color.FromArgb(230, 237, 243);
-            label6.Location = new Point(9, 33);
+            label6.Location = new Point(9, 31);
             label6.Margin = new Padding(0);
             label6.Name = "label6";
-            label6.Size = new Size(101, 20);
+            label6.Size = new Size(97, 20);
             label6.TabIndex = 1;
             label6.Text = "ترابيزة 2";
             label6.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // uiButton3
+            // 
+            uiButton3.Cursor = Cursors.Hand;
+            uiButton3.Dock = DockStyle.Top;
+            uiButton3.FillColor = Color.FromArgb(37, 99, 235);
+            uiButton3.FillColor2 = Color.FromArgb(29, 78, 216);
+            uiButton3.FillColorGradient = true;
+            uiButton3.FillHoverColor = Color.FromArgb(59, 130, 246);
+            uiButton3.FillPressColor = Color.FromArgb(30, 64, 175);
+            uiButton3.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton3.Location = new Point(9, 93);
+            uiButton3.Margin = new Padding(0);
+            uiButton3.MinimumSize = new Size(1, 1);
+            uiButton3.Name = "uiButton3";
+            uiButton3.Radius = 12;
+            uiButton3.Size = new Size(97, 25);
+            uiButton3.TabIndex = 14;
+            uiButton3.Text = "تشغيل";
+            uiButton3.TipsFont = new Font("Microsoft Sans Serif", 9F);
             // 
             // uiPanel10
             // 
@@ -1075,8 +1098,8 @@ namespace GamesClub.UserControls.Navigation
             tableLayoutPanel15.Controls.Add(tableLayoutPanel16, 0, 0);
             tableLayoutPanel15.Dock = DockStyle.Fill;
             tableLayoutPanel15.Location = new Point(0, 0);
-            tableLayoutPanel15.Margin = new Padding(0);
             tableLayoutPanel15.Name = "tableLayoutPanel15";
+            tableLayoutPanel15.Padding = new Padding(5);
             tableLayoutPanel15.RowCount = 1;
             tableLayoutPanel15.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tableLayoutPanel15.Size = new Size(243, 169);
@@ -1086,11 +1109,11 @@ namespace GamesClub.UserControls.Navigation
             // 
             pictureBox6.BackColor = Color.Transparent;
             pictureBox6.Dock = DockStyle.Fill;
-            pictureBox6.Image = Resources.PS_White;
-            pictureBox6.Location = new Point(0, 0);
+            pictureBox6.Image = Resources.PlayStation1Card_Gray;
+            pictureBox6.Location = new Point(5, 5);
             pictureBox6.Margin = new Padding(0);
             pictureBox6.Name = "pictureBox6";
-            pictureBox6.Size = new Size(122, 169);
+            pictureBox6.Size = new Size(117, 159);
             pictureBox6.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox6.TabIndex = 4;
             pictureBox6.TabStop = false;
@@ -1103,10 +1126,10 @@ namespace GamesClub.UserControls.Navigation
             tableLayoutPanel16.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 86.32478F));
             tableLayoutPanel16.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 6.83760643F));
             tableLayoutPanel16.Controls.Add(label9, 1, 2);
-            tableLayoutPanel16.Controls.Add(button3, 1, 3);
             tableLayoutPanel16.Controls.Add(label10, 1, 1);
+            tableLayoutPanel16.Controls.Add(uiButton4, 1, 3);
             tableLayoutPanel16.Dock = DockStyle.Fill;
-            tableLayoutPanel16.Location = new Point(122, 0);
+            tableLayoutPanel16.Location = new Point(122, 5);
             tableLayoutPanel16.Margin = new Padding(0);
             tableLayoutPanel16.Name = "tableLayoutPanel16";
             tableLayoutPanel16.RowCount = 5;
@@ -1115,7 +1138,7 @@ namespace GamesClub.UserControls.Navigation
             tableLayoutPanel16.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             tableLayoutPanel16.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             tableLayoutPanel16.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
-            tableLayoutPanel16.Size = new Size(121, 169);
+            tableLayoutPanel16.Size = new Size(116, 159);
             tableLayoutPanel16.TabIndex = 0;
             // 
             // label9
@@ -1123,49 +1146,50 @@ namespace GamesClub.UserControls.Navigation
             label9.AutoSize = true;
             label9.BackColor = Color.Transparent;
             label9.Dock = DockStyle.Top;
+            label9.Font = new Font("Segoe UI", 9.75F);
             label9.ForeColor = Color.FromArgb(139, 148, 158);
-            label9.Location = new Point(9, 66);
+            label9.Location = new Point(9, 62);
             label9.Margin = new Padding(0);
             label9.Name = "label9";
-            label9.Size = new Size(104, 20);
+            label9.Size = new Size(100, 17);
             label9.TabIndex = 2;
             label9.Text = "PS";
             label9.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // button3
-            // 
-            button3.AutoSize = true;
-            button3.BackColor = Color.FromArgb(29, 78, 216);
-            button3.Cursor = Cursors.Hand;
-            button3.Dock = DockStyle.Top;
-            button3.FlatAppearance.BorderSize = 0;
-            button3.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 64, 175);
-            button3.FlatAppearance.MouseOverBackColor = Color.FromArgb(37, 99, 235);
-            button3.FlatStyle = FlatStyle.Flat;
-            button3.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            button3.ForeColor = Color.White;
-            button3.Location = new Point(9, 99);
-            button3.Margin = new Padding(0);
-            button3.Name = "button3";
-            button3.Size = new Size(104, 29);
-            button3.TabIndex = 3;
-            button3.Text = "تشغيل";
-            button3.UseVisualStyleBackColor = false;
             // 
             // label10
             // 
             label10.AutoSize = true;
             label10.BackColor = Color.Transparent;
             label10.Dock = DockStyle.Top;
-            label10.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            label10.Font = new Font("Segoe UI", 11F);
             label10.ForeColor = Color.FromArgb(230, 237, 243);
-            label10.Location = new Point(9, 33);
+            label10.Location = new Point(9, 31);
             label10.Margin = new Padding(0);
             label10.Name = "label10";
-            label10.Size = new Size(104, 20);
+            label10.Size = new Size(100, 20);
             label10.TabIndex = 1;
             label10.Text = "جهاز 2";
             label10.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // uiButton4
+            // 
+            uiButton4.Cursor = Cursors.Hand;
+            uiButton4.Dock = DockStyle.Top;
+            uiButton4.FillColor = Color.FromArgb(37, 99, 235);
+            uiButton4.FillColor2 = Color.FromArgb(29, 78, 216);
+            uiButton4.FillColorGradient = true;
+            uiButton4.FillHoverColor = Color.FromArgb(59, 130, 246);
+            uiButton4.FillPressColor = Color.FromArgb(30, 64, 175);
+            uiButton4.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            uiButton4.Location = new Point(9, 93);
+            uiButton4.Margin = new Padding(0);
+            uiButton4.MinimumSize = new Size(1, 1);
+            uiButton4.Name = "uiButton4";
+            uiButton4.Radius = 12;
+            uiButton4.Size = new Size(100, 25);
+            uiButton4.TabIndex = 14;
+            uiButton4.Text = "تشغيل";
+            uiButton4.TipsFont = new Font("Microsoft Sans Serif", 9F);
             // 
             // ucControlPanel
             // 
@@ -1265,7 +1289,6 @@ namespace GamesClub.UserControls.Navigation
         private PictureBox pictureBox10;
         private Label lblGameName;
         private Label lblGameType;
-        private Button btnPlay;
         private Sunny.UI.UIPanel uiPanel4;
         private Sunny.UI.UIPanel uiPanel5;
         private Sunny.UI.UIPanel uiPanel6;
@@ -1281,21 +1304,23 @@ namespace GamesClub.UserControls.Navigation
         private PictureBox pictureBox2;
         private TableLayoutPanel tableLayoutPanel12;
         private Label label2;
-        private Button button1;
         private Label label3;
         private Sunny.UI.UIPanel uiPanel9;
         private TableLayoutPanel tableLayoutPanel13;
         private PictureBox pictureBox3;
         private TableLayoutPanel tableLayoutPanel14;
         private Label label5;
-        private Button button2;
         private Label label6;
         private Sunny.UI.UIPanel uiPanel10;
         private TableLayoutPanel tableLayoutPanel15;
         private PictureBox pictureBox6;
         private TableLayoutPanel tableLayoutPanel16;
         private Label label9;
-        private Button button3;
         private Label label10;
+        private Sunny.UI.UIButton btnPlay;
+        private Sunny.UI.UIButton uiButton1;
+        private Sunny.UI.UIButton uiButton2;
+        private Sunny.UI.UIButton uiButton3;
+        private Sunny.UI.UIButton uiButton4;
     }
 }

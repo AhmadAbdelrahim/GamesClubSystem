@@ -93,7 +93,12 @@ namespace GamesClub
             _screenBinder.UnlockRequested += async id => { await SendToStation(id, NetCmd.Unlock); };
             _screenBinder.MessageRequested += async (id, msg) => { await SendMessageDirect(id, msg); };
             _screenBinder.MemberRequested += ShowMemberDetail;
-            
+            _navigator.NavigationChanged += (s, e) =>
+            {
+                if (_navigator.CurrentControl != null)
+                    _screenBinder.Bind(_navigator.CurrentControl);
+            };
+
             // 9. الـ UI Timer (لتحديث عداد المحطات)
             _uiTimer = new Timer { Interval = 1000 };
 
