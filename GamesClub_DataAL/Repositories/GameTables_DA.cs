@@ -43,8 +43,7 @@ namespace GamesClub_DataAL.Repositories
                 cmd.ExecuteNonQuery();
 
                 // ترقية الجدول القديم إذا كان ناقصًا بعض الأعمدة
-                var existingColumns = new HashSet<string>(
-                    StringComparer.OrdinalIgnoreCase);
+                var existingColumns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
                 cmd.CommandText = "PRAGMA table_info(GameTables);";
 
@@ -69,7 +68,8 @@ namespace GamesClub_DataAL.Repositories
                     ["MaxPlayers"] = "INTEGER DEFAULT 2",
                     ["Notes"] = "TEXT",
                     ["CreatedAt"] = "TEXT",
-                    ["UpdatedAt"] = "TEXT"
+                    ["UpdatedAt"] = "TEXT",
+                    ["StationCode"] = "TEXT"
                 };
 
                 foreach (var column in requiredColumns)
@@ -140,6 +140,13 @@ namespace GamesClub_DataAL.Repositories
                                     SELECT Id, 2, 'بلاي ستيشن 2', 1, 4
                                     FROM GameTypes
                                     WHERE Name = 'بلاي ستيشن';";
+                cmd.ExecuteNonQuery();
+
+                cmd.CommandText = @"
+                                    UPDATE GameTables SET StationCode='Table1' WHERE StationCode IS NULL AND TableName='طاولة بلياردو 1';
+                                    UPDATE GameTables SET StationCode='Table2' WHERE StationCode IS NULL AND TableName='طاولة بلياردو 2';
+                                    UPDATE GameTables SET StationCode='PS1'    WHERE StationCode IS NULL AND TableName='بلاي ستيشن 1';
+                                    UPDATE GameTables SET StationCode='PS2'    WHERE StationCode IS NULL AND TableName='بلاي ستيشن 2';";
                 cmd.ExecuteNonQuery();
 
                 transaction.Commit();
