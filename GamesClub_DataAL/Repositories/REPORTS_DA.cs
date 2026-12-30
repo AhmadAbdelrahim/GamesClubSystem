@@ -161,7 +161,7 @@ namespace GamesClub_DataAL.Repositories
                            ROUND(AVG(s.NetAmount), 2) AS AverageRevenue
                     FROM Sessions s
                     WHERE DATE(s.SessionStartTime) BETWEEN DATE(@from) AND DATE(@to)
-                      AND s.IsCancelled = 0
+                      AND s.IsCancelled = 0 AND s.PaymentStatus='Paid'
                     GROUP BY DATE(s.SessionStartTime)
                     ORDER BY Date DESC";
 
@@ -192,7 +192,7 @@ namespace GamesClub_DataAL.Repositories
                     SELECT COALESCE(SUM(NetAmount), 0)
                     FROM Sessions
                     WHERE DATE(SessionStartTime) BETWEEN DATE(@from) AND DATE(@to)
-                      AND IsCancelled = 0";
+                      AND IsCancelled = 0 AND PaymentStatus = 'Paid'";
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@from", from.ToString("yyyy-MM-dd"));
                 cmd.Parameters.AddWithValue("@to", to.ToString("yyyy-MM-dd"));
@@ -222,7 +222,7 @@ namespace GamesClub_DataAL.Repositories
                     FROM Sessions s
                     INNER JOIN GameTables t ON s.GameTableId = t.Id
                     INNER JOIN GameTypes gt ON t.GameTypeId = gt.Id
-                    WHERE s.IsCancelled = 0
+                    WHERE s.IsCancelled = 0 AND s.PaymentStatus = 'Paid'
                     GROUP BY gt.Name
                     ORDER BY SUM(s.NetAmount) DESC";
 
@@ -254,6 +254,7 @@ namespace GamesClub_DataAL.Repositories
                                     FROM Sessions
                                     WHERE SessionStartTime >= DATE('now', @offset, 'localtime')
                                       AND IsCancelled = 0
+                                      AND PaymentStatus = 'Paid'
                                     GROUP BY DATE(SessionStartTime)
                                     ORDER BY DATE(SessionStartTime) DESC";
                 using var cmd = new SQLiteCommand(sql, conn);
@@ -284,7 +285,7 @@ namespace GamesClub_DataAL.Repositories
                            ROUND(SUM(NetAmount), 2) AS 'Revenue (EGP)',
                            ROUND(AVG(NetAmount), 2) AS 'Avg/Session'
                     FROM Sessions
-                    WHERE IsCancelled = 0
+                    WHERE IsCancelled = 0 AND PaymentStatus = 'Paid'
                     GROUP BY strftime('%Y-%m', SessionStartTime)
                     ORDER BY Month DESC";
                 var dt = new DataTable();
@@ -316,7 +317,7 @@ namespace GamesClub_DataAL.Repositories
                            MAX(s.PlayerName) AS 'Last Player'
                     FROM Sessions s
                     INNER JOIN GameTables t ON s.GameTableId = t.Id
-                    WHERE s.IsCancelled = 0
+                    WHERE s.IsCancelled = 0 AND s.PaymentStatus = 'Paid'
                     GROUP BY t.TableName
                     ORDER BY COUNT(s.Id) DESC";
                 var dt = new DataTable();
@@ -362,7 +363,8 @@ namespace GamesClub_DataAL.Repositories
                     SELECT COALESCE(AVG(DurationSeconds), 0)
                     FROM Sessions
                     WHERE SessionEndTime IS NOT NULL
-                      AND IsCancelled = 0";
+                      AND IsCancelled = 0
+                      AND PaymentStatus = 'Paid'";
                 using var cmd = new SQLiteCommand(sql, conn);
                 var result = cmd.ExecuteScalar();
                 return Convert.ToInt32(result ?? 0);
@@ -390,16 +392,16 @@ namespace GamesClub_DataAL.Repositories
             }
         }
 
+        //الإيراد يتحسب من الفلوس اللي اتحصّلت فعلًا في جدول الدفعات، مش من مبلغ الجلسة قبل الدفع
         public decimal GetTodayRevenue()
         {
             try
             {
                 using var conn = OpenConnection();
                 const string sql = @"
-                    SELECT COALESCE(SUM(NetAmount), 0)
-                    FROM Sessions
-                    WHERE DATE(SessionStartTime) = DATE('now','localtime')
-                      AND IsCancelled = 0";
+                    SELECT COALESCE(SUM(Amount),0) 
+                    FROM Payments 
+                    WHERE Status='Completed' AND DATE(PaymentDate)=DATE('now','localtime')";
                 using var cmd = new SQLiteCommand(sql, conn);
                 var result = cmd.ExecuteScalar();
                 return Convert.ToDecimal(result ?? 0);
@@ -416,7 +418,7 @@ namespace GamesClub_DataAL.Repositories
             try
             {
                 using var conn = OpenConnection();
-                const string sql = "SELECT COALESCE(SUM(NetAmount), 0) FROM Sessions WHERE IsCancelled = 0";
+                const string sql = "SELECT COALESCE(SUM(Amount),0) FROM Payments WHERE Status='Completed'";
                 using var cmd = new SQLiteCommand(sql, conn);
                 var result = cmd.ExecuteScalar();
                 return Convert.ToDecimal(result ?? 0);
@@ -570,7 +572,7 @@ namespace GamesClub_DataAL.Repositories
                            ROUND(AVG(s.NetAmount), 2) AS AverageRevenue
                     FROM Sessions s
                     WHERE DATE(s.SessionStartTime) BETWEEN DATE(@from) AND DATE(@to)
-                      AND s.IsCancelled = 0
+                      AND s.IsCancelled = 0 AND s.PaymentStatus='Paid'
                     GROUP BY DATE(s.SessionStartTime)
                     ORDER BY Date DESC";
 
@@ -599,7 +601,8 @@ namespace GamesClub_DataAL.Repositories
                     SELECT COALESCE(SUM(NetAmount), 0)
                     FROM Sessions
                     WHERE DATE(SessionStartTime) BETWEEN DATE(@from) AND DATE(@to)
-                      AND IsCancelled = 0";
+                      AND IsCancelled = 0
+                      AND PaymentStatus = 'Paid'";
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@from", from.ToString("yyyy-MM-dd"));
                 cmd.Parameters.AddWithValue("@to", to.ToString("yyyy-MM-dd"));
@@ -643,7 +646,7 @@ namespace GamesClub_DataAL.Repositories
                     FROM Sessions s
                     INNER JOIN GameTables t ON s.GameTableId = t.Id
                     INNER JOIN GameTypes gt ON t.GameTypeId = gt.Id
-                    WHERE s.IsCancelled = 0
+                    WHERE s.IsCancelled = 0 AND s.PaymentStatus = 'Paid'
                     GROUP BY gt.Name
                     ORDER BY SUM(s.NetAmount) DESC";
 
@@ -676,6 +679,7 @@ namespace GamesClub_DataAL.Repositories
                                     FROM Sessions
                                     WHERE SessionStartTime >= DATE('now', @offset, 'localtime')
                                       AND IsCancelled = 0
+                                      AND PaymentStatus = 'Paid'
                                     GROUP BY DATE(SessionStartTime)
                                     ORDER BY DATE(SessionStartTime) DESC";
                 using var cmd = new SQLiteCommand(sql, conn);
@@ -707,7 +711,7 @@ namespace GamesClub_DataAL.Repositories
                            ROUND(SUM(NetAmount), 2) AS 'Revenue (EGP)',
                            ROUND(AVG(NetAmount), 2) AS 'Avg/Session'
                     FROM Sessions
-                    WHERE IsCancelled = 0
+                    WHERE IsCancelled = 0 AND PaymentStatus = 'Paid'
                     GROUP BY strftime('%Y-%m', SessionStartTime)
                     ORDER BY Month DESC";
                 using var cmd = new SQLiteCommand(sql, conn);
@@ -739,7 +743,7 @@ namespace GamesClub_DataAL.Repositories
                            MAX(s.PlayerName) AS 'Last Player'
                     FROM Sessions s
                     INNER JOIN GameTables t ON s.GameTableId = t.Id
-                    WHERE s.IsCancelled = 0
+                    WHERE s.IsCancelled = 0 AND s.PaymentStatus = 'Paid'
                     GROUP BY t.TableName
                     ORDER BY COUNT(s.Id) DESC";
                 using var cmd = new SQLiteCommand(sql, conn);
@@ -765,7 +769,8 @@ namespace GamesClub_DataAL.Repositories
                     SELECT COALESCE(AVG(DurationSeconds), 0)
                     FROM Sessions
                     WHERE SessionEndTime IS NOT NULL
-                      AND IsCancelled = 0";
+                      AND IsCancelled = 0
+                      AND PaymentStatus = 'Paid'";
                 using var cmd = new SQLiteCommand(sql, conn);
                 var result = await cmd.ExecuteScalarAsync(ct);
                 return Convert.ToInt32(result ?? 0);
@@ -802,10 +807,9 @@ namespace GamesClub_DataAL.Repositories
             {
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-                    SELECT COALESCE(SUM(NetAmount), 0)
-                    FROM Sessions
-                    WHERE DATE(SessionStartTime) = DATE('now','localtime')
-                      AND IsCancelled = 0";
+                    SELECT COALESCE(SUM(Amount),0) 
+                    FROM Payments 
+                    WHERE Status='Completed' AND DATE(PaymentDate)=DATE('now','localtime')";
                 using var cmd = new SQLiteCommand(sql, conn);
                 var result = await cmd.ExecuteScalarAsync(ct);
                 return Convert.ToDecimal(result ?? 0);
@@ -823,7 +827,7 @@ namespace GamesClub_DataAL.Repositories
             try
             {
                 using var conn = await OpenConnectionAsync(ct);
-                const string sql = "SELECT COALESCE(SUM(NetAmount), 0) FROM Sessions WHERE IsCancelled = 0";
+                const string sql = "SELECT COALESCE(SUM(Amount), 0) FROM Payments WHERE Status = 'Completed'";
                 using var cmd = new SQLiteCommand(sql, conn);
                 var result = await cmd.ExecuteScalarAsync(ct);
                 return Convert.ToDecimal(result ?? 0);
