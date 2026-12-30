@@ -10,6 +10,7 @@ using System.Data.SQLite;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using GamesClubShared.Security;
 
 namespace GamesClub_DataAL.Repositories
 {
@@ -46,6 +47,8 @@ namespace GamesClub_DataAL.Repositories
                     CREATE INDEX IF NOT EXISTS idx_users_active ON Users(IsActive);";
 
                 using var cmd = new SQLiteCommand(sql, conn, transaction);
+                cmd.ExecuteNonQuery();
+                cmd.CommandText = "UPDATE Users SET Email=NULL WHERE Email=''";
                 cmd.ExecuteNonQuery();
 
                 transaction.Commit();
@@ -235,7 +238,6 @@ namespace GamesClub_DataAL.Repositories
                 const string sql = @"
                     UPDATE Users
                     SET Username = @Username,
-                        Password = @Password,
                         FullName = @FullName,
                         Email = @Email,
                         PhoneNumber = @PhoneNumber,
@@ -248,7 +250,6 @@ namespace GamesClub_DataAL.Repositories
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 BindUser(cmd, user);
-                cmd.Parameters.AddWithValue("@Password", HashPassword(user.Password));
                 cmd.Parameters.AddWithValue("@UserId", user.UserId);
                 return cmd.ExecuteNonQuery() > 0;
             }
@@ -315,7 +316,6 @@ namespace GamesClub_DataAL.Repositories
                 const string sql = @"
                     UPDATE Users
                     SET Username = @Username,
-                        Password = @Password,
                         FullName = @FullName,
                         Email = @Email,
                         PhoneNumber = @PhoneNumber,
@@ -328,7 +328,6 @@ namespace GamesClub_DataAL.Repositories
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 BindUser(cmd, user);
-                cmd.Parameters.AddWithValue("@Password", HashPassword(user.Password));
                 cmd.Parameters.AddWithValue("@UserId", user.UserId);
                 return await cmd.ExecuteNonQueryAsync() > 0;
             }
@@ -503,58 +502,32 @@ namespace GamesClub_DataAL.Repositories
         // ══════════════════════════════════════
         public UserModel? Login(string username, string password)
         {
-            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
-                return null;
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password)) return null;
 
-            try
-            {
-                var user = GetUserByUsername(username);
-                if (user == null) return null;
+            var user = GetUserByUsername(username);
+            if (user == null || !user.IsActive) return null;
+            if (!PasswordHasher.Verify(password, user.Password, out bool needsUpgrade)) return null;
 
-                string hashedInput = HashPassword(password);
-                if (user.Password != hashedInput) return null;
-
-                return user.IsActive ? user : null;
-            }
-            catch (Exception ex)
-            {
-                Logger.Log($"❌ Login({username}): {ex.Message}");
-                return null;
-            }
+            if (needsUpgrade) UpgradePassword(user.UserId, password);
+            return user;
         }
 
-        public async Task<UserModel?> LoginAsync(string username, string password)
+        public Task<UserModel?> LoginAsync(string username, string password) =>
+            Task.Run(() => Login(username, password));
+
+        private void UpgradePassword(int userId, string password)
         {
-            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
-                return null;
-
-            try
-            {
-                var user = await GetUserByUsernameAsync(username);
-                if (user == null) return null;
-
-                string hashedInput = HashPassword(password);
-                if (user.Password != hashedInput) return null;
-
-                return user.IsActive ? user : null;
-            }
-            catch (Exception ex)
-            {
-                Logger.Log($"❌ LoginAsync({username}): {ex.Message}");
-                return null;
-            }
+            using var conn = OpenConnection();
+            using var cmd = new SQLiteCommand("UPDATE Users SET Password=@p WHERE UserId=@id", conn);
+            cmd.Parameters.AddWithValue("@p", HashPassword(password));
+            cmd.Parameters.AddWithValue("@id", userId);
+            cmd.ExecuteNonQuery();
         }
 
         // ══════════════════════════════════════
         // PRIVATE HELPERS (Static - Internal)
-        // ══════════════════════════════════════
-        private static string HashPassword(string password)
-        {
-            using var sha = SHA256.Create();
-            var bytes = Encoding.UTF8.GetBytes(password + "GamesClub_Salt_2026");
-            var hash = sha.ComputeHash(bytes);
-            return Convert.ToHexString(hash);
-        }
+        // ══════════════════════════════════════      
+        private static string HashPassword(string password) => PasswordHasher.Hash(password);
 
         private static bool ValidateUser(UserModel user) => UserValidator.IsValid(user);
 
@@ -581,8 +554,8 @@ namespace GamesClub_DataAL.Repositories
         {
             cmd.Parameters.AddWithValue("@Username", user.Username.Trim());
             cmd.Parameters.AddWithValue("@FullName", user.FullName.Trim());
-            cmd.Parameters.AddWithValue("@Email", user.Email ?? "");
-            cmd.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber ?? "");
+            cmd.Parameters.AddWithValue("@Email", string.IsNullOrWhiteSpace(user.Email) ? DBNull.Value : user.Email.Trim());
+            cmd.Parameters.AddWithValue("@PhoneNumber", string.IsNullOrWhiteSpace(user.PhoneNumber) ? DBNull.Value : user.PhoneNumber.Trim());
             cmd.Parameters.AddWithValue("@Role", user.Role ?? "Cashier");
             cmd.Parameters.AddWithValue("@IsActive", user.IsActive);
             cmd.Parameters.AddWithValue("@LastLoginAt", user.LastLoginAt.ToString("yyyy-MM-dd HH:mm:ss"));
