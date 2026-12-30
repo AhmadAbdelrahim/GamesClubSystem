@@ -369,10 +369,10 @@ namespace GamesClub_DataAL.Repositories
                     const string insertSql = @"
                         INSERT INTO WaitingQueue
                             (PlayerName, PlayerId, GameTypeId, TablePref, Position,
-                             Status, EstimatedWaitTime, NotificationSent, Notes)
+                             Status, EstimatedWaitTime, NotificationSent)
                         VALUES
                             (@name, @playerId, @gameTypeId, @pref, @position,
-                             @status, @waitTime, @notifSent, @notes);
+                             @status, @waitTime, @notifSent);
                         SELECT last_insert_rowid();";
 
                     using var cmd = new SQLiteCommand(insertSql, conn, transaction);
@@ -555,10 +555,10 @@ namespace GamesClub_DataAL.Repositories
                     const string insertSql = @"
                         INSERT INTO WaitingQueue
                             (PlayerName, PlayerId, GameTypeId, TablePref, Position,
-                             Status, EstimatedWaitTime, NotificationSent, Notes)
+                             Status, EstimatedWaitTime, NotificationSent)
                         VALUES
                             (@name, @playerId, @gameTypeId, @pref, @position,
-                             @status, @waitTime, @notifSent, @notes);
+                             @status, @waitTime, @notifSent);
                         SELECT last_insert_rowid();";
 
                     using var cmd = new SQLiteCommand(insertSql, conn, transaction);
