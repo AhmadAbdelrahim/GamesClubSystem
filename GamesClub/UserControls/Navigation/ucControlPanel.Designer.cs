@@ -174,14 +174,14 @@ namespace GamesClub.UserControls.Navigation
             tableLayoutPanel4.Location = new Point(0, 0);
             tableLayoutPanel4.Name = "tableLayoutPanel4";
             tableLayoutPanel4.RowCount = 8;
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 24.4373F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 16.6189117F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 59.0257874F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 51F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 75F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 181F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
             tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 39F));
             tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 179F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 72F));
-            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 0F));
             tableLayoutPanel4.Size = new Size(1049, 669);
             tableLayoutPanel4.TabIndex = 12;
             // 
@@ -191,7 +191,7 @@ namespace GamesClub.UserControls.Navigation
             label1.Dock = DockStyle.Top;
             label1.Font = new Font("Segoe UI", 10F);
             label1.ForeColor = Color.FromArgb(139, 148, 158);
-            label1.Location = new Point(3, 358);
+            label1.Location = new Point(3, 306);
             label1.Name = "label1";
             label1.Size = new Size(1043, 36);
             label1.TabIndex = 2;
@@ -267,7 +267,7 @@ namespace GamesClub.UserControls.Navigation
             pnlStatsContainer.BackColor = Color.Transparent;
             pnlStatsContainer.Controls.Add(tableLayoutPanel1);
             pnlStatsContainer.Dock = DockStyle.Top;
-            pnlStatsContainer.Location = new Point(0, 126);
+            pnlStatsContainer.Location = new Point(0, 100);
             pnlStatsContainer.Margin = new Padding(0);
             pnlStatsContainer.Name = "pnlStatsContainer";
             pnlStatsContainer.RightToLeft = RightToLeft.Yes;
@@ -655,7 +655,7 @@ namespace GamesClub.UserControls.Navigation
             uiPanel3.FillColor = Color.Transparent;
             uiPanel3.FillColor2 = Color.Transparent;
             uiPanel3.Font = new Font("Microsoft Sans Serif", 12F);
-            uiPanel3.Location = new Point(0, 397);
+            uiPanel3.Location = new Point(0, 345);
             uiPanel3.Margin = new Padding(0);
             uiPanel3.MinimumSize = new Size(1, 1);
             uiPanel3.Name = "uiPanel3";

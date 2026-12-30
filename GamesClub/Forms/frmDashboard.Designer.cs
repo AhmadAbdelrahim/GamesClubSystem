@@ -35,16 +35,17 @@ namespace GamesClub
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmDashboard));
             lblServerStatus = new Label();
             lblConnected = new Label();
-            txtbMessage = new TextBox();
             lblTitle = new Label();
-            pnlBroadcast = new Panel();
-            btnStopAll = new Button();
-            btnBroadcast = new Button();
             lblPageTitle = new Label();
             btnBack = new Button();
             tmrClock = new System.Windows.Forms.Timer(components);
             uiTableLayoutPanel1 = new Sunny.UI.UITableLayoutPanel();
             uiTableLayoutPanel2 = new Sunny.UI.UITableLayoutPanel();
+            pnlBroadcast = new Panel();
+            uiTableLayoutPanel8 = new Sunny.UI.UITableLayoutPanel();
+            txtbMessage = new Sunny.UI.UITextBox();
+            btnBroadcast = new Sunny.UI.UIButton();
+            btnStopAll = new Sunny.UI.UIButton();
             uiTableLayoutPanel5 = new Sunny.UI.UITableLayoutPanel();
             uiTableLayoutPanel6 = new Sunny.UI.UITableLayoutPanel();
             pnlUserDot = new Panel();
@@ -80,9 +81,10 @@ namespace GamesClub
             uiPanel2 = new Sunny.UI.UIPanel();
             uiLabel2 = new Sunny.UI.UILabel();
             uiLabel1 = new Sunny.UI.UILabel();
-            pnlBroadcast.SuspendLayout();
             uiTableLayoutPanel1.SuspendLayout();
             uiTableLayoutPanel2.SuspendLayout();
+            pnlBroadcast.SuspendLayout();
+            uiTableLayoutPanel8.SuspendLayout();
             uiTableLayoutPanel5.SuspendLayout();
             uiTableLayoutPanel6.SuspendLayout();
             uiTableLayoutPanel7.SuspendLayout();
@@ -119,13 +121,6 @@ namespace GamesClub
             lblConnected.TabIndex = 0;
             lblConnected.Text = "lblConnected";
             // 
-            // txtbMessage
-            // 
-            txtbMessage.Location = new Point(31, 11);
-            txtbMessage.Name = "txtbMessage";
-            txtbMessage.Size = new Size(282, 23);
-            txtbMessage.TabIndex = 2;
-            // 
             // lblTitle
             // 
             lblTitle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -137,35 +132,6 @@ namespace GamesClub
             lblTitle.TabIndex = 0;
             lblTitle.Text = "🖥️ لوحة التحكم";
             // 
-            // pnlBroadcast
-            // 
-            pnlBroadcast.Controls.Add(btnStopAll);
-            pnlBroadcast.Controls.Add(btnBroadcast);
-            pnlBroadcast.Controls.Add(txtbMessage);
-            pnlBroadcast.Dock = DockStyle.Bottom;
-            pnlBroadcast.Location = new Point(0, 676);
-            pnlBroadcast.Name = "pnlBroadcast";
-            pnlBroadcast.Size = new Size(945, 50);
-            pnlBroadcast.TabIndex = 4;
-            // 
-            // btnStopAll
-            // 
-            btnStopAll.Location = new Point(659, 5);
-            btnStopAll.Name = "btnStopAll";
-            btnStopAll.Size = new Size(116, 40);
-            btnStopAll.TabIndex = 5;
-            btnStopAll.Text = "⏹ Stop All";
-            btnStopAll.UseVisualStyleBackColor = true;
-            // 
-            // btnBroadcast
-            // 
-            btnBroadcast.Location = new Point(817, 5);
-            btnBroadcast.Name = "btnBroadcast";
-            btnBroadcast.Size = new Size(116, 40);
-            btnBroadcast.TabIndex = 5;
-            btnBroadcast.Text = "📢 Send All";
-            btnBroadcast.UseVisualStyleBackColor = true;
-            // 
             // lblPageTitle
             // 
             lblPageTitle.AutoSize = true;
@@ -176,7 +142,7 @@ namespace GamesClub
             lblPageTitle.Location = new Point(966, 0);
             lblPageTitle.Margin = new Padding(0);
             lblPageTitle.Name = "lblPageTitle";
-            lblPageTitle.Size = new Size(86, 60);
+            lblPageTitle.Size = new Size(86, 55);
             lblPageTitle.TabIndex = 1;
             lblPageTitle.Text = "نادي الألعاب";
             lblPageTitle.TextAlign = ContentAlignment.MiddleLeft;
@@ -196,7 +162,7 @@ namespace GamesClub
             btnBack.Image = Resources.Arrow_big_right_241;
             btnBack.Location = new Point(1055, 3);
             btnBack.Name = "btnBack";
-            btnBack.Size = new Size(29, 54);
+            btnBack.Size = new Size(29, 49);
             btnBack.TabIndex = 3;
             btnBack.UseVisualStyleBackColor = false;
             btnBack.Visible = false;
@@ -227,19 +193,103 @@ namespace GamesClub
             // uiTableLayoutPanel2
             // 
             uiTableLayoutPanel2.ColumnCount = 1;
-            uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             uiTableLayoutPanel2.Controls.Add(uiTableLayoutPanel5, 0, 0);
             uiTableLayoutPanel2.Controls.Add(uiTableLayoutPanel7, 0, 1);
+            uiTableLayoutPanel2.Controls.Add(pnlBroadcast, 0, 3);
             uiTableLayoutPanel2.Dock = DockStyle.Fill;
             uiTableLayoutPanel2.Location = new Point(0, 0);
             uiTableLayoutPanel2.Margin = new Padding(0);
             uiTableLayoutPanel2.Name = "uiTableLayoutPanel2";
-            uiTableLayoutPanel2.RowCount = 2;
-            uiTableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 8.152174F));
-            uiTableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 91.8478241F));
+            uiTableLayoutPanel2.RowCount = 4;
+            uiTableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 60F));
+            uiTableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            uiTableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 10F));
+            uiTableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 55F));
             uiTableLayoutPanel2.Size = new Size(1087, 736);
             uiTableLayoutPanel2.TabIndex = 0;
             uiTableLayoutPanel2.TagString = null;
+            // 
+            // pnlBroadcast
+            // 
+            pnlBroadcast.Controls.Add(uiTableLayoutPanel8);
+            pnlBroadcast.Dock = DockStyle.Fill;
+            pnlBroadcast.Location = new Point(3, 684);
+            pnlBroadcast.Name = "pnlBroadcast";
+            pnlBroadcast.Size = new Size(1081, 49);
+            pnlBroadcast.TabIndex = 8;
+            // 
+            // uiTableLayoutPanel8
+            // 
+            uiTableLayoutPanel8.ColumnCount = 3;
+            uiTableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120F));
+            uiTableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120F));
+            uiTableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            uiTableLayoutPanel8.Controls.Add(txtbMessage, 2, 0);
+            uiTableLayoutPanel8.Controls.Add(btnBroadcast, 0, 0);
+            uiTableLayoutPanel8.Controls.Add(btnStopAll, 1, 0);
+            uiTableLayoutPanel8.Dock = DockStyle.Fill;
+            uiTableLayoutPanel8.Location = new Point(0, 0);
+            uiTableLayoutPanel8.Name = "uiTableLayoutPanel8";
+            uiTableLayoutPanel8.RowCount = 1;
+            uiTableLayoutPanel8.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            uiTableLayoutPanel8.Size = new Size(1081, 49);
+            uiTableLayoutPanel8.TabIndex = 0;
+            uiTableLayoutPanel8.TagString = null;
+            // 
+            // txtbMessage
+            // 
+            txtbMessage.Dock = DockStyle.Fill;
+            txtbMessage.FillColor = Color.FromArgb(22, 27, 34);
+            txtbMessage.Font = new Font("Segoe UI", 10F);
+            txtbMessage.ForeColor = Color.FromArgb(230, 237, 243);
+            txtbMessage.Location = new Point(5, 5);
+            txtbMessage.Margin = new Padding(5);
+            txtbMessage.MinimumSize = new Size(1, 16);
+            txtbMessage.Name = "txtbMessage";
+            txtbMessage.Padding = new Padding(5);
+            txtbMessage.Radius = 15;
+            txtbMessage.ShowText = false;
+            txtbMessage.Size = new Size(831, 39);
+            txtbMessage.TabIndex = 0;
+            txtbMessage.TextAlignment = ContentAlignment.MiddleLeft;
+            txtbMessage.Watermark = "";
+            // 
+            // btnBroadcast
+            // 
+            btnBroadcast.Cursor = Cursors.Hand;
+            btnBroadcast.Dock = DockStyle.Fill;
+            btnBroadcast.FillColor = Color.FromArgb(37, 99, 235);
+            btnBroadcast.FillHoverColor = Color.FromArgb(59, 130, 246);
+            btnBroadcast.FillPressColor = Color.FromArgb(29, 78, 216);
+            btnBroadcast.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnBroadcast.Location = new Point(966, 5);
+            btnBroadcast.Margin = new Padding(5);
+            btnBroadcast.MinimumSize = new Size(1, 1);
+            btnBroadcast.Name = "btnBroadcast";
+            btnBroadcast.Radius = 4;
+            btnBroadcast.Size = new Size(110, 39);
+            btnBroadcast.TabIndex = 3;
+            btnBroadcast.Text = "📢 إرسال الكل";
+            btnBroadcast.TipsFont = new Font("Microsoft Sans Serif", 9F);
+            // 
+            // btnStopAll
+            // 
+            btnStopAll.Cursor = Cursors.Hand;
+            btnStopAll.Dock = DockStyle.Fill;
+            btnStopAll.FillColor = Color.FromArgb(185, 28, 28);
+            btnStopAll.FillHoverColor = Color.FromArgb(220, 38, 38);
+            btnStopAll.FillPressColor = Color.FromArgb(153, 27, 27);
+            btnStopAll.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnStopAll.Location = new Point(846, 5);
+            btnStopAll.Margin = new Padding(5);
+            btnStopAll.MinimumSize = new Size(1, 1);
+            btnStopAll.Name = "btnStopAll";
+            btnStopAll.Radius = 4;
+            btnStopAll.Size = new Size(110, 39);
+            btnStopAll.TabIndex = 3;
+            btnStopAll.Text = "⏹ إيقاف الكل";
+            btnStopAll.TipsFont = new Font("Microsoft Sans Serif", 9F);
             // 
             // uiTableLayoutPanel5
             // 
@@ -256,7 +306,7 @@ namespace GamesClub
             uiTableLayoutPanel5.Name = "uiTableLayoutPanel5";
             uiTableLayoutPanel5.RowCount = 1;
             uiTableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            uiTableLayoutPanel5.Size = new Size(1087, 60);
+            uiTableLayoutPanel5.Size = new Size(1087, 55);
             uiTableLayoutPanel5.TabIndex = 6;
             uiTableLayoutPanel5.TagString = null;
             // 
@@ -277,7 +327,7 @@ namespace GamesClub
             uiTableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
             uiTableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
             uiTableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
-            uiTableLayoutPanel6.Size = new Size(567, 60);
+            uiTableLayoutPanel6.Size = new Size(567, 55);
             uiTableLayoutPanel6.TabIndex = 4;
             uiTableLayoutPanel6.TagString = null;
             // 
@@ -285,10 +335,10 @@ namespace GamesClub
             // 
             pnlUserDot.BackColor = Color.FromArgb(63, 185, 80);
             pnlUserDot.Dock = DockStyle.Top;
-            pnlUserDot.Location = new Point(212, 23);
+            pnlUserDot.Location = new Point(212, 22);
             pnlUserDot.Margin = new Padding(4);
             pnlUserDot.Name = "pnlUserDot";
-            pnlUserDot.Size = new Size(9, 11);
+            pnlUserDot.Size = new Size(9, 10);
             pnlUserDot.TabIndex = 47;
             // 
             // lblUserName
@@ -297,10 +347,10 @@ namespace GamesClub
             lblUserName.Dock = DockStyle.Top;
             lblUserName.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblUserName.ForeColor = Color.Gray;
-            lblUserName.Location = new Point(0, 19);
+            lblUserName.Location = new Point(0, 18);
             lblUserName.Margin = new Padding(0);
             lblUserName.Name = "lblUserName";
-            lblUserName.Size = new Size(208, 19);
+            lblUserName.Size = new Size(208, 18);
             lblUserName.TabIndex = 48;
             lblUserName.Text = "admin";
             lblUserName.TextAlign = ContentAlignment.MiddleLeft;
@@ -312,7 +362,7 @@ namespace GamesClub
             lblClock.Dock = DockStyle.Top;
             lblClock.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblClock.ForeColor = Color.Gray;
-            lblClock.Location = new Point(0, 38);
+            lblClock.Location = new Point(0, 36);
             lblClock.Margin = new Padding(0);
             lblClock.Name = "lblClock";
             lblClock.Size = new Size(208, 17);
@@ -333,7 +383,7 @@ namespace GamesClub
             uiTableLayoutPanel7.RowCount = 2;
             uiTableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 1.77514791F));
             uiTableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 98.22485F));
-            uiTableLayoutPanel7.Size = new Size(1087, 676);
+            uiTableLayoutPanel7.Size = new Size(1087, 611);
             uiTableLayoutPanel7.TabIndex = 7;
             uiTableLayoutPanel7.TagString = null;
             // 
@@ -351,9 +401,9 @@ namespace GamesClub
             // 
             pnlContent.AutoScroll = true;
             pnlContent.Dock = DockStyle.Fill;
-            pnlContent.Location = new Point(3, 15);
+            pnlContent.Location = new Point(3, 13);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(1081, 658);
+            pnlContent.Size = new Size(1081, 595);
             pnlContent.TabIndex = 49;
             // 
             // uiTableLayoutPanel3
@@ -891,10 +941,10 @@ namespace GamesClub
             StartPosition = FormStartPosition.CenterScreen;
             Text = "نادي الألعاب - لوحة التحكم";
             Load += frmDashboard_Load;
-            pnlBroadcast.ResumeLayout(false);
-            pnlBroadcast.PerformLayout();
             uiTableLayoutPanel1.ResumeLayout(false);
             uiTableLayoutPanel2.ResumeLayout(false);
+            pnlBroadcast.ResumeLayout(false);
+            uiTableLayoutPanel8.ResumeLayout(false);
             uiTableLayoutPanel5.ResumeLayout(false);
             uiTableLayoutPanel5.PerformLayout();
             uiTableLayoutPanel6.ResumeLayout(false);
@@ -918,11 +968,7 @@ namespace GamesClub
 
         private Label lblServerStatus;
         private Label lblConnected;
-        private TextBox txtbMessage;
         private Label lblTitle;
-        private Panel pnlBroadcast;
-        private Button btnStopAll;
-        private Button btnBroadcast;
         private Button btnBack;
         private Label lblPageTitle;
         private System.Windows.Forms.Timer tmrClock;
@@ -964,5 +1010,10 @@ namespace GamesClub
         private Sunny.UI.UIPanel pnlIndicator_ControlPanel;
         private Button btnNav_Dashboard;
         private Panel pnlContent;
+        private Panel pnlBroadcast;
+        private Sunny.UI.UITableLayoutPanel uiTableLayoutPanel8;
+        private Sunny.UI.UIButton btnBroadcast;
+        private Sunny.UI.UIButton btnStopAll;
+        private Sunny.UI.UITextBox txtbMessage;
     }
 }

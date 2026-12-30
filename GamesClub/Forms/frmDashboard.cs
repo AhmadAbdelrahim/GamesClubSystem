@@ -78,6 +78,8 @@ namespace GamesClub
 
             _navigator = new Navigator(pnlContent, _screenFactory);
 
+            _enableDoubleBuffering(this);
+
             // 7.  StationManager وتمرير SessionManager
             _stationManager = new StationManager(_server,
                                                  _roomRepository,
@@ -96,7 +98,10 @@ namespace GamesClub
             _navigator.NavigationChanged += (s, e) =>
             {
                 if (_navigator.CurrentControl != null)
+                {
                     _screenBinder.Bind(_navigator.CurrentControl);
+                    _enableDoubleBuffering(_navigator.CurrentControl);
+                }                   
             };
 
             // 9. الـ UI Timer (لتحديث عداد المحطات)
@@ -181,6 +186,12 @@ namespace GamesClub
         // ══════════════════════════════
         private async Task<bool> SendToStation(string stationId, string command)
         {
+            //أي أمر لجهاز مش متصل يظهر تنبيه هادي بدل رسالة خطأ، زي الرسالة بالظبط
+            if (!_server.IsConnected(stationId))
+            {
+                MessageBox.Show("الجهاز غير متصل.", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
             try
             {
                 await _server.SendAsync(stationId, new NetworkMessage
@@ -282,7 +293,10 @@ namespace GamesClub
         // Form Load
         // ══════════════════════════════
         private void frmDashboard_Load(object sender, EventArgs e)
-        {            
+        {
+            btnBroadcast.Click += btnBroadcast_Click;
+            btnStopAll.Click += btnStopAll_Click;
+
             WireNavigationButtons();
             // زر الرجوع
             btnBack.Click += (_, _) => NavigateBack();
@@ -387,7 +401,7 @@ namespace GamesClub
         // Button Events
         // ══════════════════════════════        
         // ✅ زر إرسال رسالة لكل الأجهزة
-        private async void btnBroadcast_Click(object sender, EventArgs e)
+        private async void btnBroadcast_Click(object? sender, EventArgs e)
         {         
             string msg = txtbMessage.Text.Trim();
             if (string.IsNullOrWhiteSpace(msg)) return;
@@ -406,7 +420,7 @@ namespace GamesClub
             }
         }
 
-        private async void btnStopAll_Click(object sender, EventArgs e)
+        private async void btnStopAll_Click(object? sender, EventArgs e)
         {
             var confirm = MessageBox.Show("إيقاف جميع الجلسات؟", "تأكيد", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
@@ -533,6 +547,18 @@ namespace GamesClub
             _smallFont?.Dispose();
 
             base.OnFormClosed(e);
+        }
+
+        private void _enableDoubleBuffering(Control control)
+        {
+            typeof(Control)
+                .GetProperty("DoubleBuffered",
+                    System.Reflection.BindingFlags.Instance |
+                    System.Reflection.BindingFlags.NonPublic)
+                ?.SetValue(control, true);
+
+            foreach (Control child in control.Controls)
+                _enableDoubleBuffering(child);
         }
     }
 }
