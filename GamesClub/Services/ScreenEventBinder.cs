@@ -18,6 +18,8 @@ namespace GamesClub.Services
         public event Action<string, string>? MessageRequested;
         public event Action<string>? MemberRequested;
 
+        public event Action<string>? QuickPlayRequested;
+
         private readonly HashSet<UserControl> _boundScreens = new();
 
         // ══════════════════════════════
@@ -37,6 +39,7 @@ namespace GamesClub.Services
                 // لوحة التحكم — زر سريع للألعاب
                 case ucControlPanel cp:
                     cp.OnRoomClicked += roomId => NavigationRequested?.Invoke(enScreenType.RoomDetail, roomId);
+                    cp.OnQuickPlayClicked += code => QuickPlayRequested?.Invoke(code);
                     break;
 
                 // غرف اللعب — الضغط على غرفة يفتح تفاصيلها

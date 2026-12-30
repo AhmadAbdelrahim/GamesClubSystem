@@ -21,6 +21,8 @@ namespace GamesClub.UserControls.Navigation
         // ─── Events ───
         public event Action<string>? OnRoomClicked;
 
+        public event Action<string>? OnQuickPlayClicked;
+
         // ─── Fields ───
         private readonly RoomRepository _roomRepository;
         private readonly NetworkServer _networkServer;
@@ -158,6 +160,17 @@ namespace GamesClub.UserControls.Navigation
             pictureBox3.Image = Properties.Resources.Pool1Card_Gray;
             pictureBox2.Image = Properties.Resources.PlayStation1Card_Gray;
             pictureBox6.Image = Properties.Resources.PlayStation1Card_Gray;
+
+            btnPlay.Click += (_, _) => OnQuickPlayClicked?.Invoke("Table1");
+            uiButton2.Click += (_, _) => OnQuickPlayClicked?.Invoke("PS1");
+            uiButton3.Click += (_, _) => OnQuickPlayClicked?.Invoke("Table2");
+            uiButton4.Click += (_, _) => OnQuickPlayClicked?.Invoke("PS2");
+        }
+
+        public void SetPlaying(string code, bool playing)
+        {
+            var button = code switch { "Table1" => btnPlay, "PS1" => uiButton2, "Table2" => uiButton3, _ => uiButton4 };
+            button.Text = playing ? "إنهاء ودفع" : "تشغيل";
         }
 
         //الضغط على أي جزء في البطاقة، ما عدا زر «تشغيل»، يطلق حدث الغرفة برقمها، والمؤشر يبقى يد
@@ -168,7 +181,7 @@ namespace GamesClub.UserControls.Navigation
 
             foreach (Control child in card.Controls)
             {
-                if (child is Button) continue;
+                if (child is Button or Sunny.UI.UIButton) continue;
                 _wireCard(child, roomId);
             }
         }

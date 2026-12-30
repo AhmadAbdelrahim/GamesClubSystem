@@ -1,6 +1,7 @@
 ﻿
 using GamesClub.Managers;
 using GamesClub.Services;
+using GamesClub.UserControls.Navigation;
 using GamesClub_BeL.Core;
 using GamesClub_BeL.Entities;
 using GamesClub_BeL.Services;
@@ -35,6 +36,8 @@ namespace GamesClub
         private readonly Navigator? _navigator;
         private readonly Timer _uiTimer;
 
+        private readonly QuickSessionController _quick;
+
         // الخطوط
         private readonly Font _regularFont = new("Segoe UI", 10f, FontStyle.Regular);
         private readonly Font _boldFont = new("Segoe UI", 10f, FontStyle.Bold);
@@ -61,6 +64,7 @@ namespace GamesClub
 
             // 3. إنشاء كائن الـ Repository من DataAL (SESSIONS_DA)
             ISessionRepository sessionRepo = new SESSIONS_DA();
+            _quick = new QuickSessionController(sessionRepo);
 
             // 4. إنشاء كائن الطابعة من UI
             IReceiptPrinter printer = new ReceiptManager();
@@ -95,11 +99,24 @@ namespace GamesClub
             _screenBinder.UnlockRequested += async id => { await SendToStation(id, NetCmd.Unlock); };
             _screenBinder.MessageRequested += async (id, msg) => { await SendMessageDirect(id, msg); };
             _screenBinder.MemberRequested += ShowMemberDetail;
+
+            _screenBinder.QuickPlayRequested += code =>
+            {
+                if (_server.IsConnected(code))
+                {
+                    MessageBox.Show("هذا الجهاز تديره المحطة.");
+                    return;
+                }
+                _quick.Toggle(this, code);
+                RefreshQuickButtons();
+            };
+
             _navigator.NavigationChanged += (s, e) =>
             {
                 if (_navigator.CurrentControl != null)
                 {
                     _screenBinder.Bind(_navigator.CurrentControl);
+                    RefreshQuickButtons();
                     _enableDoubleBuffering(_navigator.CurrentControl);
                 }                   
             };
@@ -116,6 +133,12 @@ namespace GamesClub
             // 12. إعداد السيرفر والواجهة
             SetupServer();
             SetupUI();
+        }
+        private void RefreshQuickButtons()
+        {
+            if (_navigator?.CurrentControl is not ucControlPanel panel) return;
+            foreach (var code in new[] { "Table1", "PS1", "Table2", "PS2" })
+                panel.SetPlaying(code, _quick.IsPlaying(code));
         }
 
         // ══════════════════════════════

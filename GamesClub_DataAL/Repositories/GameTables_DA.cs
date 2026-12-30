@@ -143,10 +143,10 @@ namespace GamesClub_DataAL.Repositories
                 cmd.ExecuteNonQuery();
 
                 cmd.CommandText = @"
-                                    UPDATE GameTables SET StationCode='Table1' WHERE StationCode IS NULL AND TableName='طاولة بلياردو 1';
-                                    UPDATE GameTables SET StationCode='Table2' WHERE StationCode IS NULL AND TableName='طاولة بلياردو 2';
-                                    UPDATE GameTables SET StationCode='PS1'    WHERE StationCode IS NULL AND TableName='بلاي ستيشن 1';
-                                    UPDATE GameTables SET StationCode='PS2'    WHERE StationCode IS NULL AND TableName='بلاي ستيشن 2';";
+                                UPDATE GameTables SET StationCode='Table1' WHERE StationCode IS NULL AND (TableName='طاولة بلياردو 1' OR Id=1);
+                                UPDATE GameTables SET StationCode='Table2' WHERE StationCode IS NULL AND (TableName='طاولة بلياردو 2' OR Id=2);
+                                UPDATE GameTables SET StationCode='PS1'    WHERE StationCode IS NULL AND (TableName='بلاي ستيشن 1' OR Id=3);
+                                UPDATE GameTables SET StationCode='PS2'    WHERE StationCode IS NULL AND (TableName='بلاي ستيشن 2' OR Id=4);";
                 cmd.ExecuteNonQuery();
 
                 transaction.Commit();
