@@ -14,10 +14,7 @@ namespace GamesClub
     public partial class frmResetPassword : Form
     {
         private readonly USERS_BL _usersBL;
-
-        // كود سري محفوظ في Settings — Admin يضبطه
-        // Project → Properties → Settings → Add:
-        // Name: RecoveryCode | Type: string | Value: POOL2024
+            
         private static string RecoveryCode => Properties.Settings.Default.RecoveryCode;
 
         public frmResetPassword()
