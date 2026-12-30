@@ -1,12 +1,28 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Data.SQLite;
 
 namespace GamesClubShared.Utilities
 {
     public static class BackupManager
     {
-        private static readonly string _dbPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "GamesClub.db");
+        //private static readonly string _dbPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "GamesClub.db");
+
+        //النسخ يقرأ مكان القاعدة الفعلية من الإعدادات وينسخها بأمان وهي مفتوحة، بدل نسخ ملف باسم غلط
+        private static string ConnectionString => GamesClubShared.Configuration.ConfigurationManager.Instance.GetConnectionString();
+
+        private static string DbPath => new SQLiteConnectionStringBuilder(ConnectionString).DataSource;
+
+        private static void Copy(string fromConnection, string toConnection)
+        {
+            using var source = new SQLiteConnection(fromConnection);
+            using var target = new SQLiteConnection(toConnection);
+            source.Open();
+            target.Open();
+            source.BackupDatabase(target, "main", "main", -1, null, 0);
+        }
+
 
         private static readonly string _backupFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Backups");
 
@@ -22,7 +38,7 @@ namespace GamesClubShared.Utilities
                 string fileName = $"GamesClub_{DateTime.Now:yyyyMMdd_HHmmss}.db";
                 string destPath = Path.Combine(_backupFolder, fileName);
 
-                File.Copy(_dbPath, destPath, overwrite: false);
+                Copy(ConnectionString, $"Data Source={destPath}");
 
                 // احتفظ بآخر 10 نسخ فقط — احذف الأقدم
                 CleanOldBackups(keep: 10);
@@ -49,7 +65,7 @@ namespace GamesClubShared.Utilities
 
             bool alreadyBackedUp = Directory.Exists(_backupFolder) && Directory.GetFiles(_backupFolder, $"GamesClub_{DateTime.Now:yyyyMMdd}*.db").Length > 0;
 
-            if (!alreadyBackedUp && File.Exists(_dbPath))
+            if (!alreadyBackedUp && File.Exists(DbPath))
                 BackupNow(silent: true);
         }
 
@@ -77,7 +93,7 @@ namespace GamesClubShared.Utilities
             {
                 // نسخة احتياطية للحالي قبل الاستعادة
                 BackupNow(silent: true);
-                File.Copy(dlg.FileName, _dbPath, overwrite: true);
+                Copy($"Data Source={dlg.FileName}", ConnectionString);
 
                 MessageBox.Show("Database restored successfully!","Restored", MessageBoxButtons.OK,MessageBoxIcon.Information);
                 return true;

@@ -44,6 +44,7 @@ namespace GamesClub
             // تهيئة قاعدة البيانات قبل فتح أي شاشة
             try
             {
+                BackupManager.AutoBackupIfNeeded(); // نسخة احتياطية قبل أي تعديل على بنية القاعدة
                 DbSchemaManager.InitializeDatabase();
             }
             catch (Exception ex)
