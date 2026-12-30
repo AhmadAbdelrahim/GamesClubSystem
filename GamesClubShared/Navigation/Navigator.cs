@@ -13,7 +13,8 @@ namespace GamesClubShared.Navigation
     public sealed class Navigator : IDisposable
     {
         private readonly Control _host;        // pnlContent
-        private readonly Stack<enScreenType> _backStack = new();
+        private readonly Stack<NavigationRequest> _backStack = new();
+        private NavigationRequest? _request;
         private UserControl? _current;
         private bool _disposed;
 
@@ -47,9 +48,9 @@ namespace GamesClubShared.Navigation
             if (_disposed)
                 throw new ObjectDisposedException(nameof(Navigator));
 
-            // حفظ الشاشة الحالية في الـ Back Stack
-            if (_current is not null)
-                _backStack.Push(CurrentScreen);
+            // حفظ الشاشة الحالية في الـ Back Stack         
+            if (_current is not null && _request is not null)
+                _backStack.Push(_request);
 
             LoadScreen(request);
         }
@@ -58,9 +59,7 @@ namespace GamesClubShared.Navigation
         {
             if (!CanGoBack) return false;
 
-            var prev = _backStack.Pop();
-
-            LoadScreen(new NavigationRequest(prev));
+            LoadScreen(_backStack.Pop());
 
             return true;
         }
@@ -86,6 +85,7 @@ namespace GamesClubShared.Navigation
                     screen.BringToFront();
                     _current = screen;
                     CurrentScreen = request.Screen;
+                    _request = request;
                 }
                 finally
                 {
