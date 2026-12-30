@@ -31,7 +31,6 @@ namespace GamesClubShared.Configuration
         private const int DefaultMaxClients = 50;
         private const string DefaultLogLevel = "Information";
         private const string DefaultLogPath = "logs/";
-        private const string DefaultPasswordSalt = "DefaultSalt2026";
         private const int DefaultSessionTimeout = 1800;
 
         private ConfigurationManager()
@@ -153,11 +152,7 @@ namespace GamesClubShared.Configuration
 
         // ══════════════════════════════════════
         // Security Settings
-        // ══════════════════════════════════════
-
-        public string PasswordSalt =>
-            _configuration["Security:PasswordSalt"] ?? DefaultPasswordSalt;
-
+        // ══════════════════════════════════════             
         public int SessionTimeout =>
             GetConfigInt("Security:SessionTimeout", DefaultSessionTimeout);
 
