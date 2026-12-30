@@ -1,4 +1,5 @@
-﻿using GamesClub_BeL.Entities;
+﻿using GamesClub.Services;
+using GamesClub_BeL.Entities;
 using GamesClub_BeL.Services;
 using GamesClub_DataAL.Repositories;
 using GamesClubShared;
@@ -20,7 +21,6 @@ namespace GamesClub
         // ══════════════════════════════
         private readonly SESSIONS_BL _sessionsBL;
         private readonly Reports_BL _reportsBL;
-        private readonly ExportServiceB _exportService;
 
         public ucReports()
         {
@@ -67,8 +67,7 @@ namespace GamesClub
         private async void btnExcel_Click(object sender, EventArgs e)
         {
             // تصدير لـ Excel
-            var dt = await _sessionsBL.GetRecentSessionsAsync(10000);
-            // clsExcelExporter.Export(dt, "Sessions_Report");
+            ExcelSaver.Save(await _sessionsBL.GetRecentSessionsAsync(10000), "Sessions");
         }
 
 

@@ -96,7 +96,7 @@ namespace GamesClub_BeL.Services
         }
 
         // ─── تصدير إلى Excel باستخدام ClosedXML ───
-        public byte[] ExportToExcel(DataTable table, string sheetName = "Report")
+        public static byte[] ExportToExcel(DataTable table, string sheetName = "Report")
         {
             if (table == null || table.Rows.Count == 0)
                 return Array.Empty<byte>();

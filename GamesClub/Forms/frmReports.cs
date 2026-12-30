@@ -1,23 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿using GamesClub.Services;
 using GamesClub_BeL.Entities;
 using GamesClub_BeL.Services;
 using GamesClub_DataAL.Repositories;
 using GamesClubShared;
 using GamesClubShared.Interfaces.Repositories;
 using GamesClubShared.Utilities;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Text;
+using System.Windows.Forms;
 
 namespace GamesClub
 {
     public partial class frmReports : Form
     {
         private readonly Reports_BL _reportBL;
-        private readonly ExportServiceB _exportServiceB;
 
         private DataTable _currentData;
         private string _currentTitle;
@@ -91,8 +91,7 @@ namespace GamesClub
 
         private void btnExport_Click(object sender, EventArgs e)
         {
-            if (_currentData == null) return;
-            _exportServiceB.ExportToExcel(_currentData, _currentTitle);
+            ExcelSaver.Save(_currentData, _currentTitle);
         }
 
         private void btnClose_Click(object sender, EventArgs e)

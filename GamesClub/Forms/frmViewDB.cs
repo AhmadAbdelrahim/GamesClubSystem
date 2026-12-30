@@ -1,4 +1,5 @@
-﻿using GamesClub_BeL.Entities;
+﻿using GamesClub.Services;
+using GamesClub_BeL.Entities;
 using GamesClub_BeL.Services;
 using GamesClub_DataAL.Repositories;
 using GamesClubShared.Interfaces.Repositories;
@@ -25,7 +26,6 @@ namespace GamesClub
         // ══════════════════════════════
         private readonly SESSIONS_BL _sessionsBL;
         private readonly Reports_BL _reportsBL;
-        private readonly ExportServiceB _exportService;
 
         // ══════════════════════════════
         // #region Constructor
@@ -164,8 +164,7 @@ namespace GamesClub
         // تصدير Excel
         private void btnExport_Click(object sender, EventArgs e)
         {
-            var data = _sessionsBL.GetRecentSessions(1000);
-            _exportService.ExportToExcel(data, "Pool_Club_Sessions");
+            ExcelSaver.Save(_sessionsBL.GetRecentSessions(1000), "Sessions");
         }
 
         // نسخ احتياطي
