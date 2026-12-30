@@ -383,6 +383,8 @@ namespace GamesClub
             // lblServerStatus مخفي — في StatusBar بدلاً منه
             lblServerStatus.Text = $"🟢 Server : {_server.Port}";
             lblServerStatus.Font = _smallFont;
+
+            lblUserName.Text = UserSession.CurrentUser?.FullName ?? "";
         }
              
         private void SetupServer()

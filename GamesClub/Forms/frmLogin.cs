@@ -13,37 +13,10 @@ namespace GamesClub
         public frmLogin()
         {
             InitializeComponent();
-
-            // تهيئة الجداول (إذا لزم الأمر) - يمكن نقلها إلى نقطة بدء التشغيل الرئيسية
-            _usersDa.InitUsersDatabase();
-
-            // نسخ احتياطي تلقائي عند فتح البرنامج
-            BackupManager.AutoBackupIfNeeded();
- 
-            // أول تشغيل؟ — افتح Setup أولاً
-            CheckFirstRun();
-
-            btnLogin.Enabled = false;
-            chkShowPassword.Enabled = false;
-            lnkForgotPassword.Enabled = false;
-
             _showHidePassword();
+            AcceptButton = btnLogin;
         }
-
-        // ══════════════════════════════
-        // First Run Check
-        // ══════════════════════════════
-        private void CheckFirstRun()
-        {
-            if (_usersDa.HasAnyUser()) return; // مستخدمين موجودين = عادي
-
-            // أول تشغيل — افتح Setup
-            using var setup = new frmFirstSetup();
-            setup.ShowDialog();
-
-            // لو أغلق بدون إنشاء حساب → Application.Exit في OnFormClosing
-        }
-
+      
         // ══════════════════════════════
         // Forgot Password
         // ══════════════════════════════
@@ -72,10 +45,6 @@ namespace GamesClub
                 lblError.Text = "⚠️ يرجى إدخال اسم المستخدم وكلمة المرور.";
                 lblError.ForeColor = Color.Red;
 
-                btnLogin.Enabled = false;
-                chkShowPassword.Enabled = false;
-                lnkForgotPassword.Enabled = false;
-
                 return;
             }            
 
@@ -92,7 +61,7 @@ namespace GamesClub
                 {
                     MessageBox.Show("⚠️ عدد محاولات تسجيل الدخول الفاشلة تجاوز الحد المسموح.\nسيتم إغلاق التطبيق.", "قفل أمني",
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    Application.Exit();
+                    DialogResult = DialogResult.Cancel;
                 }
 
                 txtbUsername.Focus();
@@ -102,35 +71,13 @@ namespace GamesClub
             // 3. تسجيل الدخول (حفظ المستخدم في الجلسة)
             UserSession.Login(user);
 
-            // 4. فتح النافذة الرئيسية
-            OpenMainScreen();
-        }
-
-        // افتح الفورم الرئيسي
-        private void OpenMainScreen()
-        {
-            // ملاحظة: حسب التصميم، إما
-            // frmDashboard أو frmGamesClub
-            var main = new frmDashboard(); // أو new frmGamesClub()
-            this.Hide();
-            main.Show();
+            DialogResult = DialogResult.OK;
         }
 
         private void _showHidePassword()
         {
             // زر إظهار كلمة المرور
             chkShowPassword.CheckedChanged += (s, e) => txtbPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
-        }
-
-        protected override void OnFormClosing(FormClosingEventArgs e)
-        {
-            // If user closes Login manually, exit application completely
-            if (e.CloseReason == CloseReason.UserClosing)
-            {
-                Application.Exit();
-            }
-
-            base.OnFormClosing(e);
         }
 
         private void txtbUsername_TextChanged(object sender, EventArgs e)

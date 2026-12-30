@@ -4,6 +4,9 @@ using GamesClubShared.Utilities;
 using System.Globalization;
 using System.Text;
 using GamesClub_DataAL.Core;
+using GamesClub_DataAL.Repositories;
+using GamesClubShared.Security;
+using GamesClubShared.Session;
 
 namespace GamesClub
 {
@@ -62,15 +65,19 @@ namespace GamesClub
                 return;
             }
 
+            if (!new USERS_DA().HasAnyUser())
+            {
+                using var setup = new frmFirstSetup();
+                if (setup.ShowDialog() != DialogResult.OK) return;
+            }
+
+            using (var login = new frmLogin())
+                if (login.ShowDialog() != DialogResult.OK) return;
+
             using var mainForm = new frmDashboard();
+            Application.Run(mainForm);
 
-            //using var mainForm = new Form1();
-            //using var mainForm = new frmAddMember();
-
-            try { Application.Run(mainForm); }
-            finally { mainForm.Dispose(); }
         }
-
 
         // ── Error Handlers ────────────────────────────────────
         private static void OnThreadException(object sender, ThreadExceptionEventArgs e)
@@ -101,7 +108,6 @@ namespace GamesClub
                 Environment.Exit(1);
             }
         }
-
         private static void LogError(Exception ex)
         {
             try
