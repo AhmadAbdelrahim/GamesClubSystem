@@ -75,7 +75,8 @@ namespace GamesClub_DataAL.Repositories
                     ["CanceledAt"] = "TEXT",
                     ["CanceledByUserId"] = "INTEGER",
                     ["UpdatedBy"] = "INTEGER",
-                    ["CancellationReason"] = "TEXT"
+                    ["CancellationReason"] = "TEXT",
+                    ["ExternalId"] = "TEXT"
                 };
 
                 foreach (var column in requiredColumns)
@@ -86,6 +87,12 @@ namespace GamesClub_DataAL.Repositories
                         alterCmd.ExecuteNonQuery();
                     }
                 }
+
+                using (var index = new SQLiteCommand(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS ux_sessions_external ON Sessions(ExternalId);" +
+                    "CREATE UNIQUE INDEX IF NOT EXISTS ux_sessions_open ON Sessions(GameTableId) " +
+                    "WHERE SessionEndTime IS NULL AND IsCancelled=0;", conn, transaction))
+                    index.ExecuteNonQuery();
 
                 transaction.Commit();
                 Logger.Log("✅ Sessions table initialized");
@@ -383,7 +390,7 @@ namespace GamesClub_DataAL.Repositories
             }
         }
 
-        public bool EndSession(int sessionId, int userId, decimal discountAmount, string paymentMethod, decimal amountPaid)
+        public bool EndSession(int sessionId, int userId, decimal discountAmount, string paymentMethod, decimal amountPaid, DateTime? endTimeOverride = null)
         {
             try
             {
@@ -410,7 +417,7 @@ namespace GamesClub_DataAL.Repositories
                     }
 
                     // 2. حساب المدة والمبالغ
-                    DateTime endTime = DateTime.Now;
+                    DateTime endTime = endTimeOverride ?? DateTime.Now;
                     int durationSeconds = (int)(endTime - startTime).TotalSeconds;
                     if (durationSeconds < 0 || hourlyRate <= 0)
                     {
@@ -955,6 +962,88 @@ namespace GamesClub_DataAL.Repositories
             }
         }
 
+
+        /// <summary>يجيب الطاولة وسعر ساعتها من رمز المحطة.</summary>
+        public (int TableId, decimal HourlyRate)? GetTableByStation(string stationCode)
+        {
+            using var conn = OpenConnection();
+            using var cmd = new SQLiteCommand(
+                "SELECT Id, HourlyRate FROM GameTables WHERE StationCode=@code LIMIT 1", conn);
+            cmd.Parameters.AddWithValue("@code", stationCode);
+            using var r = cmd.ExecuteReader();
+            return r.Read() ? (r.GetInt32(0), Convert.ToDecimal(r.GetValue(1))) : null;
+        }
+        /// <summary>يجيب الجلسة المفتوحة على الطاولة إن وجدت.</summary>
+        public SessionModel? GetOpenSession(int tableId)
+        {
+            using var conn = OpenConnection();
+            using var cmd = new SQLiteCommand(
+                "SELECT Id, PlayerName, SessionStartTime, HourlyRate FROM Sessions " +
+                "WHERE GameTableId=@t AND SessionEndTime IS NULL AND IsCancelled=0 LIMIT 1", conn);
+            cmd.Parameters.AddWithValue("@t", tableId);
+            using var r = cmd.ExecuteReader();
+            if (!r.Read()) return null;
+
+            return new SessionModel
+            {
+                Id = r.GetInt32(0),
+                GameTableId = tableId,
+                PlayerName = r.GetString(1),
+                SessionStartTime = DateTime.Parse(r.GetString(2)),
+                HourlyRate = Convert.ToDecimal(r.GetValue(3))
+            };
+        }
+        /// <summary>هل توجد جلسة بهذا المعرف الخارجي؟</summary>
+        public bool ExistsByExternalId(string externalId)
+        {
+            using var conn = OpenConnection();
+            using var cmd = new SQLiteCommand("SELECT COUNT(*) FROM Sessions WHERE ExternalId=@x", conn);
+            cmd.Parameters.AddWithValue("@x", externalId);
+            return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+        }
+        /// <summary>يجيب رقم الجلسة المعلقة بهذا المعرف الخارجي.</summary>
+        public int GetPendingSessionId(string externalId)
+        {
+            using var conn = OpenConnection();
+            using var cmd = new SQLiteCommand(
+                "SELECT Id FROM Sessions WHERE ExternalId=@x AND PaymentStatus='Pending'", conn);
+            cmd.Parameters.AddWithValue("@x", externalId);
+            return Convert.ToInt32(cmd.ExecuteScalar() ?? 0);
+        }
+        /// <summary>تحصيل جلسة معلقة: الدفعة وتغيير الحالة في معاملة واحدة.</summary>
+        public bool PayPendingSession(int sessionId, int userId, string paymentMethod)
+        {
+            try
+            {
+                using var conn = OpenConnection();
+                using var tx = conn.BeginTransaction();
+
+                using var pay = new SQLiteCommand(
+                    "INSERT INTO Payments (PaidByUserId, SessionId, ReceiptNumber, Amount, PaymentMethod, Status, CreatedBy) " +
+                    "SELECT @u, Id, @receipt, NetAmount, @m, 'Completed', @u FROM Sessions " +
+                    "WHERE Id=@id AND PaymentStatus='Pending' AND IsCancelled=0", conn, tx);
+                pay.Parameters.AddWithValue("@u", userId);
+                pay.Parameters.AddWithValue("@id", sessionId);
+                pay.Parameters.AddWithValue("@m", paymentMethod);
+                pay.Parameters.AddWithValue("@receipt", $"REC-{DateTime.Now:yyyyMMdd}-{Guid.NewGuid():N}");
+                if (pay.ExecuteNonQuery() != 1) return false;
+
+                using var mark = new SQLiteCommand(
+                    "UPDATE Sessions SET PaymentStatus='Paid', PaymentMethod=@m, UpdatedBy=@u WHERE Id=@id", conn, tx);
+                mark.Parameters.AddWithValue("@u", userId);
+                mark.Parameters.AddWithValue("@id", sessionId);
+                mark.Parameters.AddWithValue("@m", paymentMethod);
+                mark.ExecuteNonQuery();
+
+                tx.Commit();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Logger.Log($"PayPendingSession: {ex.Message}");
+                return false;
+            }
+        }
 
         // ─── PRIVATE HELPERS ───
         //جلسة جديدة بسعر ساعة صفر أو سالب ما تتسجلش

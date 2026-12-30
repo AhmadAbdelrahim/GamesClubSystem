@@ -52,7 +52,16 @@ namespace GamesClubShared.Interfaces.Repositories
         
         int StartSession(SessionModel session);
 
-        bool EndSession(int sessionId, int userId, decimal discountAmount, string paymentMethod, decimal amountPaid);
+
+        bool EndSession(int sessionId, int userId, decimal discountAmount, string paymentMethod, decimal amountPaid, DateTime? endTimeOverride = null);
+
+        (int TableId, decimal HourlyRate)? GetTableByStation(string stationCode);
+        SessionModel? GetOpenSession(int tableId);
+        bool ExistsByExternalId(string externalId);
+        int GetPendingSessionId(string externalId);
+        bool PayPendingSession(int sessionId, int userId, string paymentMethod);
+
+
 
         bool CancelSession(int sessionId, int canceledByUserId, string reason);
 
