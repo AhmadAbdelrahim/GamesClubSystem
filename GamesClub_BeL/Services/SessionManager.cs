@@ -1,13 +1,14 @@
-﻿using System.Data;
-using System.Globalization;
-using System.Runtime.Versioning;
-using GamesClub_DataAL;
+﻿using GamesClub_DataAL;
 using GamesClubShared.Enums;
 using GamesClubShared.Interfaces.Repositories;
 using GamesClubShared.Interfaces.Services;
 using GamesClubShared.Logging;
 using GamesClubShared.Network;
 using GamesClubShared.Session;
+using GamesClubShared.Utilities;
+using System.Data;
+using System.Globalization;
+using System.Runtime.Versioning;
 using Timer = System.Windows.Forms.Timer;
 
 namespace GamesClub_BeL.Services
@@ -60,7 +61,7 @@ namespace GamesClub_BeL.Services
             try
             {
                 // 1. حساب المبلغ من جانب الخادم (آمن) بدلاً من الاعتماد على العميل
-                decimal totalFees = Math.Round((decimal)seconds / 3600 * hourlyRate, 2);
+                decimal totalFees = FeeCalculator.Calculate(seconds, hourlyRate);
 
                 // 2. وقت انتهاء الجلسة هو الآن (وليس وقت العميل)
                 DateTime sessionEndTime = DateTime.Now;

@@ -1,7 +1,8 @@
 ﻿
+using GamesClubShared.Session;
+using GamesClubShared.Utilities;
 using System.ComponentModel;
 using System.Media;
-using GamesClubShared.Session;
 
 namespace GamesClub.UserControls.Base
 {
@@ -183,7 +184,7 @@ namespace GamesClub.UserControls.Base
         /// حساب الرسوم بدقة رقمين عشريين
         /// مثال: 1800 ثانية × 100 EGP/hr = 50.00 EGP
         /// </summary>
-        protected decimal CalculateFees() => Math.Round(((decimal)_seconds / 3600M) * _hourlyRate, 2);
+        protected decimal CalculateFees() => FeeCalculator.Calculate(_seconds, _hourlyRate);
 
         // ══════════════════════════════════════
         // #region Timer

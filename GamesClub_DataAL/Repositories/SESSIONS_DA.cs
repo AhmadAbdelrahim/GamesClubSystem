@@ -3,13 +3,14 @@ using GamesClubShared.Interfaces.Repositories;
 using GamesClubShared.Logging;
 using GamesClubShared.Models;
 using GamesClubShared.Session;
+using GamesClubShared.Utilities;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Data.SQLite;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Collections.Generic;
 
 namespace GamesClub_DataAL.Repositories
 {
@@ -416,7 +417,7 @@ namespace GamesClub_DataAL.Repositories
                         transaction.Rollback();
                         return false;
                     }
-                    decimal totalFees = Math.Round((decimal)durationSeconds / 3600 * hourlyRate, 2);
+                    decimal totalFees = FeeCalculator.Calculate(durationSeconds, hourlyRate);
                     decimal netAmount = Math.Max(0, totalFees - discountAmount);
                     //الخصم ما يزيدش عن الإجمالي، والمدفوع ما يقلش عن الصافي المستحق
                     if (discountAmount > totalFees || amountPaid < netAmount)
@@ -625,7 +626,7 @@ namespace GamesClub_DataAL.Repositories
                 int durationSeconds = session.TimeInSecond;
 
                 // 3. حساب المبلغ الإجمالي (يمكن أن يكون محسوباً مسبقاً، لكننا نأخذ القيم)
-                decimal totalFees = Math.Round((decimal)durationSeconds / 3600 * session.RatePerHour, 2);
+                decimal totalFees = FeeCalculator.Calculate(durationSeconds, session.RatePerHour);
                 decimal discount = 0; // لا يوجد خصم افتراضي، يمكن تمريره لاحقاً
                 decimal netAmount = totalFees - discount;
 
