@@ -37,98 +37,113 @@ namespace GamesClub
             label2 = new Label();
             label3 = new Label();
             label4 = new Label();
-            btnReset = new Button();
-            btnCancel = new Button();
+            btnReset = new Sunny.UI.UIButton();
+            btnCancel = new Sunny.UI.UIButton();
             SuspendLayout();
             // 
             // txtbRecoveryCode
             // 
-            txtbRecoveryCode.Location = new Point(179, 35);
+            txtbRecoveryCode.Location = new Point(172, 34);
             txtbRecoveryCode.Name = "txtbRecoveryCode";
+            txtbRecoveryCode.RightToLeft = RightToLeft.Yes;
             txtbRecoveryCode.Size = new Size(317, 29);
             txtbRecoveryCode.TabIndex = 0;
             // 
             // txtbUsername
             // 
-            txtbUsername.Location = new Point(179, 70);
+            txtbUsername.Location = new Point(172, 69);
             txtbUsername.Name = "txtbUsername";
+            txtbUsername.RightToLeft = RightToLeft.Yes;
             txtbUsername.Size = new Size(317, 29);
-            txtbUsername.TabIndex = 0;
+            txtbUsername.TabIndex = 1;
             // 
             // txtbNewPassword
             // 
-            txtbNewPassword.Location = new Point(179, 105);
+            txtbNewPassword.Location = new Point(172, 104);
             txtbNewPassword.Name = "txtbNewPassword";
+            txtbNewPassword.RightToLeft = RightToLeft.Yes;
             txtbNewPassword.Size = new Size(317, 29);
-            txtbNewPassword.TabIndex = 0;
+            txtbNewPassword.TabIndex = 2;
             // 
             // txtbConfirm
             // 
-            txtbConfirm.Location = new Point(179, 140);
+            txtbConfirm.Location = new Point(172, 139);
             txtbConfirm.Name = "txtbConfirm";
+            txtbConfirm.RightToLeft = RightToLeft.Yes;
             txtbConfirm.Size = new Size(317, 29);
-            txtbConfirm.TabIndex = 0;
+            txtbConfirm.TabIndex = 3;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(59, 39);
+            label1.Location = new Point(69, 38);
             label1.Name = "label1";
-            label1.Size = new Size(114, 21);
+            label1.RightToLeft = RightToLeft.Yes;
+            label1.Size = new Size(98, 21);
             label1.TabIndex = 1;
-            label1.Text = "Recovery Code";
+            label1.Text = "كود الإستعادة";
+            label1.TextAlign = ContentAlignment.TopRight;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(92, 74);
+            label2.Location = new Point(65, 73);
             label2.Name = "label2";
-            label2.Size = new Size(81, 21);
+            label2.Size = new Size(102, 21);
             label2.TabIndex = 1;
-            label2.Text = "Username";
+            label2.Text = "اسم المستخدم";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(61, 109);
+            label3.Location = new Point(44, 108);
             label3.Name = "label3";
-            label3.Size = new Size(112, 21);
+            label3.RightToLeft = RightToLeft.Yes;
+            label3.Size = new Size(123, 21);
             label3.TabIndex = 1;
-            label3.Text = "New Password";
+            label3.Text = "كلمة السر الجديدة";
+            label3.TextAlign = ContentAlignment.TopRight;
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(36, 144);
+            label4.Location = new Point(61, 143);
             label4.Name = "label4";
-            label4.Size = new Size(137, 21);
+            label4.RightToLeft = RightToLeft.Yes;
+            label4.Size = new Size(106, 21);
             label4.TabIndex = 1;
-            label4.Text = "Password Confirm";
+            label4.Text = "تأكيد كلمة السر";
+            label4.TextAlign = ContentAlignment.TopRight;
             // 
             // btnReset
             // 
-            btnReset.Location = new Point(261, 196);
+            btnReset.Font = new Font("Microsoft Sans Serif", 12F);
+            btnReset.Location = new Point(172, 205);
+            btnReset.MinimumSize = new Size(1, 1);
             btnReset.Name = "btnReset";
-            btnReset.Size = new Size(104, 47);
-            btnReset.TabIndex = 2;
-            btnReset.Text = "Reset";
-            btnReset.UseVisualStyleBackColor = true;
+            btnReset.Size = new Size(100, 35);
+            btnReset.TabIndex = 4;
+            btnReset.Text = "تغيير";
+            btnReset.TipsFont = new Font("Microsoft Sans Serif", 9F);
             btnReset.Click += btnReset_Click;
             // 
             // btnCancel
             // 
-            btnCancel.Location = new Point(392, 196);
+            btnCancel.Font = new Font("Microsoft Sans Serif", 12F);
+            btnCancel.Location = new Point(389, 205);
+            btnCancel.MinimumSize = new Size(1, 1);
             btnCancel.Name = "btnCancel";
-            btnCancel.Size = new Size(104, 47);
-            btnCancel.TabIndex = 2;
-            btnCancel.Text = "Cancel";
-            btnCancel.UseVisualStyleBackColor = true;
+            btnCancel.Size = new Size(100, 35);
+            btnCancel.TabIndex = 5;
+            btnCancel.Text = "إلغاء";
+            btnCancel.TipsFont = new Font("Microsoft Sans Serif", 9F);
             btnCancel.Click += btnCancel_Click;
             // 
             // frmResetPassword
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnCancel;
             ClientSize = new Size(533, 274);
             Controls.Add(btnCancel);
             Controls.Add(btnReset);
@@ -141,10 +156,14 @@ namespace GamesClub
             Controls.Add(txtbUsername);
             Controls.Add(txtbRecoveryCode);
             Font = new Font("Segoe UI", 12F);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
             Margin = new Padding(4);
+            MaximizeBox = false;
             Name = "frmResetPassword";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Reset Password";
+            RightToLeft = RightToLeft.Yes;
+            RightToLeftLayout = true;
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "إستعادة كلمة السر";
             ResumeLayout(false);
             PerformLayout();
         }
@@ -159,7 +178,7 @@ namespace GamesClub
         private Label label2;
         private Label label3;
         private Label label4;
-        private Button btnReset;
-        private Button btnCancel;
+        private Sunny.UI.UIButton btnReset;
+        private Sunny.UI.UIButton btnCancel;
     }
 }

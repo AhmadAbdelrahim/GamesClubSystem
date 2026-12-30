@@ -1,12 +1,12 @@
 
 using GamesClub.Services;
-using GamesClubShared.Utilities;
-using System.Globalization;
-using System.Text;
 using GamesClub_DataAL.Core;
 using GamesClub_DataAL.Repositories;
 using GamesClubShared.Security;
 using GamesClubShared.Session;
+using GamesClubShared.Utilities;
+using System.Globalization;
+using System.Text;
 
 namespace GamesClub
 {
@@ -74,9 +74,14 @@ namespace GamesClub
             using (var login = new frmLogin())
                 if (login.ShowDialog() != DialogResult.OK) return;
 
+            if (!RecoveryCodeStore.Exists && UserSession.IsCurrentUserAdmin())
+            {
+                using var recovery = new frmRecoveryCode(RecoveryCodeStore.Create());
+                if (recovery.ShowDialog() != DialogResult.OK) return;
+            }
+
             using var mainForm = new frmDashboard();
             Application.Run(mainForm);
-
         }
 
         // ── Error Handlers ────────────────────────────────────

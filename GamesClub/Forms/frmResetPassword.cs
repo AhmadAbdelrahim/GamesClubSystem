@@ -1,21 +1,20 @@
-﻿using System;
+﻿using GamesClub_BeL.Entities;
+using GamesClub_DataAL.Repositories;
+using GamesClubShared.Interfaces.Repositories;
+using GamesClubShared.Security;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using GamesClub_BeL.Entities;
-using GamesClub_DataAL.Repositories;
-using GamesClubShared.Interfaces.Repositories;
 
 namespace GamesClub
 {
     public partial class frmResetPassword : Form
     {
         private readonly USERS_BL _usersBL;
-            
-        private static string RecoveryCode => Properties.Settings.Default.RecoveryCode;
 
         public frmResetPassword()
         {
@@ -23,11 +22,6 @@ namespace GamesClub
 
             IUsersRepository _userRepo = new USERS_DA();
             _usersBL = new USERS_BL(_userRepo);
-
-            this.Text = "Reset Password";
-            this.FormBorderStyle = FormBorderStyle.FixedDialog;
-            this.MaximizeBox = false;
-            this.StartPosition = FormStartPosition.CenterParent;
         }
 
         private void btnReset_Click(object sender, EventArgs e)
@@ -38,7 +32,7 @@ namespace GamesClub
             string confirm = txtbConfirm.Text;
 
             // ✅ تحقق من الكود السري أولاً
-            if (code != RecoveryCode)
+            if (!RecoveryCodeStore.Verify(code))
             {
                 MessageBox.Show("Invalid recovery code.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 txtbRecoveryCode.Clear();
@@ -52,9 +46,9 @@ namespace GamesClub
                 return;
             }
 
-            if (newPass.Length < 6)
+            if (newPass.Length < 8)
             {
-                MessageBox.Show("Password must be 6+ characters.", "Weak Password", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Password must be 8+ characters.", "Weak Password", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 

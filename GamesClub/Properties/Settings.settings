@@ -47,8 +47,5 @@
     <Setting Name="SoundAlert" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
-    <Setting Name="RecoveryCode" Type="System.String" Scope="User">
-      <Value Profile="(Default)">POOL2024</Value>
-    </Setting>
   </Settings>
 </SettingsFile>

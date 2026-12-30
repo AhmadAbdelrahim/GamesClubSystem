@@ -98,9 +98,9 @@ namespace GamesClub
                 return;
             }
 
-            if (password.Length < 6)
+            if (password.Length < 8)
             {
-                ShowError("يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.", txtbPassword);
+                ShowError("يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.", txtbPassword);
                 return;
             }
 
