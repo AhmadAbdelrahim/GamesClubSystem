@@ -46,6 +46,7 @@ namespace GamesClubShared.Configuration
                     .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
                     .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
                     .AddJsonFile($"appsettings.{_environmentName}.json", optional: true, reloadOnChange: true)
+                    .AddJsonFile("appsettings.Local.json", optional: true) // أسرار هذا الجهاز تُقرأ من ملف محلي لا يُرفع أبدًا
                     .AddEnvironmentVariables();
 
                 _configuration = builder.Build();
