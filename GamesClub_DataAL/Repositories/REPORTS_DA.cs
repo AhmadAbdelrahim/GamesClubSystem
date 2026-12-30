@@ -456,34 +456,6 @@ namespace GamesClub_DataAL.Repositories
             }
         }
 
-
-        /*
-        public Task<List<LatestSessionReportModel>> GetLatestSessionsAsync(int count = 20, CancellationToken ct = default)
-                            => QueryListAsync("SELECT * FROM vw_LatestSessions LIMIT @count", MapLatestSession,
-                                                cmd => cmd.Parameters.AddWithValue("@count", count), ct);
-
-
-        private async Task<List<T>> QueryListAsync<T>(string sql, Func<DbDataReader, T> mapper, Action<SQLiteCommand>? addParams = null, CancellationToken ct = default)
-        {
-            var list = new List<T>();
-            try
-            {
-                using var conn = await OpenConnectionAsync(ct);
-                using var cmd = new SQLiteCommand(sql, conn);
-                addParams?.Invoke(cmd);
-                using var reader = await cmd.ExecuteReaderAsync(ct);
-                while (await reader.ReadAsync(ct))
-                    list.Add(mapper(reader));
-            }
-            catch (OperationCanceledException) { }
-            catch (Exception ex) { Logger.Log($"QueryListAsync: {ex.Message}"); }
-            return list;
-        }
-        */
-
-
-
-
         public async Task<List<RevenueByGameTypeReportModel>> GetRevenueByGameTypeTodayAsync(CancellationToken ct = default)
         {
             var list = new List<RevenueByGameTypeReportModel>();
@@ -897,47 +869,43 @@ namespace GamesClub_DataAL.Repositories
             PaymentMethod = r.IsDBNull(r.GetOrdinal("PaymentMethod")) ? null : r.GetString(r.GetOrdinal("PaymentMethod"))
         };
 
+        private static decimal Money(DbDataReader r, string column)
+        {
+            int i = r.GetOrdinal(column);
+            return r.IsDBNull(i) ? 0 : Convert.ToDecimal(r.GetValue(i));
+        }
+               
         private static RevenueByGameTypeReportModel MapRevenueByGameType(DbDataReader r) => new()
         {
-            GameTypeId = r.GetInt32(r.GetOrdinal("Id")),
+            GameTypeId = r.GetInt32(r.GetOrdinal("GameTypeId")),
             GameType = r.GetString(r.GetOrdinal("GameType")),
             SessionCount = r.GetInt32(r.GetOrdinal("SessionCount")),
-            TotalRevenue = r.GetDecimal(r.GetOrdinal("TotalRevenue")),
-            AverageSessionFee = r.GetDecimal(r.GetOrdinal("AverageSessionFee")),
+            TotalRevenue = Money(r, "TotalRevenue"),
+            AverageSessionFee = Money(r, "AverageSessionFee"),
             LastSessionTime = r.IsDBNull(r.GetOrdinal("LastSessionTime")) ? null : DateTime.Parse(r.GetString(r.GetOrdinal("LastSessionTime")))
         };
 
         private static PlayerPerformanceReportModel MapPlayerPerformance(DbDataReader r) => new()
         {
-            PlayerId = r.GetInt32(r.GetOrdinal("Id")),
+            PlayerId = r.GetInt32(r.GetOrdinal("PlayerId")),
             PlayerName = r.GetString(r.GetOrdinal("PlayerName")),
             TotalSessions = r.GetInt32(r.GetOrdinal("TotalSessions")),
-            TotalSpent = r.GetDecimal(r.GetOrdinal("TotalSpent")),
-            AverageSessionFee = r.GetDecimal(r.GetOrdinal("AverageSessionFee")),
-            LastSessionDate = r.IsDBNull(r.GetOrdinal("LastSessionDate")) ? null : DateTime.Parse(r.GetString(r.GetOrdinal("LastSessionDate"))),
+            TotalSpent = Money(r, "TotalSpent"),
+            AverageSessionFee = Money(r, "AverageSessionFee"),
+            LastSessionDate = r.IsDBNull(r.GetOrdinal("LastVisitDate")) ? null : DateTime.Parse(r.GetString(r.GetOrdinal("LastVisitDate"))),
             CompletedSessions = r.GetInt32(r.GetOrdinal("CompletedSessions")),
             CancelledSessions = r.GetInt32(r.GetOrdinal("CancelledSessions"))
         };
 
         private static TableStatusReportModel MapTableStatus(DbDataReader r) => new()
         {
-            TableId = r.GetInt32(r.GetOrdinal("Id")),
+            TableId = r.GetInt32(r.GetOrdinal("TableId")),
             TableName = r.GetString(r.GetOrdinal("TableName")),
             GameType = r.GetString(r.GetOrdinal("GameType")),
             IsAvailable = r.GetBoolean(r.GetOrdinal("IsAvailable")),
-            HourlyRate = r.GetDecimal(r.GetOrdinal("HourlyRate")),
+            HourlyRate = Money(r, "HourlyRate"),
             SessionsToday = r.GetInt32(r.GetOrdinal("SessionsToday")),
-            RevenueToday = r.GetDecimal(r.GetOrdinal("RevenueToday"))
+            RevenueToday = Money(r, "RevenueToday")
         };
-
-
-
-
-
-   
-
-
-
-
     }
 }
