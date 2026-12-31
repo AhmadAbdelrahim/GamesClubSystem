@@ -20,6 +20,8 @@ namespace GamesClubShared.Network
         public bool IsRunning { get; set; }
         public string Data { get; set; }  // بيانات إضافية JSON
         public DateTime Timestamp { get; set; } = DateTime.Now;
+        public string? MessageId { get; set; }
+        public string? Token { get; set; }
 
         // تحويل للـ JSON للإرسال عبر الشبكة
         public string ToJson() => JsonSerializer.Serialize(this);

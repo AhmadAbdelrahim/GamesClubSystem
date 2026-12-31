@@ -12,5 +12,6 @@
         public const string SessionEnd = "SESSION_END";
         public const string Connect = "CONNECT";
         public const string Heartbeat = "HEARTBEAT";
+        public const string SessionSaved = "SESSION_SAVED";
     }
 }
