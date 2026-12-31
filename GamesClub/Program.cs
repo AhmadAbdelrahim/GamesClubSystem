@@ -105,11 +105,7 @@ namespace GamesClub
                     "خطأ حرج",
                     MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1,
                     MessageBoxOptions.RightAlign | MessageBoxOptions.RtlReading);
-
-                // محاولة حفظ الحالة الحالية
-                try { /* SaveApplicationState(); */ }
-                catch { }
-
+               
                 Environment.Exit(1);
             }
         }
@@ -128,9 +124,7 @@ namespace GamesClub
             }
             catch (Exception fileEx)
             {
-                // كحد أدنى: كتابة إلى EventLog أو console
-                try { System.Diagnostics.EventLog.WriteEntry("GamesClub", $"Logging failed: {fileEx.Message}"); }
-                catch { /* تجاهل */ }
+                System.Diagnostics.EventLog.WriteEntry("GamesClub", $"Logging failed: {fileEx.Message}");
             }
         }
     }

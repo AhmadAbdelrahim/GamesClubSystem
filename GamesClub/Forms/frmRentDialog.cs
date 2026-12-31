@@ -1,11 +1,12 @@
+using GamesClubShared.Logging;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using System.Configuration;
 
 namespace GamesClub
 {
@@ -85,9 +86,10 @@ namespace GamesClub
 
                 return decimal.TryParse(val, out decimal rate) ? rate : 100M; // ← افتراضي لو مش موجود
             }
-            catch
+            catch (Exception ex)
             {
-                return 100M; // ← افتراضي عند أي خطأ
+                Logger.Log(ex, "ReadLastRate failed, using default.");
+                return 100M;
             }
         }
 
@@ -106,9 +108,9 @@ namespace GamesClub
 
                 ConfigurationManager.RefreshSection("appSettings");
             }
-            catch
+            catch (Exception ex)
             {
-                // فشل الحفظ — لا بأس، القيمة الافتراضية تكفي
+                Logger.Log(ex, "SaveLastRate failed.");
             }
         }
     }
