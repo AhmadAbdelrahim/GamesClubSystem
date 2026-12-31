@@ -16,7 +16,7 @@ namespace GamesClub
         ///  The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
@@ -33,8 +33,13 @@ namespace GamesClub
             Application.ThreadException += OnThreadException;
             AppDomain.CurrentDomain.UnhandledException += OnUnhandledException;
 
-
             GenericPrinter.PreviewService = new PrintPreviewService();
+
+            if (args.Contains("--station"))
+            {
+                Application.Run(new frmStationClient());
+                return;
+            }
 
             // ── تشغيل التطبيق ────────────────────────────────────
             //Application.Run(new frmGamesClub());

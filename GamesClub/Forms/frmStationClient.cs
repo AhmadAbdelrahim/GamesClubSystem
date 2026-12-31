@@ -21,6 +21,7 @@ namespace GamesClub
         private readonly string _stationId = System.Configuration.ConfigurationManager.AppSettings["StationId"] ?? "Table1";
         private readonly string _gameType = System.Configuration.ConfigurationManager.AppSettings["GameType"] ?? "بلياردو";
         private readonly int _serverPort = int.TryParse(System.Configuration.ConfigurationManager.AppSettings["ServerPort"], out int p) ? p : 5555;
+        private readonly string _token = System.Configuration.ConfigurationManager.AppSettings["StationToken"] ?? "";
 
         // ✅ المرجع للكنترول الفعلي
         private ucBaseGame? _gameControl;
@@ -83,19 +84,17 @@ namespace GamesClub
 
         private async Task ConnectToServerAsync()
         {
-            _network = new NetworkClient(_serverIp, _stationId, _gameType, _serverPort);
-
-            // ✅ استقبال أوامر من المدير
+            _network = new NetworkClient(_serverIp, _stationId, _gameType, _token, _serverPort);
             _network.OnCommandReceived += ExecuteServerCommand;
-
-            bool connected = await _network.ConnectAsync();
-
-            lblNetworkStatus.Text = connected ? "🟢 متصل بالمسؤول" : "🟡 وضع محلي — لا اتصال";
-            lblNetworkStatus.ForeColor = connected ? Color.LimeGreen : Color.Orange;
-
-
-            //lblNetworkStatus.Text = connected ? "🟢 Connected to Server" : "🔴 Server Offline — Local Mode";
-            //lblNetworkStatus.ForeColor = connected ? Color.LimeGreen : Color.OrangeRed;
+            _network.ConnectionChanged += online =>
+            {
+                if (IsDisposed || !IsHandleCreated) return;
+                BeginInvoke(() =>
+                {
+                    lblNetworkStatus.Text = online ? "🟢 متصل بالمسؤول" : "🟡 جاري إعادة الاتصال...";
+                    lblNetworkStatus.ForeColor = online ? Color.LimeGreen : Color.Orange;
+                });
+            };
         }
 
         // ══════════════════════════════
@@ -155,14 +154,11 @@ namespace GamesClub
 
         // ══════════════════════════════
         // عند انتهاء الجلسة من الكنترول
-        // ══════════════════════════════
+        // ══════════════════════════════      
         private async void OnSessionComplete(object? sender, SessionCompletedEventArgs e)
         {
-            // ✅ أرسل للمسؤول تلقائياً
-            if (_network?.IsConnected != true) return;
-
-            // ✅ يرسل HourlyRate أيضاً
-            await _network.SendSessionEndAsync(e.TotalFees, e.TimeInSecond, e.RatePerHour, e.TablePlayer);
+            if (_network != null)
+                await _network.SendSessionEndAsync(e.TimeInSecond, e.TablePlayer);
         }
 
         // ══════════════════════════════
