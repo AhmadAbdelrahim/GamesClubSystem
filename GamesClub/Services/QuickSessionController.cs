@@ -56,6 +56,7 @@ namespace GamesClub.Services
 
             if (!sessions.EndSession(open.Id, user.UserId, 0, "Cash", fees, end))
                 MessageBox.Show(owner, "لم يتم الحفظ. الجلسة ما زالت مفتوحة.");
+            else Audit.Write("Payment", "Session", open.Id, $"{fees:F2}");
         }
     }
 }

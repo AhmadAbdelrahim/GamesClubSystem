@@ -34,7 +34,7 @@ namespace GamesClub_DataAL.Core
             catch (Exception ex)
             {
                 // ✅ إضافة: تسجيل خطأ مفصل يشمل مسار الاتصال
-                Logger.Log($"❌ فشل في فتح اتصال SQLite. المسار المستخدم: {_connStr}. الخطأ: {ex.Message}");
+                Logger.Log($"❌ فشل في فتح اتصال SQLite. الخطأ: {ex.Message}");
                 conn.Dispose(); // تنظيف الاتصال قبل إعادة رمي الاستثناء
                 throw; // إعادة رمي الاستثناء ليتم التقاطه في PLAYERS_DA
             }
@@ -66,7 +66,7 @@ namespace GamesClub_DataAL.Core
                 catch (Exception ex)
                 {
                     // ✅ إضافة: تسجيل خطأ مفصل يشمل مسار الاتصال
-                    Logger.Log($"❌ فشل في فتح اتصال SQLite. المسار المستخدم: {_connStr}. الخطأ: {ex.Message}");
+                    Logger.Log($"❌ فشل في فتح اتصال SQLite. الخطأ: {ex.Message}");
                     conn.Dispose(); // تنظيف الاتصال قبل إعادة رمي الاستثناء
                     throw; // إعادة رمي الاستثناء ليتم التقاطه في PLAYERS_DA
                 }

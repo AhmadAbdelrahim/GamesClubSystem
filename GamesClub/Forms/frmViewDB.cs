@@ -1,20 +1,11 @@
 ﻿using GamesClub.Services;
 using GamesClub_BeL.Entities;
-using GamesClub_BeL.Services;
 using GamesClub_DataAL.Repositories;
 using GamesClubShared.Interfaces.Repositories;
 using GamesClubShared.Session;
 using GamesClubShared.Utilities;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Data.SQLite;
-using System.Drawing;
 using System.Drawing.Printing;
-using System.Reflection;
-using System.Text;
-using System.Windows.Forms;
 
 
 namespace GamesClub
@@ -68,6 +59,7 @@ namespace GamesClub
 
         private void _deleteSessions()
         {
+            if (!UserSession.RequireAdmin()) return;
             // تحقق من عدد الجلسات مباشرةً
             int count = _sessionsBL.GetSessionsCount();
             if (count == 0)
@@ -86,6 +78,7 @@ namespace GamesClub
             bool deleted = _sessionsBL.DeleteAllSessions();
             if (deleted)
             {
+                Audit.Write("Delete", "Session", null, $"All ({count})");
                 MessageBox.Show("All sessions deleted successfully.", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 _loadData(); // أعد تحميل البيانات
             }

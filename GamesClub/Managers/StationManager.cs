@@ -1,10 +1,11 @@
-﻿using Timer = System.Windows.Forms.Timer;
+﻿using GamesClub.Services;
+using GamesClub_BeL.Core;
 using GamesClubShared.Enums;
+using GamesClubShared.Interfaces.Repositories;
 using GamesClubShared.Interfaces.Services;
 using GamesClubShared.Network;
 using GamesClubShared.Session;
-using GamesClub_BeL.Core;
-using GamesClubShared.Interfaces.Repositories;
+using Timer = System.Windows.Forms.Timer;
 
 namespace GamesClub
 {
@@ -158,6 +159,7 @@ namespace GamesClub
 
             if (!_sessions.PayPendingSession(id, user.UserId, "Cash"))
                 MessageBox.Show("تعذر تسجيل الدفع. الجلسة محفوظة كغير مدفوعة.");
+            else Audit.Write("Payment", "Session", id, "Station");
         }
         // ═══════════════════════════════════════════════════════
         //  معالجة حدث التحديث الدوري من الـ Repository (خيط الـ Timer)
