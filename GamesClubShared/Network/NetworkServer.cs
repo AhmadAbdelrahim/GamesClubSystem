@@ -1,8 +1,6 @@
-﻿using AntdUI;
-using GamesClubShared.Configuration;
+﻿using GamesClubShared.Configuration;
 using GamesClubShared.Enums;
 using GamesClubShared.Logging;
-using Sunny.UI;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -20,6 +18,8 @@ namespace GamesClubShared.Network
         private readonly int _port;
         private readonly int _heartbeatInterval;
         private readonly int _maxClients;
+        private readonly System.Runtime.CompilerServices.ConditionalWeakTable<TcpClient, SemaphoreSlim> _sendLocks = new();
+
 
         public NetworkServer()
         {
@@ -57,6 +57,8 @@ namespace GamesClubShared.Network
         public event EventHandler<MessageEventArgs>? OnMessageReceived;
         public event EventHandler<StationEventArgs>? OnStationConnected;
         public event EventHandler<StationEventArgs>? OnStationDisconnected;
+
+
 
         //public event Action<string>? OnStationConnected;
         //public event Action<string>? OnStationDisconnected;
@@ -113,230 +115,110 @@ namespace GamesClubShared.Network
         /// ✅ حماية من Race Conditions
         /// ✅ تسجيل تفصيلي للأخطاء
         /// </summary>
+
         private async Task HandleClientAsync(TcpClient client)
         {
             string? stationId = null;
-            var clientId = Guid.NewGuid().ToString().Substring(0, 8); // معرف فريد للعميل
-            var lastHeartbeat = DateTime.UtcNow;
-
-            Logger.Log($"📍 New client connection attempt: {clientId}");
+            string? address = (client.Client.RemoteEndPoint as IPEndPoint)?.Address.ToString();
 
             try
             {
-                // ✅ فحص عدد العملاء المتصلين
-                lock (_stationsLock)
-                {
-                    if (_stations.Count >= _maxClients)
-                    {
-                        Logger.Log($"⚠️ Max clients reached ({_maxClients}). Rejecting client: {clientId}");
-                        client.Close();
-                        return;
-                    }
-                }
-
-                // ✅ إعداد القراءة مع Timeout
-                client.ReceiveTimeout = 1000 * (_heartbeatInterval + 5000); // 5 ثواني إضافية
                 using var reader = new StreamReader(client.GetStream(), Encoding.UTF8);
 
-                while (client.Connected && _running)
+                while (_running)
                 {
-                    try
+                    // المحطة بتبعت نبضة كل 5 ثوانٍ، فسكوت 20 ثانية معناه إنها وقعت
+                    using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+                    string? line = await reader.ReadLineAsync(cts.Token);
+                    if (line == null) break;               // الطرف الآخر قفل الاتصال
+                    if (line.Length > 4096) break;         // رسالة غير طبيعية
+
+                    var msg = NetworkMessage.FromJson(line);
+                    if (msg == null || string.IsNullOrWhiteSpace(msg.StationId)) continue;
+
+                    if (!IsAuthorized(msg))
                     {
-                        // ✅ قراءة الرسالة مع Timeout
-                        string? line = null;
-
-                        if (client.Available > 0 || (DateTime.UtcNow - lastHeartbeat).TotalMilliseconds < _heartbeatInterval)
-                        {
-                            // استخدم ReadLineAsync مع CancellationToken للـ Timeout
-                            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
-                            line = await reader.ReadLineAsync(cts.Token);
-                        }
-
-                        if (line == null)
-                        {
-                            // ✅ تحقق من انقطاع الاتصال
-                            if (!client.Connected)
-                            {
-                                Logger.Log($"🔌 Client disconnected: {stationId ?? clientId}");
-                                break;
-                            }
-                            continue;
-                        }
-
-                        // ✅ تحليل الرسالة
-                        var msg = NetworkMessage.FromJson(line);
-                        if (msg == null)
-                        {
-                            Logger.Log($"⚠️ Invalid message from client: {clientId}");
-                            continue;
-                        }
-
-                        // ✅ تسجيل الجهاز عند أول اتصال
-                        if (msg.Command == NetCmd.Connect || !_stations.ContainsKey(msg.StationId))
-                        {
-                            stationId = msg.StationId;
-
-                            // ✅ التحقق من عدم وجود تكراد
-                            lock (_stationsLock)
-                            {
-                                if (_stations.ContainsKey(stationId))
-                                {
-                                    Logger.Log($"⚠️ Duplicate station detected: {stationId}. Closing old connection.");
-                                    // أغلق الاتصال القديم
-                                    var oldClient = _stations[stationId];
-                                    oldClient?.Close();
-                                }
-
-                                _stations[stationId] = client;  // ثم أضف الجديد
-                            }
-
-                            Logger.Log($"✅ Station registered: {stationId} (Client: {clientId})");
-                            
-                            //OnStationConnected?.Invoke(stationId);
-                            OnStationConnected?.Invoke(this, new StationEventArgs(stationId,((IPEndPoint?)client.Client.RemoteEndPoint)?.Address.ToString()));
-                        }
-
-                        // ✅ حدّث آخر حالة
-                        if (msg.Command == NetCmd.Status || msg.Command == NetCmd.Heartbeat)
-                        {
-                            lock (_stationsLock)
-                            {
-                                _lastStatus[msg.StationId] = msg;
-                            }
-                            lastHeartbeat = DateTime.UtcNow;
-
-                            if (msg.Command == NetCmd.Heartbeat)
-                            {
-                                Logger.Log($"💓 Heartbeat from: {msg.StationId}");
-                            }
-                        }
-
-                        // ✅ أطلق الحدث
-                        //OnMessageReceived?.Invoke(msg);
-                        OnMessageReceived?.Invoke(this, new MessageEventArgs(msg));
-
-                        // ✅ معلومات التصحيح
-                        Logger.Log($"📩 Message received - Station: {msg.StationId}, Command: {msg.Command}");
-                    }
-                    catch (OperationCanceledException)
-                    {
-                        Logger.Log($"⏱️ Read timeout for client: {stationId ?? clientId}");
+                        Logger.Log($"Rejected station '{msg.StationId}' from {address}");
                         break;
                     }
-                    catch (Exception ex)
+
+                    if (stationId == null)
                     {
-                        Logger.Log($"❌ Error reading message: {ex.Message}");
-                        break;
+                        if (!TryRegister(msg.StationId, client)) break;
+                        stationId = msg.StationId;
+                        OnStationConnected?.Invoke(this, new StationEventArgs(stationId, address));
                     }
+                    else if (msg.StationId != stationId) break;   // اتصال واحد = محطة واحدة
+
+                    if (msg.Command is NetCmd.Status or NetCmd.Heartbeat)
+                        lock (_stationsLock) _lastStatus[stationId] = msg;
+
+                    OnMessageReceived?.Invoke(this, new MessageEventArgs(msg));
                 }
             }
-            catch (Exception ex)
-            {
-                Logger.Log($"❌ Critical error in HandleClientAsync: {ex.Message}");
-            }
+            catch (OperationCanceledException) { Logger.Log($"Station timeout: {stationId}"); }
+            catch (Exception ex) { Logger.Log($"Client error ({stationId}): {ex.Message}"); }
             finally
             {
-                // ✅ تنظيف آمن عند قطع الاتصال
-                try
-                {
-                    if (stationId != null)
-                    {
-                        lock (_stationsLock)
-                        {
-                            _stations.Remove(stationId);
-                            _lastStatus.Remove(stationId);
-                        }
-
-                        Logger.Log($"🔴 Station disconnected: {stationId}");
-                        OnStationDisconnected?.Invoke(this, new StationEventArgs(stationId, ((IPEndPoint?)client.Client.RemoteEndPoint)?.Address.ToString()));
-                    }
-                    else
-                    {
-                        Logger.Log($"🔴 Client disconnected before registration: {clientId}");
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Logger.Log($"❌ Error during cleanup: {ex.Message}");
-                }
-                finally
-                {
-                    client?.Close();
-                    client?.Dispose();
-                }
-            }
-        }
-        // ══════════════════════════════════════
-        // إرسال أمر لجهاز محدد
-        // ══════════════════════════════════════
-        public async Task<bool> SendAsync(string stationId, NetworkMessage msg)
-        {
-            //TcpClient? client;
-
-            //lock (_stationsLock)
-            //{
-            //    if (!_stations.TryGetValue(stationId, out client))
-            //        return false;
-            //}
-                
-            //try
-            //{
-            //    //var writer = new StreamWriter(client.GetStream())  // ❌ لا يتم التخلص منها!
-
-            //    using var writer = new StreamWriter(client!.GetStream(), leaveOpen: true)
-            //    { AutoFlush = true };
-
-            //    await writer.WriteLineAsync(msg.ToJson());
-            //    return true;
-            //}
-            //catch (Exception ex)
-            //{
-            //    lock (_stationsLock)
-            //    {
-            //        _stations.Remove(stationId);
-            //        _lastStatus.Remove(stationId);
-            //    }
-
-            //    OnStationDisconnected?.Invoke(this, new StationEventArgs(stationId, ((IPEndPoint?)client.Client.RemoteEndPoint)?.Address.ToString()));
-
-            //    return false;
-            //}
-
-
-            if (!TryGetClient(stationId, out var client))
-            {
-                Logger.Log($"❌ Cannot send to '{stationId}' because it is offline.", enLogLevel.Warning);
-
-                return false;
-            }
-
-            try
-            {
-                using var writer = new StreamWriter(client!.GetStream(), leaveOpen: true) {AutoFlush = true};
-
-                await writer.WriteLineAsync(msg.ToJson());
-
-                Logger.Log($"📤 Sent [{msg.Command}] to {stationId}");
-
-                return true;
-            }
-            catch (Exception ex)
-            {
-                Logger.Log(
-                    $"❌ Send failed to {stationId}: {ex.Message}", enLogLevel.Error);
-
+                bool removed = false;
                 lock (_stationsLock)
                 {
-                    _stations.Remove(stationId);
-                    _lastStatus.Remove(stationId);
+                    // نحذف فقط لو الاتصال المسجل هو نفس الاتصال ده
+                    if (stationId != null && _stations.TryGetValue(stationId, out var current) && current == client)
+                    {
+                        _stations.Remove(stationId);
+                        _lastStatus.Remove(stationId);
+                        removed = true;
+                    }
                 }
-
-                //OnStationDisconnected?.Invoke(stationId);
-                OnStationDisconnected?.Invoke(this, new StationEventArgs(stationId, ((IPEndPoint?)client.Client.RemoteEndPoint)?.Address.ToString()));
-                return false;
+                client.Dispose();
+                if (removed)
+                    OnStationDisconnected?.Invoke(this, new StationEventArgs(stationId!, address));
             }
         }
 
+        private bool TryRegister(string stationId, TcpClient client)
+        {
+            lock (_stationsLock)
+            {
+                if (_stations.TryGetValue(stationId, out var old)) old.Close();   // إعادة اتصال بنفس السر
+                else if (_stations.Count >= _maxClients) return false;
+
+                _stations[stationId] = client;
+                return true;
+            }
+        }
+
+        private static bool IsAuthorized(NetworkMessage msg)
+        {
+            string? expected = ConfigurationManager.Instance.Get($"Stations:{msg.StationId}");
+            if (string.IsNullOrEmpty(expected) || string.IsNullOrEmpty(msg.Token)) return false;
+
+            return System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+                Encoding.UTF8.GetBytes(expected), Encoding.UTF8.GetBytes(msg.Token));
+        }
+
+        public async Task<bool> SendAsync(string stationId, NetworkMessage msg)
+        {
+            if (!TryGetClient(stationId, out var client)) return false;
+
+            var gate = _sendLocks.GetValue(client!, _ => new SemaphoreSlim(1, 1));
+            await gate.WaitAsync();
+            try
+            {
+                using var writer = new StreamWriter(client!.GetStream(), leaveOpen: true) { AutoFlush = true };
+                await writer.WriteLineAsync(msg.ToJson());
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException or ObjectDisposedException or InvalidOperationException)
+            {
+                Logger.Log($"Send failed to {stationId}: {ex.Message}", enLogLevel.Error);
+                client!.Close();      // حلقة القراءة هتنظف التسجيل وتبلغ بالانقطاع
+                return false;
+            }
+            finally { gate.Release(); }
+        }
+       
         // ✅ إرسال لكل الأجهزة
         public async Task BroadcastAsync(NetworkMessage msg)
         {          
