@@ -120,76 +120,7 @@ namespace GamesClub_BeL.Entities
             return _repository.DeletePayment(paymentId);
         }
         public bool IsPaymentExists(int paymentId) => _repository.IsPaymentExists(paymentId);
-        public bool IsPaymentExistsBySessionId(int sessionId) => _repository.IsPaymentExistsBySessionId(sessionId);
-
-        /// <summary>
-        /// تسجيل دفعة جديدة لجلسة معينة
-        /// </summary>
-        /// <param name="sessionId">رقم الجلسة</param>
-        /// <param name="userId">رقم المستخدم الذي سجل الدفع (الكاشير)</param>
-        /// <param name="amount">المبلغ المدفوع</param>
-        /// <param name="paymentMethod">طريقة الدفع (Cash, Card, Digital)</param>
-        /// <param name="notes">ملاحظات إضافية (اختياري)</param>
-        /// <returns>رقم الدفعة الجديدة، أو -1 في حالة الفشل</returns>
-        public int RecordPayment(int sessionId, int userId, decimal amount, string paymentMethod, string? notes = null)
-        {
-            // 1. التحقق من صحة المدخلات          
-            if (!PaymentValidator.IsRecordPaymentValid(sessionId, userId, amount, paymentMethod))
-                throw new ArgumentException("Invalid payment data.");
-
-            // 2. التحقق من عدم وجود دفعة سابقة لهذه الجلسة (لمنع التكرار)
-            if (_repository.IsPaymentExistsBySessionId(sessionId))
-            {
-                Logger.Log($"⚠️ Payment already exists for session {sessionId}");
-                return -1; // أو يمكن رمي استثناء مخصص
-            }
-
-            var session = _sessionsBL.Find(sessionId);
-            if (session == null || session.IsCancelled) return -1;
-            if (session.SessionEndTime == null) return -1;
-            if (session.PaymentStatus == "Paid" || session.PaymentStatus == "Cancelled") return -1;
-            if (amount != session.NetAmount) return -1;
-
-            // 3. إنشاء رقم إيصال فريد (تنسيق: REC-YYYYMMDD-HHMMSS-XXXX)
-            string receiptNumber = GenerateReceiptNumber();
-
-            // 4. بناء كائن الدفعة
-            var payment = new PaymentModel
-            {
-                PaidByUserId = userId,
-                SessionId = sessionId,
-                Amount = amount,
-                PaymentDate = DateTime.Now,
-                PaymentMethod = paymentMethod,
-                Status = "Completed", // يمكن أن يكون "Pending" إذا كان النظام يسمح بذلك
-                ReceiptNumber = receiptNumber,
-                Notes = notes,
-                CreatedBy = userId,
-                UpdatedBy = userId,
-                CreatedAt = DateTime.Now,
-                UpdatedAt = DateTime.Now
-            };
-
-            // 5. حفظ الدفعة في قاعدة البيانات
-            int newPaymentId = _repository.AddPayment(payment);
-
-            if (newPaymentId > 0)
-            {
-                Logger.Log($"✅ Payment recorded: {receiptNumber} for session {sessionId}, amount {amount:F2}");
-                            
-                // 6. تحديث حالة الدفع في الجلسة
-                bool statusUpdated = _sessionsBL.UpdatePaymentStatus(sessionId, "Paid", paymentMethod);
-                if (!statusUpdated)
-                {
-                    Logger.Log($"⚠️ Payment {receiptNumber} saved but session {sessionId} status was not updated");
-                    return -1;
-                }
-                return newPaymentId;
-            }
-
-            Logger.Log($"❌ Failed to record payment for session {sessionId}");
-            return -1;
-        }
+        public bool IsPaymentExistsBySessionId(int sessionId) => _repository.IsPaymentExistsBySessionId(sessionId);                
 
         /// <summary>
         /// تطبيق خصم على جلسة معينة (نسبة مئوية أو قيمة ثابتة)
