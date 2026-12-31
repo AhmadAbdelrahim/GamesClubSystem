@@ -218,13 +218,13 @@ namespace GamesClub
             }
             try
             {
-                await _server.SendAsync(stationId, new NetworkMessage
+                bool sent = await _server.SendAsync(stationId, new NetworkMessage
                 {
                     Command = command,
                     StationId = stationId
-                }).ConfigureAwait(false);
-
-                return true;
+                });
+                if (!sent) MessageBox.Show("لم يصل الأمر. تأكد من اتصال الجهاز.");
+                return sent;
             }
             catch (Exception ex)
             {
@@ -482,12 +482,14 @@ namespace GamesClub
             // ✅ عرض ملخص واحد في النهاية
             if (errors.Count > 0)
             {
-                MessageBox.Show($"تم إيقاف {stations.Count - errors.Count} جهاز بنجاح.\nفشل إيقاف {errors.Count} جهاز:\n\n{string.Join("\n", errors)}",
-                                "نتيجة الإيقاف الجماعي", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+               MessageBox.Show($"تم إرسال أمر الإيقاف إلى {stations.Count - errors.Count} جهاز.\nفشل الإرسال إلى {errors.Count} جهاز:\n\n{string.Join("\n", errors)}", "نتيجة الإيقاف الجماعي", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+
+
             }
             else
             {
-                MessageBox.Show($"✅ تم إيقاف جميع الأجهزة ({stations.Count}) بنجاح.", "إيقاف كامل", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show($"✅ تم إرسال أمر الإيقاف إلى جميع الأجهزة ({stations.Count}).", "إيقاف كامل", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
