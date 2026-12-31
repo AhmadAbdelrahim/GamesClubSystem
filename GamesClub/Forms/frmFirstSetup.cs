@@ -1,4 +1,4 @@
-﻿using GamesClub_BeL.Entities;
+using GamesClub_BeL.Entities;
 using GamesClub_DataAL;
 using GamesClubShared.Interfaces.Repositories;
 using GamesClubShared.Validators;
@@ -133,8 +133,6 @@ namespace GamesClub
             }
 
             // احفظ اسم النادي في الـ Settings
-            //Properties.Settings.Default.ClubName = clubName;
-            //Properties.Settings.Default.Save();
             ClubName = clubName;
 
             MessageBox.Show(

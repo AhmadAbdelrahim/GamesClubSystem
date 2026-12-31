@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Collections.Generic;
 using System.Threading;
@@ -51,8 +51,6 @@ namespace GamesClub_BeL.Entities
         public decimal GetTodayRevenue() => _repository.GetTodayRevenue();
 
         // خيار 2: أضف Caching 
-        //private decimal? _cachedTodayRevenue;
-        //private DateTime _revenueLastFetch;
         //public decimal GetTodayRevenue()
         //{
         //    if (_cachedTodayRevenue.HasValue && DateTime.Now - _revenueLastFetch < TimeSpan.FromMinutes(5)) return _cachedTodayRevenue.Value;

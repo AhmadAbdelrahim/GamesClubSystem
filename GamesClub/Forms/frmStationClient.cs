@@ -1,4 +1,4 @@
-﻿
+
 using System.Configuration;
 using GamesClub.UserControls.Base;
 using GamesClubShared.Enums;
@@ -121,8 +121,6 @@ namespace GamesClub
                  
                         //MessageBox.Show("The manager has closed the system.\n" + "Please contact the cashier.", "Server Disconnected",
                         //    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        //lblNetworkStatus.Text = "🔴 Server Offline";
-                        //lblNetworkStatus.ForeColor = Color.OrangeRed;
                         break;
 
                     case NetCmd.Stop:
@@ -134,14 +132,11 @@ namespace GamesClub
                     case NetCmd.Lock:
                         // ✅ قفل الشاشة
                         ShowLockScreen("⏰ انتهت الجلسة\nيرجى الدفع عند الكاشير");
-                        //ShowLock("");
                         break;
 
                     case NetCmd.Unlock:
                         // ✅ افتح الشاشة
                         HideLockScreen();
-                        //_lockScreen?.Unlock();
-                        //_lockScreen = null;
                         break;
 
                     case NetCmd.Message:
@@ -219,7 +214,6 @@ namespace GamesClub
             MessageBoxOptions.DefaultDesktopOnly);
 
 
-            //MessageBox.Show(msg, "📢 Message from Cashier", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
         }
 
         private void HideLockScreen()

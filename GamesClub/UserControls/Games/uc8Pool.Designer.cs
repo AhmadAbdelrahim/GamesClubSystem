@@ -1,4 +1,4 @@
-﻿
+
 using GamesClub.Properties;
 
 namespace GamesClub
@@ -166,7 +166,6 @@ namespace GamesClub
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             Controls.Add(tableLayoutPanel4);
-            //GameType = "بلياردو";
             Name = "ctrl8Pool";
             Size = new Size(520, 391);
             TableTitle = "ترابيزة";

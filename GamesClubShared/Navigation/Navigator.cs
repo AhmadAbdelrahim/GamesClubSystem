@@ -1,4 +1,4 @@
-﻿using GamesClubShared.Enums;
+using GamesClubShared.Enums;
 using GamesClubShared.Interfaces.Services;
 
 namespace GamesClubShared.Navigation
@@ -21,7 +21,6 @@ namespace GamesClubShared.Navigation
         // ── Events ────────────────────────────────────────────
         public event EventHandler<NavigationEventArgs>? NavigationChanged;
 
-        //private readonly Func<NavigationRequest, UserControl> _screenFactory;
 
         private readonly IScreenFactory _screenFactory;
 

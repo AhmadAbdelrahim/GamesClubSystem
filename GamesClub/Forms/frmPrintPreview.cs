@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -36,7 +36,6 @@ namespace GamesClub
         {
             InitializeComponent();
             _printer = printer;
-            //SetupForm();
             SetupPreview();
         }
 
@@ -117,7 +116,6 @@ namespace GamesClub
             _printer.ResetState();
             _currentPage = 1;
             printPreviewControl1.InvalidatePreview();
-            //UpdatePageLabel();
 
 
             // انتظر قليلاً ثم حدِّث العدد

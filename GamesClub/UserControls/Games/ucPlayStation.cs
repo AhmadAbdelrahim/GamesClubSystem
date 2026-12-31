@@ -1,4 +1,4 @@
-﻿// الجزء الأول من الملف - إضافة ToolboxBitmap
+// الجزء الأول من الملف - إضافة ToolboxBitmap
 using GamesClub.Properties;
 using System.ComponentModel;
 using System.Data;
@@ -25,8 +25,6 @@ namespace GamesClub
             if (btnStartStop != null)
                 btnStartStop.Image = Resources.start_B_32;
 
-            //pictureBox2.Image = Resources.PlayStation1_Gray;
-            //btnStartStop.Image = Resources.start_B_32;            
         }
 
         // تحديد نوع اللعبة

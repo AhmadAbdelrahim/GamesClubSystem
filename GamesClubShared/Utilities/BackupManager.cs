@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Data.SQLite;
@@ -7,7 +7,6 @@ namespace GamesClubShared.Utilities
 {
     public static class BackupManager
     {
-        //private static readonly string _dbPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "GamesClub.db");
 
         //النسخ يقرأ مكان القاعدة الفعلية من الإعدادات وينسخها بأمان وهي مفتوحة، بدل نسخ ملف باسم غلط
         private static string ConnectionString => GamesClubShared.Configuration.ConfigurationManager.Instance.GetConnectionString();

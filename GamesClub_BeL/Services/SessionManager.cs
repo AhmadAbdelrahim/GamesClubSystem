@@ -1,4 +1,4 @@
-﻿using GamesClub_DataAL;
+using GamesClub_DataAL;
 using GamesClubShared.Enums;
 using GamesClubShared.Interfaces.Repositories;
 using GamesClubShared.Interfaces.Services;
@@ -33,13 +33,11 @@ namespace GamesClub_BeL.Services
 
         // تغيير النوع من clsDatabaseHelper إلى ISessionRepository
         
-        //private readonly DatabaseHelper _db;
 
         private readonly ISessionRepository _repository;
 
         private readonly IReceiptPrinter _printer; // ★ يعتمد على الواجهة وليس التنفيذ
 
-        //private readonly clsReceiptManager _receipt;
       
         //public SessionManager(DatabaseHelper database, IReceiptPrinter printer)
         //{
@@ -82,7 +80,6 @@ namespace GamesClub_BeL.Services
                 };
 
                 // الحفظ في قاعدة البيانات
-                //bool saved = _db.SaveSession(session);
 
                 // 4. استدعاء الـ Repository (الذي هو SESSIONS_DA) عبر الواجهة
                 bool saved = _repository.SaveSession(session);

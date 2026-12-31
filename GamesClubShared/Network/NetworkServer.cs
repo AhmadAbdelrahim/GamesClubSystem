@@ -1,4 +1,4 @@
-﻿using GamesClubShared.Configuration;
+using GamesClubShared.Configuration;
 using GamesClubShared.Enums;
 using GamesClubShared.Logging;
 using System;
@@ -53,15 +53,12 @@ namespace GamesClubShared.Network
         private readonly Dictionary<string, NetworkMessage> _lastStatus = new();
         // حدث عند استقبال رسالة من جهاز       
         // ✅ أحداث للـ UI
-        //public event Action<NetworkMessage>? OnMessageReceived;
         public event EventHandler<MessageEventArgs>? OnMessageReceived;
         public event EventHandler<StationEventArgs>? OnStationConnected;
         public event EventHandler<StationEventArgs>? OnStationDisconnected;
 
 
 
-        //public event Action<string>? OnStationConnected;
-        //public event Action<string>? OnStationDisconnected;
 
         public IReadOnlyDictionary<string, NetworkMessage> LastStatus
         {

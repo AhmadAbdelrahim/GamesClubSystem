@@ -1,4 +1,4 @@
-﻿using GamesClub.Services;
+using GamesClub.Services;
 using GamesClub_BeL;
 using GamesClub_BeL.Core;
 using GamesClub_BeL.Entities;
@@ -106,7 +106,6 @@ namespace GamesClub.UserControls.Navigation
             try
             {
                 _cachedTotalRooms = await _reportsBL.GetTotalTablesCountAsync(_cts.Token).ConfigureAwait(true); // true لأن نحدّث UI 
-                //_cachedTotalRooms = await _reportsBL.GetTotalTablesCountAsync();
                 lblTotalRooms.Text = _cachedTotalRooms.ToString();
             }
             catch (OperationCanceledException) { /* تم إلغاؤها عمداً */ }

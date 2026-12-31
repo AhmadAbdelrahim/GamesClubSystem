@@ -1,4 +1,4 @@
-﻿using GamesClub.Services;
+using GamesClub.Services;
 using GamesClub_BeL.Entities;
 using GamesClub_BeL.Services;
 using GamesClub_DataAL.Repositories;
@@ -15,7 +15,6 @@ namespace GamesClub
     [DesignerCategory("UserControl")]
     public partial class ucReports : UserControl
     {
-        //private readonly DatabaseHelper _db = DatabaseHelper.Instance;
 
         // ══════════════════════════════
         // Fields (تعتمد على طبقة الأعمال فقط)

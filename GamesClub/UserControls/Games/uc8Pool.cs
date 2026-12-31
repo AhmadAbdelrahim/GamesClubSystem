@@ -1,4 +1,4 @@
-﻿
+
 using GamesClub.Properties;
 using GamesClub.UserControls.Base;
 using GamesClubShared.Session;
@@ -113,8 +113,6 @@ namespace GamesClub
             _seconds = 0;
             _isRunning = false;
             lblTime.Text = "00:00:00";
-            //lblName.Text = _tablePlayer;
-            //gb8Pool.Text = _tableTitle;
             btnStartStop.BackColor = SystemColors.ControlDark;
             btnStartStop.ForeColor = Color.FromArgb(0, 74, 28);
             btnStartStop.Image = Resources.start_B_32;

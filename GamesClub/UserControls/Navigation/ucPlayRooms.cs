@@ -1,4 +1,4 @@
-﻿
+
 using GamesClub.Services;
 using GamesClub_BeL.Core;
 using GamesClubShared;
@@ -20,7 +20,6 @@ namespace GamesClub
 
             _repository.RoomChanged += Repository_RoomChanged;
             Disposed += (_, _) => _repository.RoomChanged -= Repository_RoomChanged;
-            //LoadRooms();
         }
 
         private void Repository_RoomChanged(object? sender, RoomState room)

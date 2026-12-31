@@ -1,4 +1,4 @@
-﻿using GamesClub_BeL.Core;
+using GamesClub_BeL.Core;
 using GamesClubShared.Network;
 
 namespace GamesClub
@@ -138,9 +138,7 @@ namespace GamesClub
         public void UpdateRoomState(RoomState room)
         {
             // تحديث واجهة البطاقة بناءً على حالة الغرفة
-            //lblPlayerName.Text = room.PlayerName;
             lblGameType.Text = room.GameType;
-            //lblTimer.Text = TimeSpan.FromSeconds(room.Seconds).ToString(@"hh\:mm\:ss");
 
             if (room.IsOnline && room.IsRunning)
                 SetOnline();

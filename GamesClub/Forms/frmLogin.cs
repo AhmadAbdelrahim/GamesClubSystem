@@ -1,4 +1,4 @@
-﻿using GamesClub_DataAL.Repositories;
+using GamesClub_DataAL.Repositories;
 using GamesClubShared.Session;
 using GamesClubShared.Utilities;
 
@@ -82,12 +82,10 @@ namespace GamesClub
 
         private void txtbUsername_TextChanged(object sender, EventArgs e)
         {
-            //_isEmptyUsernameAndPasswordTxtb();
         }
 
         private void txtbPassword_TextChanged(object sender, EventArgs e)
         {
-            //_isEmptyUsernameAndPasswordTxtb();
         }
     }
 }

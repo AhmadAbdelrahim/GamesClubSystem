@@ -42,11 +42,6 @@ namespace GamesClub
             }
 
             // ── تشغيل التطبيق ────────────────────────────────────
-            //Application.Run(new frmGamesClub());
-            //Application.Run(new Form1());
-            //Application.Run(new frmLogin());
-            //Application.Run(new frmDashboard());
-            //Application.Run(new frmAddMember());
 
 
             // تهيئة قاعدة البيانات قبل فتح أي شاشة

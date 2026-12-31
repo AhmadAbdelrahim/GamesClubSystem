@@ -1,4 +1,4 @@
-﻿using GamesClub_BeL.Entities;
+using GamesClub_BeL.Entities;
 using GamesClubShared.Session;
 using GamesClubShared.Utilities;
 
@@ -33,7 +33,6 @@ namespace GamesClub
         {
             dgvUsers.DataSource = _usersBl.GetAllUsers();
         }
-        //private void LoadUsers() => dgvUsers.DataSource = _usersBl.GetAllUsers();
 
         private void btnAdd_Click(object sender, EventArgs e)
         {

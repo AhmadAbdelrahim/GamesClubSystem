@@ -1,4 +1,4 @@
-﻿using GamesClubShared.Enums;
+using GamesClubShared.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +13,6 @@ namespace GamesClubShared.Interfaces.InterfaceNavigation
     /// </summary>
     public interface INavigationHost
     {
-        //void NavigateTo(NavigationRequest request);
         void NavigateTo(enScreenType screen, object? param = null);
     }
 }

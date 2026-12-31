@@ -1,4 +1,4 @@
-﻿using GamesClubShared.Interfaces.Services;
+using GamesClubShared.Interfaces.Services;
 using System;
 using System.ComponentModel;
 using System.Data;
@@ -106,8 +106,6 @@ namespace GamesClubShared.Utilities
             ResetState();
 
             // نافذتنا الخاصة — نتحكم فيها بالكامل
-            //using var frm = new frmPrintPreview(this);
-            //frm.ShowDialog();
 
             PreviewService?.Show(this);
         }

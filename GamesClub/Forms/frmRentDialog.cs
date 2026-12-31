@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -51,8 +51,6 @@ namespace GamesClub
             // احفظ السعر للمرة القادمة
             SaveLastRate(numHourlyRate.Value);
 
-            //Properties.Settings.Default.LastHourlyRate = numHourlyRate.Value;
-            //Properties.Settings.Default.Save();
 
             PlayerName = txtbPlayerName.Text.Trim();
             HourlyRate = numHourlyRate.Value;

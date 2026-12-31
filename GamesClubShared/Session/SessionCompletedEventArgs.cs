@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -121,7 +121,6 @@ namespace GamesClubShared.Session
         /// ملخص الجلسة كنص لأغراض الـ Debug
         /// مثال الإخراج: [Pool] Table1 | Ahmad | 01:30:00 | 150.00 EGP
         /// </summary>
-        //public override string ToString() => $"[{GameType}] {TableTitle} | {TablePlayer} | {TimeText} | {TotalFees:F2} EGP";
 
         public bool HasPlayer => !string.IsNullOrWhiteSpace(TablePlayer);
 

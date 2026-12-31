@@ -1,4 +1,4 @@
-﻿
+
 using GamesClubShared.Session;
 using GamesClubShared.Utilities;
 using System.ComponentModel;
@@ -291,7 +291,6 @@ namespace GamesClub.UserControls.Base
         /// ctrl8Pool:       timer1.Stop()
         /// ctrlPlayStation: timerPS.Stop()
         /// </summary>
-        //protected abstract void PauseTimer();
         protected abstract void StopTimer();
         //protected virtual void StopTimer() { }
 
@@ -300,7 +299,6 @@ namespace GamesClub.UserControls.Base
         /// ctrl8Pool:       timer1.Start()
         /// ctrlPlayStation: timerPS.Start()
         /// </summary>
-        //protected abstract void ResumeTimer();
         protected abstract void StartTimer();
 
         //protected virtual void StartTimer() { }
@@ -309,7 +307,6 @@ namespace GamesClub.UserControls.Base
         /// أوقف الجلسة إجبارياً من المسؤول عبر الشبكة
         /// كل ابن ينفذ منطق الإيقاف الكامل
         /// </summary>
-        //public abstract void ForceStop();
 
         /// <summary>
         /// حدّث ألوان الكنترول حسب الحالة

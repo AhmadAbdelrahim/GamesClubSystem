@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -68,7 +68,6 @@ namespace GamesClub
             LoadQueue();
 
 
-            //MessageBox.Show($"{name} added to queue.", "Added", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             // بدون MessageBox — StatusBar أو Label أسرع وأقل إزعاجاً
             lblStatus.Text = $"✅ {name} added to queue.";

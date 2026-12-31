@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Text;
@@ -94,8 +94,6 @@ namespace GamesClubShared.Configuration
                 path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, path);
             }
 
-            //ar path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, DatabasePath);
-            //var path1 = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
 
 
 

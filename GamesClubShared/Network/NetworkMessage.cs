@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 // رسالة موحدة بين المدير والأطراف
@@ -32,6 +32,5 @@ namespace GamesClubShared.Network
             try { return JsonSerializer.Deserialize<NetworkMessage>(json); }
             catch { return null; }
         }
-        //public static NetworkMessage FromJson(string json) => JsonSerializer.Deserialize<NetworkMessage>(json);   
     }
 }

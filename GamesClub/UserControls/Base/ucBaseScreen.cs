@@ -1,4 +1,4 @@
-﻿
+
 using System.Drawing.Drawing2D;
 using GamesClubShared.Enums;
 using GamesClubShared.Interfaces.InterfaceNavigation;
@@ -34,7 +34,6 @@ namespace GamesClub.UserControls.Base
             RightToLeft = RightToLeft.Yes;
             AutoScroll = false; // كل شاشة تضبط AutoScroll بنفسها
 
-            //SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint, true);
 
             ApplyBaseTheme();
         }

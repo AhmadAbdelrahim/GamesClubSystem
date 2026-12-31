@@ -1,4 +1,4 @@
-﻿using GamesClub.Services;
+using GamesClub.Services;
 using GamesClubShared.Interfaces.InterfaceNavigation;
 
 namespace GamesClub
@@ -14,7 +14,6 @@ namespace GamesClub
             InitializeComponent();
             UiHelpers.ComingSoon(btnSave, btnCancel, btnBackupNow, btnDeleteAll);
 
-            //LoadSettings();
         }
 
         // ✅ تفعيل DoubleBuffered بالقوة — يعمل على كل إصدارات .NET

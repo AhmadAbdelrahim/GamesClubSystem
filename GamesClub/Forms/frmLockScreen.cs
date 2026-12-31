@@ -1,4 +1,4 @@
-﻿
+
 namespace GamesClub
 {
     public partial class frmLockScreen : Form
@@ -34,7 +34,6 @@ namespace GamesClub
         //}
 
         // ✅ الإغلاق فقط بأمر من المسؤول
-        //public void Unlock() => this.Close();
     }
     
 }
