@@ -1,4 +1,5 @@
-﻿
+﻿using GamesClub.Services;
+
 namespace GamesClub
 {
     public partial class ucGames : UserControl
@@ -8,6 +9,7 @@ namespace GamesClub
         public ucGames()
         {
             InitializeComponent();
+            UiHelpers.ComingSoon(button1, button2, button3, button4, uiButton1, uiButton2, uiButton3);
         }
     }
 }

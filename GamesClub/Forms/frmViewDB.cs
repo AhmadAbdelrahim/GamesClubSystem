@@ -64,12 +64,12 @@ namespace GamesClub
             int count = _sessionsBL.GetSessionsCount();
             if (count == 0)
             {
-                MessageBox.Show("There are no sessions to delete.", "Nothing to Delete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("لا توجد جلسات لحذفها.", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
             // متغير محلي — لا تستخدم this.DialogResult
-            var confirm = MessageBox.Show("Are you sure you want to delete ALL sessions?\nThis cannot be undone!", "Confirm Delete",
+            var confirm = MessageBox.Show("هل أنت متأكد من حذف كل الجلسات؟\nلا يمكن التراجع عن هذا!", "تأكيد الحذف",
                 MessageBoxButtons.YesNo,        // Yes/No أوضح من OK/Cancel
                 MessageBoxIcon.Warning);
 
@@ -79,12 +79,12 @@ namespace GamesClub
             if (deleted)
             {
                 Audit.Write("Delete", "Session", null, $"All ({count})");
-                MessageBox.Show("All sessions deleted successfully.", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("تم حذف كل الجلسات بنجاح.", "الحذف", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 _loadData(); // أعد تحميل البيانات
             }
             else
             {
-                MessageBox.Show("Failed to delete sessions.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("فشل حذف الجلسات. راجع ملف السجل.", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -137,7 +137,7 @@ namespace GamesClub
 
             if (from > to)
             {
-                MessageBox.Show("From date must be before To date.","Invalid Range", MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                MessageBox.Show("تاريخ البداية يجب أن يكون قبل تاريخ النهاية.", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 

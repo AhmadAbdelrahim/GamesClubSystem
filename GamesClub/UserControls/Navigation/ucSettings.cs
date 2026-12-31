@@ -1,4 +1,5 @@
-﻿using GamesClubShared.Interfaces.InterfaceNavigation;
+﻿using GamesClub.Services;
+using GamesClubShared.Interfaces.InterfaceNavigation;
 
 namespace GamesClub
 {
@@ -11,6 +12,7 @@ namespace GamesClub
             // ✅ هذا السطر قبل InitializeComponent تماماً
             SetDoubleBuffered();
             InitializeComponent();
+            UiHelpers.ComingSoon(btnSave, btnCancel, btnBackupNow, btnDeleteAll);
 
             //LoadSettings();
         }

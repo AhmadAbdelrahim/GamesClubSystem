@@ -532,6 +532,15 @@ namespace GamesClub
                 return;
             }
 
+            bool hasOpen = new[] { "Table1", "PS1", "Table2", "PS2" }.Any(_quick.IsPlaying) || _roomRepository.Rooms.Values.Any(r => r.IsRunning);
+
+            if (hasOpen && e.CloseReason == CloseReason.UserClosing && MessageBox.Show("توجد جلسات مفتوحة. هل تريد الإغلاق؟", "تأكيد",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+            {
+                e.Cancel = true;
+                return;
+            }
+
             // ✅ منع الإغلاق مؤقتاً للانتظار
             e.Cancel = true;
 

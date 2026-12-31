@@ -44,13 +44,13 @@ namespace GamesClubShared.Utilities
                 CleanOldBackups(keep: 10);
 
                 if (!silent)
-                    MessageBox.Show($"Backup saved:\n{fileName}","Backup Success",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                    MessageBox.Show($"تم حفظ النسخة الاحتياطية:\n{fileName}", "النسخ الاحتياطي", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return true;
             }
             catch (Exception ex)
             {
                 if (!silent)
-                    MessageBox.Show($"Backup failed:\n{ex.Message}","Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("فشل النسخ الاحتياطي. راجع ملف السجل.", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
         }
@@ -83,7 +83,7 @@ namespace GamesClubShared.Utilities
 
             if (dlg.ShowDialog() != DialogResult.OK) return false;
 
-            var confirm = MessageBox.Show("This will replace the current database!\nAre you sure?","Confirm Restore",
+            var confirm = MessageBox.Show("سيتم استبدال قاعدة البيانات الحالية!\nهل أنت متأكد؟", "تأكيد الاستعادة",
                 MessageBoxButtons.YesNo,
                 MessageBoxIcon.Warning);
 
@@ -95,12 +95,12 @@ namespace GamesClubShared.Utilities
                 BackupNow(silent: true);
                 Copy($"Data Source={dlg.FileName}", ConnectionString);
 
-                MessageBox.Show("Database restored successfully!","Restored", MessageBoxButtons.OK,MessageBoxIcon.Information);
+                MessageBox.Show("تمت استعادة قاعدة البيانات بنجاح.", "الاستعادة", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return true;
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Restore failed:\n{ex.Message}","Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("فشلت الاستعادة. راجع ملف السجل.", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
         }

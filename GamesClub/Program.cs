@@ -93,7 +93,7 @@ namespace GamesClub
         private static void OnThreadException(object sender, ThreadExceptionEventArgs e)
         {
             LogError(e.Exception);
-            MessageBox.Show($"حدث خطأ غير متوقع:\n{e.Exception.Message}", "خطأ",
+            MessageBox.Show("حدث خطأ غير متوقع. راجع ملف السجل.", "خطأ",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error,
                 MessageBoxDefaultButton.Button1,

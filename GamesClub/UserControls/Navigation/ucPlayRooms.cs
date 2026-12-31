@@ -1,6 +1,7 @@
 ﻿
-using GamesClubShared;
+using GamesClub.Services;
 using GamesClub_BeL.Core;
+using GamesClubShared;
 
 namespace GamesClub
 {
@@ -14,6 +15,7 @@ namespace GamesClub
         public ucPlayRooms(RoomRepository repository)
         {
             InitializeComponent();
+            UiHelpers.ComingSoon(btnNewRoom);
             _repository = repository;
 
             _repository.RoomChanged += Repository_RoomChanged;
