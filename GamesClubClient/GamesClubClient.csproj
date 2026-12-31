@@ -15,8 +15,8 @@
     <PackageReference Include="LiveChartsCore" Version="2.1.0-dev-365" />
     <PackageReference Include="LiveChartsCore.SkiaSharpView" Version="2.1.0-dev-365" />
     <PackageReference Include="LiveChartsCore.SkiaSharpView.WinForms" Version="2.1.0-dev-365" />
-    <PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.0-preview.4.26230.115" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0-preview.4.26230.115" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.0" />
     <PackageReference Include="ReaLTaiizor" Version="3.8.1.8" />
     <PackageReference Include="SkiaSharp" Version="4.147.0-preview.2.1" />
     <PackageReference Include="SkiaSharp.Svg" Version="1.60.0" />
