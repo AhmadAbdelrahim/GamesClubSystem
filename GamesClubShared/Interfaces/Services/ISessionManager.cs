@@ -8,6 +8,6 @@ namespace GamesClubShared.Interfaces.Services
 {
     public interface ISessionManager
     {
-        bool SaveSession(string stationId, int seconds, decimal hourlyRate, string playerName, string gameType);
+        bool SaveSession(string stationId, int seconds, decimal hourlyRate, string playerName, string gameType, string? externalId = null);
     }
 }

@@ -616,18 +616,7 @@ namespace GamesClub_DataAL.Repositories
                 if (session.TimeInSecond <= 0 || session.RatePerHour <= 0 || string.IsNullOrWhiteSpace(session.TablePlayer))
                     return false;
 
-                using (var dupConn = OpenConnection())
-                using (var dupCmd = new SQLiteCommand("SELECT COUNT(*) FROM Sessions WHERE GameTableId=@tableId AND PlayerName=@playerName AND SessionStartTime=@startTime AND IsCancelled=0", dupConn))
-                {
-                    dupCmd.Parameters.AddWithValue("@tableId", tableId);
-                    dupCmd.Parameters.AddWithValue("@playerName", session.TablePlayer.Trim());
-                    dupCmd.Parameters.AddWithValue("@startTime", session.SessionDate.ToString("yyyy-MM-dd HH:mm:ss"));
-                    if (Convert.ToInt32(dupCmd.ExecuteScalar()) > 0)
-                    {
-                        Logger.Log($"⚠️ SaveSession: duplicate session for table {tableId}");
-                        return false;
-                    }
-                }
+                
 
                 // 2. حساب المدة بالثواني (TimeInSecond موجود بالفعل في EventArgs)
                 int durationSeconds = session.TimeInSecond;
@@ -643,16 +632,16 @@ namespace GamesClub_DataAL.Repositories
                                     INSERT INTO Sessions
                                         (GameTableId, PlayerName, SessionStartTime, SessionEndTime, DurationSeconds,
                                          HourlyRate, TotalFees, DiscountAmount, NetAmount, PaymentStatus, PaymentMethod,
-                                         IsCancelled, CreatedAt, UpdatedAt)
+                                         IsCancelled, CreatedAt, UpdatedAt, ExternalId)
                                     VALUES
                                         (@tableId, @playerName, @startTime, @endTime, @duration,
                                          @hourlyRate, @totalFees, @discount, @netAmount, 'Pending', @paymentMethod,
-                                         0, @createdAt, @updatedAt)";
+                                         0, @createdAt, @updatedAt, @externalId)";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@tableId", tableId);
                 cmd.Parameters.AddWithValue("@playerName", session.TablePlayer.Trim());
-                cmd.Parameters.AddWithValue("@startTime", session.SessionDate.ToString("yyyy-MM-dd HH:mm:ss"));
+                cmd.Parameters.AddWithValue("@startTime", session.SessionDate.AddSeconds(-session.TimeInSecond).ToString("yyyy-MM-dd HH:mm:ss"));
                 cmd.Parameters.AddWithValue("@endTime", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")); // نفترض أن الجلسة انتهت الآن
                 cmd.Parameters.AddWithValue("@duration", durationSeconds);
                 cmd.Parameters.AddWithValue("@hourlyRate", session.RatePerHour);
@@ -660,7 +649,8 @@ namespace GamesClub_DataAL.Repositories
                 cmd.Parameters.AddWithValue("@discount", discount);
                 cmd.Parameters.AddWithValue("@netAmount", netAmount);
                 cmd.Parameters.AddWithValue("@paymentMethod", DBNull.Value); // يمكن تحديدها حسب السياق
-                cmd.Parameters.AddWithValue("@createdAt", session.SessionDate.ToString("yyyy-MM-dd HH:mm:ss"));
+                cmd.Parameters.AddWithValue("@createdAt", session.SessionDate.AddSeconds(-session.TimeInSecond).ToString("yyyy-MM-dd HH:mm:ss"));
+                cmd.Parameters.AddWithValue("@externalId", (object?)session.ExternalId ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("@updatedAt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
 
                 int rows = cmd.ExecuteNonQuery();
@@ -680,7 +670,7 @@ namespace GamesClub_DataAL.Repositories
             try
             {
                 using var conn = OpenConnection();
-                const string sql = "SELECT Id FROM GameTables WHERE TableName = @name LIMIT 1";
+                const string sql = "SELECT Id FROM GameTables WHERE StationCode=@name OR TableName=@name LIMIT 1";
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@name", tableName.Trim());
                 var result = cmd.ExecuteScalar();

@@ -4,6 +4,7 @@ using GamesClubShared.Interfaces.Services;
 using GamesClubShared.Network;
 using GamesClubShared.Session;
 using GamesClub_BeL.Core;
+using GamesClubShared.Interfaces.Repositories;
 
 namespace GamesClub
 {
@@ -20,6 +21,8 @@ namespace GamesClub
 
         private readonly ISessionManager _sessionManager; // إضافة مدير الجلسات
 
+        private readonly ISessionRepository _sessions;
+
         private readonly Control _lblConnected;     // الـ Label الخاص بالعداد
 
         private readonly Func<UserControl?> _currentScreen; // للحصول على الشاشة الحالية
@@ -34,7 +37,7 @@ namespace GamesClub
                                 ISessionManager sessionManager,
                                 Control lblConnected,
                                 Func<UserControl?> currentScreen,
-                                Func<string, string, Task> sendCommand)
+                                Func<string, string, Task> sendCommand, ISessionRepository sessions)
         {
             _server = server;
             _repository = repository;
@@ -42,6 +45,7 @@ namespace GamesClub
             _lblConnected = lblConnected;
             _currentScreen = currentScreen;
             _sendCommand = sendCommand;
+            _sessions = sessions;
 
             // الاشتراك في أحداث الشبكة
             _server.OnStationConnected += Server_OnStationConnected;
@@ -76,58 +80,80 @@ namespace GamesClub
             // تحديث العداد (يجب أن يتم بخيط الـ UI)
             UpdateConnectedCount();
         }
-        private void Server_OnMessageReceived(object? sender, MessageEventArgs e)
+
+        // الشبكة على خيط آخر، فننقل المعالجة لخيط الواجهة
+        private void Server_OnMessageReceived(object? sender, MessageEventArgs e) => _lblConnected.BeginInvoke(() => Handle(e.Message));
+
+        private void Handle(NetworkMessage msg)
         {
-            var msg = e.Message;
             var room = _repository.GetOrCreate(msg.StationId);
+            room.LastHeartbeat = DateTime.Now;
 
-            // تحديث بيانات المحطة بناءً على الرسالة الواردة - حتى لو كانت أمر Stop
-            room.PlayerName = msg.PlayerName;
-            room.GameType = msg.GameType;
-            room.HourlyRate = msg.HourlyRate;
-            room.LastHeartbeat = msg.Timestamp;
-
-
-            // منطق جديد: إذا كان الأمر هو STOP
-            if (msg.Command == NetCmd.Stop)
+            if (msg.Command is NetCmd.Status or NetCmd.Heartbeat)
             {
-                // 1. إيقاف الجلسة وأخذ لقطة (Snapshot) للبيانات قبل إعادة التعيين
-                var snapshot = _repository.StopAndResetStation(msg.StationId);
+                room.PlayerName = msg.PlayerName ?? "";
+                room.GameType = msg.GameType ?? "";
+                room.IsRunning = msg.IsRunning;          // كانت دائمًا true
+                room.SetSeconds(msg.Seconds);
+                _repository.NotifyChanged(room);
+            }
+            else if (msg.Command == NetCmd.SessionEnd)
+            {
+                SaveStationSession(msg, room);
+            }
+        }
 
-                // 2. حفظ الجلسة باستخدام بيانات اللقطة - وليس room
-                if (snapshot != null)
+        private async void SaveStationSession(NetworkMessage msg, RoomState room)
+        {
+            try
+            {
+                // لا نثق في أرقام المحطة: حدود للمدة، والسعر من قاعدتنا
+                if (string.IsNullOrEmpty(msg.MessageId) || msg.Seconds <= 0 || msg.Seconds > 86_400) return;
+
+                if (_sessions.ExistsByExternalId(msg.MessageId))
                 {
-                    _sessionManager.SaveSession(
-                        snapshot.StationId,
-                        snapshot.Seconds,
-                        snapshot.HourlyRate,
-                        snapshot.PlayerName,
-                        snapshot.GameType);
+                    await ConfirmAsync(msg);             // محفوظة من قبل
+                    return;
                 }
-            }
-            else if (msg.Command == NetCmd.Status || msg.Command == NetCmd.Heartbeat)
-            {
-                // تحديث حالة التشغيل
-                room.IsRunning = true;
 
-                // إعلام الـ UI بتحديث حالة المحطة (كل ثانية عند الـ Heartbeat)
+                if (_sessions.GetTableByStation(msg.StationId) is not { } table) return;
+
+                string player = string.IsNullOrWhiteSpace(msg.PlayerName) ? "زائر" : msg.PlayerName;
+                bool saved = _sessionManager.SaveSession(msg.StationId, msg.Seconds, table.HourlyRate,
+                                                         player, msg.GameType ?? "", msg.MessageId);
+                if (!saved) return;                      // بدون تأكيد، فالمحطة تعيد الإرسال
+
+                await ConfirmAsync(msg);
+                room.IsRunning = false;
+                room.ResetSeconds();
                 _repository.NotifyChanged(room);
+                AskToCollect(msg.MessageId);
             }
-            else if (msg.Command == NetCmd.Lock)
+            catch (Exception ex)
             {
-                room.IsLocked = true;
-                _repository.NotifyChanged(room);
+                GamesClubShared.Logging.Logger.Log(ex, "SaveStationSession");
             }
-            else if (msg.Command == NetCmd.Unlock)
+        }
+
+        private Task ConfirmAsync(NetworkMessage msg) =>
+            _server.SendAsync(msg.StationId, new NetworkMessage
             {
-                room.IsLocked = false;
-                _repository.NotifyChanged(room);
-            }
-            else
-            {
-                // أي أمر آخر (مثل رسالة عادية) - نُعلم الـ UI بالتحديث
-                _repository.NotifyChanged(room);
-            }
+                Command = NetCmd.SessionSaved,
+                StationId = msg.StationId,
+                MessageId = msg.MessageId
+            });
+
+        private void AskToCollect(string externalId)
+        {
+            var user = UserSession.CurrentUser;
+            int id = _sessions.GetPendingSessionId(externalId);
+            if (user == null || id <= 0) return;
+
+            if (MessageBox.Show("هل تم تحصيل المبلغ؟", "تحصيل",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+
+            if (!_sessions.PayPendingSession(id, user.UserId, "Cash"))
+                MessageBox.Show("تعذر تسجيل الدفع. الجلسة محفوظة كغير مدفوعة.");
         }
         // ═══════════════════════════════════════════════════════
         //  معالجة حدث التحديث الدوري من الـ Repository (خيط الـ Timer)
@@ -211,24 +237,6 @@ namespace GamesClub
             _disposed = true;
         }
 
-        // ══════════════════════════════
-        // Session Save حفظ جلسة Client في الداتابيز
-        // ══════════════════════════════
-        private static SessionCompletedEventArgs BuildSession(NetworkMessage msg)
-        {
-            // بناء EventArgs من بيانات الشبكة
-            if (!decimal.TryParse(msg.Data, out decimal fees))
-                fees = 0;
-
-            return new SessionCompletedEventArgs(
-                timeText: TimeSpan.FromSeconds(msg.Seconds).ToString(@"hh\:mm\:ss"),
-                timeInSecond: msg.Seconds,
-                ratePerHour: msg.HourlyRate,
-                totalFees: fees,
-                tablePlayer: msg.PlayerName,
-                tableTitle: msg.StationId,
-                gameType: msg.GameType,
-                sessionDate: msg.Timestamp);
-        }
+     
     }
 }

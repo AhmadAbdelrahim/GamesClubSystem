@@ -34,5 +34,7 @@ namespace GamesClub_BeL.Core
 
         // ★ نسخ البيانات لإرسالها إلى طبقة الـ UI (لتجنب التعديلات غير المقصودة)
         public RoomState Snapshot() => (RoomState)this.MemberwiseClone();
+
+        public void SetSeconds(int value) => Interlocked.Exchange(ref _seconds, Math.Max(0, value));
     }
 }

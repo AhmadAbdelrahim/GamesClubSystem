@@ -86,11 +86,12 @@ namespace GamesClub
 
             // 7.  StationManager وتمرير SessionManager
             _stationManager = new StationManager(_server,
-                                                 _roomRepository,
-                                                 _sessionManager,   // ISessionManager    
-                                                 lblConnected,
-                                                 () => _navigator.CurrentControl,
-                                                 SendToStation);
+                                                  _roomRepository,
+                                                  _sessionManager,
+                                                  lblConnected,
+                                                  () => _navigator.CurrentControl,
+                                                  SendToStation,
+                                                  sessionRepo);
             // 8. الـ Screen Binder
             _screenBinder = new ScreenEventBinder();
             _screenBinder.NavigationRequested += NavigateTo;

@@ -56,7 +56,7 @@ namespace GamesClub_BeL.Services
         /// <summary>
         /// حفظ جلسة منتهية باستخدام بيانات من الـ Repository (الخادم)
         /// </summary>
-        public bool SaveSession(string stationId, int seconds, decimal hourlyRate, string playerName, string gameType)
+        public bool SaveSession(string stationId, int seconds, decimal hourlyRate, string playerName, string gameType, string? externalId = null)
         {
             try
             {
@@ -68,15 +68,18 @@ namespace GamesClub_BeL.Services
 
                 // 3. بناء الكائن الخاص بالجلسة
                 var session = new SessionCompletedEventArgs(
-                    timeText: TimeSpan.FromSeconds(seconds).ToString(@"hh\:mm\:ss"),
-                    timeInSecond: seconds,
-                    ratePerHour: hourlyRate,
-                    totalFees: totalFees,
-                    tablePlayer: playerName,
-                    tableTitle: stationId,
-                    gameType: gameType,
-                    sessionDate: sessionEndTime
-                );
+                                                             timeText: TimeSpan.FromSeconds(seconds).ToString(@"hh\:mm\:ss"),
+                                                             timeInSecond: seconds,
+                                                             ratePerHour: hourlyRate,
+                                                             totalFees: totalFees,
+                                                             tablePlayer: playerName,
+                                                             tableTitle: stationId,
+                                                             gameType: gameType,
+                                                             sessionDate: sessionEndTime
+                                                           )
+                {
+                    ExternalId = externalId
+                };
 
                 // الحفظ في قاعدة البيانات
                 //bool saved = _db.SaveSession(session);
@@ -90,8 +93,8 @@ namespace GamesClub_BeL.Services
                 }
 
                 // 5. طباعة الإيصال (عبر الواجهة الأخرى IReceiptPrinter)
-                _printer.PrintReceipt(stationId, seconds, hourlyRate, totalFees,
-                                      playerName, gameType, sessionEndTime);
+                try { _printer.PrintReceipt(stationId, seconds, hourlyRate, totalFees, playerName, gameType, sessionEndTime); }
+                catch (Exception ex) { Logger.Log(ex, "تم الحفظ لكن فشلت الطباعة"); }
 
                 Logger.Log($"✅ تم حفظ جلسة المحطة {stationId} بنجاح.", enLogLevel.Info);
                 return true;

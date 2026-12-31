@@ -72,7 +72,11 @@ namespace GamesClubShared.Session
         /// يُحفظ في الداتابيز — لا يُستخدم DateTime.Now هنا
         /// </summary>
         public DateTime SessionDate { get; }
-       
+        /// <summary>
+        /// معرف الرسالة الخارجي من المحطة
+        /// لمنع حفظ الجلسة مرتين عند إعادة الإرسال
+        /// </summary>
+        public string? ExternalId { get; init; }
         // ══════════════════════════════════════
         // Constructor — يُنشأ من داخل كل كنترول
         // ══════════════════════════════════════
