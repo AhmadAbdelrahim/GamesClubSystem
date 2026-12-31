@@ -1,4 +1,5 @@
-﻿using GamesClub_BeL.Core;
+﻿using GamesClub.Services;
+using GamesClub_BeL.Core;
 using GamesClubShared;
 using Sunny.UI;
 using Timer = System.Windows.Forms.Timer;
@@ -18,6 +19,7 @@ namespace GamesClub
         private readonly string _roomId;
         private readonly RoomRepository _repository;
         private readonly Timer _timer = new() { Interval = 1000 };
+        private bool? _lastImageOnline;
 
         // ─── Properties ───
         public string RoomId => _roomId; // ★ إضافة خاصية RoomId
@@ -33,6 +35,7 @@ namespace GamesClub
 
         private void LoadRoom()
         {
+            Disposed += (_, _) => _timer.Dispose();
             lblRoomName.Text = $"غرفة اللعب — {_roomId}";
             lblYou.Text = "صاحب الجلسة";
             lblYou.Visible = false;
@@ -72,6 +75,9 @@ namespace GamesClub
 
         private void _setRoomImage(bool online)
         {
+            if (_lastImageOnline == online) return;
+            _lastImageOnline = online;
+
             string game = lblGameType.Text;
 
             pictureBox1.Image =
@@ -107,10 +113,10 @@ namespace GamesClub
 
             // 1. تحديث المؤقت واسم اللاعب ونوع اللعبة
             //البطاقة تعرض اللاعب الحقيقي وحالة اتصاله، وتتحدث كل ثانية مع المؤقت
-            lblTopTimer.Text = TimeSpan.FromSeconds(room.Seconds).ToString(@"hh\:mm\:ss");
-            lblPlayerName.Text = room.PlayerName;
-            lblGameType.Text = room.GameType;
-            lblPName.Text = room.PlayerName;
+            UiHelpers.SetText(lblTopTimer, TimeSpan.FromSeconds(room.Seconds).ToString(@"hh\:mm\:ss"));
+            UiHelpers.SetText(lblPlayerName, room.PlayerName);
+            UiHelpers.SetText(lblGameType, room.GameType);
+            UiHelpers.SetText(lblPName, room.PlayerName);
             lblDot.ForeColor = room.IsOnline ? Color.FromArgb(63, 185, 80) : Color.OrangeRed;
 
             // 2. تحديث الحالة

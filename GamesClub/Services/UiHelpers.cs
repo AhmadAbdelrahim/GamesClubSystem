@@ -10,5 +10,10 @@
                 control.Text = $"{control.Text} (قريبًا)";
             }
         }
+
+        public static void SetText(Control control, string text)
+        {
+            if (control.Text != text) control.Text = text;
+        }
     }
 }

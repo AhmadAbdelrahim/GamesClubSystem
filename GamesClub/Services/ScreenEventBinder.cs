@@ -20,7 +20,6 @@ namespace GamesClub.Services
 
         public event Action<string>? QuickPlayRequested;
 
-        private readonly HashSet<UserControl> _boundScreens = new();
 
         // ══════════════════════════════
         // Wire Events — ربط الأحداث
@@ -29,7 +28,6 @@ namespace GamesClub.Services
         {
             if (screen == null) return;
             // الشاشة اللي اتربطت مرة ما تتربطش تاني، فالضغطة الواحدة تنفذ مرة واحدة
-            if (!_boundScreens.Add(screen)) return;
             ProcessControl(screen);
         }
         private void ProcessControl(Control control)

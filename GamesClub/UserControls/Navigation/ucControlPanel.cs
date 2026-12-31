@@ -1,4 +1,5 @@
-﻿using GamesClub.UserControls.Controls;
+﻿using GamesClub.Services;
+using GamesClub.UserControls.Controls;
 using GamesClub_BeL;
 using GamesClub_BeL.Core;
 using GamesClub_BeL.Entities;
@@ -125,16 +126,16 @@ namespace GamesClub.UserControls.Navigation
             {             
                 // 1. الألعاب النشطة (عدد الغرف التي IsRunning == true)
                 int activeGames = _roomRepository.Rooms.Values.Count(r => r.IsRunning && r.IsOnline);
-                lblActiveGames.Text = activeGames.ToString();
+                UiHelpers.SetText(lblActiveGames, activeGames.ToString());
 
                 // 2. مدة التشغيل (أطول جلسة نشطة حالياً)
                 var activeRooms = _roomRepository.Rooms.Values.Where(r => r.IsRunning && r.IsOnline);
                 int maxSeconds = activeRooms.Any() ? activeRooms.Max(r => r.Seconds) : 0;
-                lblUptime.Text = TimeSpan.FromSeconds(maxSeconds).ToString(@"hh\:mm\:ss");
+                UiHelpers.SetText(lblUptime, TimeSpan.FromSeconds(maxSeconds).ToString(@"hh\:mm\:ss"));
 
                 // 3. الأعضاء المتصلون (عدد المحطات المتصلة بالشبكة)
                 int connectedCount = _networkServer.GetConnectedStations().Count;
-                lblConnectedMembers.Text = connectedCount.ToString();
+                UiHelpers.SetText(lblConnectedMembers, connectedCount.ToString());
 
                 // ملاحظة: عدد غرف اللعب (lblTotalRooms) ثابت ولا يتغير كل ثانية، يتم تحديثه مرة واحدة.
                 // لكن يمكن إضافة زر تحديث يدوي أو تحديث كل 5 دقائق إذا أردت.

@@ -19,6 +19,7 @@ namespace GamesClub
             _repository = repository;
 
             _repository.RoomChanged += Repository_RoomChanged;
+            Disposed += (_, _) => _repository.RoomChanged -= Repository_RoomChanged;
             //LoadRooms();
         }
 

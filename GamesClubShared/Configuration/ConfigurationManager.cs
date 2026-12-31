@@ -117,10 +117,11 @@ namespace GamesClubShared.Configuration
                                $"TrustServerCertificate=True;" +
                                $"Connection Timeout={DatabaseConnectionTimeout};",
                 "sqlite" => $"Data Source={path};" +
-                            $"Version=3;" +
-                            $"Connection Timeout={DatabaseConnectionTimeout};" +
-                            $"Pooling=true;" +
-                            $"Max Pool Size={DatabasePoolSize};",
+                                $"Version=3;" +
+                                $"Connection Timeout={DatabaseConnectionTimeout};" +
+                                $"Pooling=true;" +
+                                $"Max Pool Size={DatabasePoolSize};" +
+                                $"BusyTimeout=3000;Journal Mode=WAL;",
                 _ => throw new NotSupportedException($"المزود {provider} غير مدعوم")
             };
         }
