@@ -82,7 +82,11 @@ namespace GamesClub
         }
 
         // الشبكة على خيط آخر، فننقل المعالجة لخيط الواجهة
-        private void Server_OnMessageReceived(object? sender, MessageEventArgs e) => _lblConnected.BeginInvoke(() => Handle(e.Message));
+        private void Server_OnMessageReceived(object? sender, MessageEventArgs e)
+        {
+            if (_lblConnected.IsHandleCreated)
+                _lblConnected.BeginInvoke(() => Handle(e.Message));
+        }
 
         private void Handle(NetworkMessage msg)
         {

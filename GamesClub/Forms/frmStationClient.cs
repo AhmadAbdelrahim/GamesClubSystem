@@ -95,6 +95,7 @@ namespace GamesClub
                     lblNetworkStatus.ForeColor = online ? Color.LimeGreen : Color.Orange;
                 });
             };
+            await _network.ConnectAsync();
         }
 
         // ══════════════════════════════
