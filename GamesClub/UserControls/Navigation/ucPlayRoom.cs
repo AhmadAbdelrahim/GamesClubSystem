@@ -164,8 +164,9 @@ namespace GamesClub
             lblStatus.ForeColor = Color.FromArgb(192, 221, 122);
             BackColor = Color.FromArgb(22, 34, 56);
             uiButton1.Enabled = false;
-            uiButton2.Enabled = false;
-            uiButton3.Enabled = false;
+            uiButton2.Enabled = true;
+            uiButton3.Enabled = true;
+            txtbMessage.Enabled = true;
 
             _setRoomImage(false);
         }

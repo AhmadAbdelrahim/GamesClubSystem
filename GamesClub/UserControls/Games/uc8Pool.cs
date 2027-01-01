@@ -128,31 +128,14 @@ namespace GamesClub
         }
         protected override void UpdateStationColor()
         {
-            // طريقة اولى
-            //if (_isRunning)
-            //{
-            //    gb8Pool.ForeColor = Color.LimeGreen;
-            //    lblName.ForeColor = Color.LimeGreen;
-            //    lblTime.ForeColor = Color.LimeGreen;
-            //    this.BackColor    = Color.FromArgb(20, 0, 100, 0);
-            //    pictureBox1.Image = Resources.pngwing_com__16_;
-            //}
-            //else
-            //{
-            //    gb8Pool.ForeColor = SystemColors.ControlDark;
-            //    lblName.ForeColor = SystemColors.ControlDark;
-            //    lblTime.ForeColor = SystemColors.ControlDark;
-            //    this.BackColor    = SystemColors.Control;
-            //    pictureBox1.Image = Resources.pngwing_com__16____Gray;
-            //}
-
-
-            // طريقة ثانية — أقل تكرار
-            // Pool أخضر
-            this.BackColor = _isRunning ? Color.FromArgb(20, 22, 120, 22) : SystemColors.Control;
-            lblStationName.ForeColor = _isRunning ? Color.FromArgb(0, 74, 28) : SystemColors.ControlDark;
-            lblPlayerName.ForeColor = _isRunning ? Color.FromArgb(0, 74, 28) : SystemColors.ControlDark;
-            pictureBox2.Image = _isRunning ? Resources.pngwing_com__16_ : Resources.pngwing_com__6_;
+            BackColor = Color.FromArgb(13, 17, 23);
+            lblStationName.ForeColor = Color.White;
+            lblPlayerName.ForeColor = Color.White;
+            Image image = _isRunning
+                ? Resources.pngwing_com__16_
+                : Resources.pngwing_com__6_;
+            if (pictureBox2.Image != image)
+                pictureBox2.Image = image;
         }
 
         // ══════════════════════════════════════

@@ -20,6 +20,28 @@ namespace GamesClub
 
             _repository.RoomChanged += Repository_RoomChanged;
             Disposed += (_, _) => _repository.RoomChanged -= Repository_RoomChanged;
+            LoadRooms();
+            uiDataGridView1.CellDoubleClick += (_, e) =>
+            {
+                if (e.RowIndex < 0) return;
+                string stationId = uiDataGridView1.Rows[e.RowIndex].Tag?.ToString() ?? "";
+                if (stationId != "") OnRoomSelected?.Invoke(stationId);
+            };
+        }
+
+        private void LoadRooms()
+        {
+            uiDataGridView1.Rows.Clear();
+            foreach (RoomState room in _repository.Rooms.Values)
+            {
+                int rowIndex = uiDataGridView1.Rows.Add(
+                    room.StationId,
+                    room.IsRunning ? "شغالة" : "متاحة",
+                    room.PlayerName,
+                    TimeSpan.FromSeconds(room.Seconds).ToString(@"hh\:mm\:ss"),
+                    "افتح");
+                uiDataGridView1.Rows[rowIndex].Tag = room.StationId;
+            }
         }
 
         private void Repository_RoomChanged(object? sender, RoomState room)

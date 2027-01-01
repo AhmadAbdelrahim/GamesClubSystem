@@ -284,15 +284,15 @@ namespace GamesClub
             // uiTableLayoutPanel2
             // 
             uiTableLayoutPanel2.ColumnCount = 1;
-            uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             uiTableLayoutPanel2.Controls.Add(uiPanel1, 0, 0);
             uiTableLayoutPanel2.Controls.Add(uiPanel6, 0, 1);
             uiTableLayoutPanel2.Dock = DockStyle.Fill;
             uiTableLayoutPanel2.Location = new Point(781, 6);
             uiTableLayoutPanel2.Name = "uiTableLayoutPanel2";
             uiTableLayoutPanel2.RowCount = 2;
-            uiTableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 37.0129852F));
-            uiTableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 62.9870148F));
+            uiTableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 130F));
+            uiTableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             uiTableLayoutPanel2.Size = new Size(260, 565);
             uiTableLayoutPanel2.TabIndex = 0;
             uiTableLayoutPanel2.TagString = null;
@@ -311,7 +311,7 @@ namespace GamesClub
             uiPanel1.Name = "uiPanel1";
             uiPanel1.Padding = new Padding(10);
             uiPanel1.Radius = 15;
-            uiPanel1.Size = new Size(252, 199);
+            uiPanel1.Size = new Size(252, 120);
             uiPanel1.TabIndex = 0;
             uiPanel1.Text = null;
             uiPanel1.TextAlignment = ContentAlignment.MiddleCenter;
@@ -331,7 +331,7 @@ namespace GamesClub
             uiTableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
             uiTableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
             uiTableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
-            uiTableLayoutPanel4.Size = new Size(232, 179);
+            uiTableLayoutPanel4.Size = new Size(232, 100);
             uiTableLayoutPanel4.TabIndex = 0;
             uiTableLayoutPanel4.TagString = null;
             // 
@@ -359,13 +359,13 @@ namespace GamesClub
             uiPanel6.Dock = DockStyle.Fill;
             uiPanel6.FillColor = Color.FromArgb(13, 17, 23);
             uiPanel6.Font = new Font("Microsoft Sans Serif", 12F);
-            uiPanel6.Location = new Point(4, 214);
+            uiPanel6.Location = new Point(4, 135);
             uiPanel6.Margin = new Padding(4, 5, 4, 5);
-            uiPanel6.MinimumSize = new Size(1, 1);
+            uiPanel6.MinimumSize = new Size(0, 360);
             uiPanel6.Name = "uiPanel6";
             uiPanel6.Padding = new Padding(15);
             uiPanel6.Radius = 15;
-            uiPanel6.Size = new Size(252, 346);
+            uiPanel6.Size = new Size(252, 425);
             uiPanel6.TabIndex = 1;
             uiPanel6.Text = null;
             uiPanel6.TextAlignment = ContentAlignment.MiddleCenter;
@@ -373,11 +373,13 @@ namespace GamesClub
             // lblGameType
             // 
             lblGameType.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblGameType.BackColor = Color.Transparent;
             lblGameType.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblGameType.ForeColor = Color.FromArgb(230, 237, 243);
             lblGameType.Location = new Point(15, 295);
             lblGameType.Name = "lblGameType";
             lblGameType.Size = new Size(222, 36);
+            lblGameType.Style = Sunny.UI.UIStyle.Custom;
             lblGameType.TabIndex = 2;
             lblGameType.Text = "نوع اللعب";
             lblGameType.TextAlign = ContentAlignment.MiddleCenter;
@@ -385,11 +387,13 @@ namespace GamesClub
             // lblStatus
             // 
             lblStatus.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblStatus.BackColor = Color.Transparent;
             lblStatus.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblStatus.ForeColor = Color.FromArgb(230, 237, 243);
             lblStatus.Location = new Point(15, 255);
             lblStatus.Name = "lblStatus";
             lblStatus.Size = new Size(222, 36);
+            lblStatus.Style = Sunny.UI.UIStyle.Custom;
             lblStatus.TabIndex = 2;
             lblStatus.Text = "الحالة";
             lblStatus.TextAlign = ContentAlignment.MiddleCenter;
@@ -471,12 +475,14 @@ namespace GamesClub
             // 
             // uiLabel8
             // 
+            uiLabel8.BackColor = Color.Transparent;
             uiLabel8.Dock = DockStyle.Top;
             uiLabel8.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             uiLabel8.ForeColor = Color.FromArgb(230, 237, 243);
             uiLabel8.Location = new Point(15, 15);
             uiLabel8.Name = "uiLabel8";
             uiLabel8.Size = new Size(222, 36);
+            uiLabel8.Style = Sunny.UI.UIStyle.Custom;
             uiLabel8.TabIndex = 0;
             uiLabel8.Text = "إجراءات الغرفة";
             uiLabel8.TextAlign = ContentAlignment.MiddleCenter;
@@ -504,6 +510,7 @@ namespace GamesClub
             txtbMessage.FillColor = Color.FromArgb(13, 17, 23);
             txtbMessage.FillDisableColor = Color.FromArgb(31, 41, 55);
             txtbMessage.Font = new Font("Microsoft Sans Serif", 12F);
+            txtbMessage.ForeColor = Color.White;
             txtbMessage.ForeDisableColor = Color.FromArgb(139, 148, 158);
             txtbMessage.Location = new Point(122, 2);
             txtbMessage.Margin = new Padding(2);
@@ -517,9 +524,8 @@ namespace GamesClub
             txtbMessage.Size = new Size(903, 28);
             txtbMessage.Style = Sunny.UI.UIStyle.Custom;
             txtbMessage.TabIndex = 1;
-            txtbMessage.Text = "اكتب رسالتك...";
             txtbMessage.TextAlignment = ContentAlignment.MiddleLeft;
-            txtbMessage.Watermark = "";
+            txtbMessage.Watermark = "اكتب رسالتك...";
             // 
             // btnFullScreen
             // 
