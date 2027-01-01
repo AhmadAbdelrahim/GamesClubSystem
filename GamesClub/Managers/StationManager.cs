@@ -150,6 +150,11 @@ namespace GamesClub
 
         private void AskToCollect(string externalId)
         {
+            if (_lblConnected.InvokeRequired)
+            {
+                _lblConnected.BeginInvoke(new Action(() => AskToCollect(externalId)));
+                return;
+            }
             var user = UserSession.CurrentUser;
             int id = _sessions.GetPendingSessionId(externalId);
             if (user == null || id <= 0) return;

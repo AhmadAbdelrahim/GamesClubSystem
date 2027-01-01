@@ -88,7 +88,7 @@ namespace GamesClub
             _stationManager = new StationManager(_server,
                                                   _roomRepository,
                                                   _sessionManager,
-                                                  lblConnected,
+                                                  this,
                                                   () => _navigator.CurrentControl,
                                                   SendToStation,
                                                   sessionRepo);
@@ -139,7 +139,10 @@ namespace GamesClub
         {
             if (_navigator?.CurrentControl is not ucControlPanel panel) return;
             foreach (var code in new[] { "Table1", "PS1", "Table2", "PS2" })
-                panel.SetPlaying(code, _quick.IsPlaying(code));
+            {
+                bool stationRunning = _roomRepository.Rooms.TryGetValue(code, out var room) && room.IsRunning;
+                panel.SetPlaying(code, _quick.IsPlaying(code) || stationRunning);
+            }
         }
 
         // ══════════════════════════════
@@ -297,7 +300,10 @@ namespace GamesClub
                 BeginInvoke(new Action(() =>
                 {
                     if (!IsDisposed)
+                    {
                         UpdateUIBasedOnRoom(room);
+                        RefreshQuickButtons();
+                    }
                 }));
             }
             else
