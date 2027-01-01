@@ -40,7 +40,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(24, 56);
+            label3.Location = new Point(87, 91);
             label3.Name = "label3";
             label3.Size = new Size(97, 21);
             label3.TabIndex = 4;
@@ -49,7 +49,7 @@
             // 
             // txtbPlayerName
             // 
-            txtbPlayerName.Location = new Point(127, 53);
+            txtbPlayerName.Location = new Point(190, 88);
             txtbPlayerName.Name = "txtbPlayerName";
             txtbPlayerName.RightToLeft = RightToLeft.Yes;
             txtbPlayerName.Size = new Size(189, 29);
@@ -57,7 +57,7 @@
             // 
             // numHourlyRate
             // 
-            numHourlyRate.Location = new Point(127, 108);
+            numHourlyRate.Location = new Point(190, 143);
             numHourlyRate.Name = "numHourlyRate";
             numHourlyRate.RightToLeft = RightToLeft.Yes;
             numHourlyRate.Size = new Size(63, 29);
@@ -68,7 +68,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(24, 112);
+            label4.Location = new Point(87, 147);
             label4.Name = "label4";
             label4.Size = new Size(97, 21);
             label4.TabIndex = 5;
@@ -77,7 +77,7 @@
             // 
             // btnConfirm
             // 
-            btnConfirm.Location = new Point(24, 170);
+            btnConfirm.Location = new Point(87, 205);
             btnConfirm.Name = "btnConfirm";
             btnConfirm.Size = new Size(97, 38);
             btnConfirm.TabIndex = 2;
@@ -87,7 +87,7 @@
             // 
             // btnCancel
             // 
-            btnCancel.Location = new Point(219, 170);
+            btnCancel.Location = new Point(282, 205);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(97, 38);
             btnCancel.TabIndex = 3;
@@ -97,7 +97,7 @@
             // 
             // frmRentDialog
             // 
-            ClientSize = new Size(340, 261);
+            ClientSize = new Size(467, 330);
             Controls.Add(btnCancel);
             Controls.Add(btnConfirm);
             Controls.Add(numHourlyRate);
@@ -105,9 +105,13 @@
             Controls.Add(label4);
             Controls.Add(label3);
             Font = new Font("Segoe UI", 12F);
+            FormBorderStyle = FormBorderStyle.FixedToolWindow;
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "frmRentDialog";
             RightToLeft = RightToLeft.Yes;
             RightToLeftLayout = true;
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "بداية اللعب";
             ((System.ComponentModel.ISupportInitialize)numHourlyRate).EndInit();
             ResumeLayout(false);

@@ -72,6 +72,7 @@ namespace GamesClub
             // 
             // pnlGame
             // 
+            pnlGame.BackColor = Color.FromArgb(13, 17, 23);
             pnlGame.Dock = DockStyle.Fill;
             pnlGame.Location = new Point(0, 40);
             pnlGame.Name = "pnlGame";

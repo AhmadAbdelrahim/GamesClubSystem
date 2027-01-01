@@ -45,9 +45,17 @@ namespace GamesClub
         // ══════════════════════════════
         private void SetupForm()
         {
-            this.Text = $"نادي الألعاب — {_stationId}";
+            string stationName = _stationId switch
+            {
+                "Table1" => "ترابيزة 1",
+                "Table2" => "ترابيزة 2",
+                "PS1" => "جهاز 1",
+                "PS2" => "جهاز 2",
+                _ => _stationId
+            };
+            this.Text = $"نادي الألعاب — {stationName}";
             this.WindowState = FormWindowState.Maximized;
-            lblStationInfo.Text = $"{_stationId} | {_gameType}";
+            lblStationInfo.Text = $"{_gameType} — {stationName}";
             lblNetworkStatus.Text = "🔴 جاري الاتصال...";
         }
 
@@ -65,7 +73,12 @@ namespace GamesClub
 
             // ✅ اشترك في حدث نهاية الجلسة
             ctrl.OnSessionComplete += OnSessionComplete;
-            ctrl.Dock = DockStyle.Fill;
+            ctrl.Dock = DockStyle.None;
+            ctrl.Anchor = AnchorStyles.None;
+            
+            ctrl.Location = new Point(
+                (pnlGame.Width - ctrl.Width) / 2,
+                (pnlGame.Height - ctrl.Height) / 2);
 
             pnlGame.Controls.Clear();
             pnlGame.Controls.Add(ctrl);

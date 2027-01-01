@@ -24,7 +24,7 @@ namespace GamesClub
     // ════════════════════════════════════════════════════════
 
     [ToolboxItem(true)]
-    //[DesignerCategory("UserControl")]
+    [DesignerCategory("UserControl")]
     public partial class uc8Pool : ucBaseDesign
     {
         // ══════════════════════════════════════
@@ -37,7 +37,6 @@ namespace GamesClub
             if (!DesignMode)  // يتجنب التنفيذ أثناء التصميم
             {
                 pictureBox2.Image = Resources.pngwing_com__6_;
-                btnStartStop.Image = Resources.start_B_32;
             }
         }
 
@@ -48,7 +47,7 @@ namespace GamesClub
         public override string TableTitle
         {
             get => _tableTitle;
-            set {_tableTitle = value; lblStationName.Text = value; Invalidate();}
+            set { _tableTitle = value; lblStationName.Text = value; Invalidate(); }
         }
 
         public override string TablePlayer
@@ -60,10 +59,13 @@ namespace GamesClub
         // تنفيذ StopTimer وStartTimer
         protected override void StopTimer() => timer1.Stop();
         protected override void StartTimer() => timer1.Start();
-               
+
         // ══════════════════════════════════════
         // #region Button Events
         // ══════════════════════════════════════
+
+
+
         private void btnStartStop_Click(object sender, EventArgs e)
         {
             if (!_isRunning)
@@ -79,7 +81,6 @@ namespace GamesClub
                 }
                 _isRunning = true;
                 btnStartStop.BackColor = Color.FromArgb(0, 74, 28);
-                btnStartStop.Image = Resources.stop1_32;
                 btnStartStop.ForeColor = Color.White;
                 btnStartStop.Text = "إيقاف";
                 timer1.Start();
@@ -108,6 +109,13 @@ namespace GamesClub
             }
             UpdateStationColor();
         }
+
+
+
+
+
+
+
         protected override void ResetStation()
         {
             _seconds = 0;
@@ -115,12 +123,11 @@ namespace GamesClub
             lblTime.Text = "00:00:00";
             btnStartStop.BackColor = SystemColors.ControlDark;
             btnStartStop.ForeColor = Color.FromArgb(0, 74, 28);
-            btnStartStop.Image = Resources.start_B_32;
             btnStartStop.Text = "تشغيل";
             UpdateStationColor();
         }
         protected override void UpdateStationColor()
-        {          
+        {
             // طريقة اولى
             //if (_isRunning)
             //{
@@ -182,7 +189,7 @@ namespace GamesClub
         {
             string icon = GetGameIcon();
 
-            var result = MessageBox.Show("Would you like to print a receipt?","Print Receipt", MessageBoxButtons.YesNo,MessageBoxIcon.Question);
+            var result = MessageBox.Show("Would you like to print a receipt?", "Print Receipt", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             if (result != DialogResult.Yes) return;
 
@@ -203,5 +210,7 @@ namespace GamesClub
             };
             printer.PrintWithPreview();
         }
+
+        
     }
 }
