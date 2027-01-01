@@ -121,12 +121,16 @@ namespace GamesClub_DataAL.Repositories
                 var dt = new DataTable();
                 using var conn = OpenConnection();
                 const string sql = @"
-                    SELECT s.Id, s.PlayerName, s.SessionStartTime, s.SessionEndTime,
-                           s.DurationSeconds, s.HourlyRate, s.TotalFees, s.DiscountAmount,
-                           s.NetAmount, s.PaymentStatus, t.TableName, gt.Name AS GameType
+                    SELECT s.Id AS 'رقم الجلسة', s.PlayerName AS 'اللاعب',
+                           s.SessionStartTime AS 'البداية', s.SessionEndTime AS 'النهاية',
+                           s.DurationSeconds AS 'المدة بالثواني', s.HourlyRate AS 'سعر الساعة',
+                           s.TotalFees AS 'الإجمالي', s.DiscountAmount AS 'الخصم',
+                           s.NetAmount AS 'الصافي', s.PaymentStatus AS 'حالة الدفع',
+                           COALESCE(t.TableName, '') AS 'الطاولة',
+                           COALESCE(gt.Name, 'غير مصنف') AS 'اللعبة'
                     FROM Sessions s
-                    INNER JOIN GameTables t ON s.GameTableId = t.Id
-                    INNER JOIN GameTypes gt ON t.GameTypeId = gt.Id
+                    LEFT JOIN GameTables t ON s.GameTableId = t.Id
+                    LEFT JOIN GameTypes gt ON t.GameTypeId = gt.Id
                     WHERE DATE(s.SessionStartTime) BETWEEN DATE(@from) AND DATE(@to)
                     ORDER BY s.SessionStartTime DESC";
 
@@ -215,16 +219,16 @@ namespace GamesClub_DataAL.Repositories
             {
                 using var conn = OpenConnection();
                 const string sql = @"
-                    SELECT gt.Name AS 'Game',
-                           COUNT(s.Id) AS 'Sessions',
-                           ROUND(SUM(s.NetAmount), 2) AS 'Revenue (EGP)',
-                           ROUND(AVG(s.NetAmount), 2) AS 'Avg/Session'
-                    FROM Sessions s
-                    INNER JOIN GameTables t ON s.GameTableId = t.Id
-                    INNER JOIN GameTypes gt ON t.GameTypeId = gt.Id
-                    WHERE s.IsCancelled = 0 AND s.PaymentStatus = 'Paid'
-                    GROUP BY gt.Name
-                    ORDER BY SUM(s.NetAmount) DESC";
+                                    SELECT COALESCE(gt.Name, 'غير مصنف') AS 'اللعبة',
+                                           COUNT(s.Id) AS 'الجلسات',
+                                           ROUND(SUM(s.NetAmount), 2) AS 'الإيراد',
+                                           ROUND(AVG(s.NetAmount), 2) AS 'متوسط الجلسة'
+                                    FROM Sessions s
+                                    LEFT JOIN GameTables t ON s.GameTableId = t.Id
+                                    LEFT JOIN GameTypes gt ON t.GameTypeId = gt.Id
+                                    WHERE s.IsCancelled = 0 AND s.PaymentStatus = 'Paid'
+                                    GROUP BY COALESCE(gt.Name, 'غير مصنف')
+                                    ORDER BY SUM(s.NetAmount) DESC";
 
                 var dt = new DataTable();
                 using var adapter = new SQLiteDataAdapter(new SQLiteCommand(sql, conn));
@@ -248,9 +252,9 @@ namespace GamesClub_DataAL.Repositories
             {
                 using var conn = OpenConnection();
                 const string sql = @"
-                                    SELECT DATE(SessionStartTime) AS 'Date',
-                                           COUNT(*) AS 'Sessions',
-                                           ROUND(SUM(NetAmount), 2) AS 'Revenue (EGP)'
+                                    SELECT DATE(SessionStartTime) AS 'التاريخ',
+                                           COUNT(*) AS 'الجلسات',
+                                           ROUND(SUM(NetAmount), 2) AS 'الإيراد'
                                     FROM Sessions
                                     WHERE SessionStartTime >= DATE('now', @offset, 'localtime')
                                       AND IsCancelled = 0
@@ -280,14 +284,14 @@ namespace GamesClub_DataAL.Repositories
             {
                 using var conn = OpenConnection();
                 const string sql = @"
-                    SELECT strftime('%Y-%m', SessionStartTime) AS 'Month',
-                           COUNT(*) AS 'Sessions',
-                           ROUND(SUM(NetAmount), 2) AS 'Revenue (EGP)',
-                           ROUND(AVG(NetAmount), 2) AS 'Avg/Session'
+                    SELECT strftime('%Y-%m', SessionStartTime) AS 'الشهر',
+                           COUNT(*) AS 'الجلسات',
+                           ROUND(SUM(NetAmount), 2) AS 'الإيراد',
+                           ROUND(AVG(NetAmount), 2) AS 'متوسط الجلسة'
                     FROM Sessions
                     WHERE IsCancelled = 0 AND PaymentStatus = 'Paid'
                     GROUP BY strftime('%Y-%m', SessionStartTime)
-                    ORDER BY Month DESC";
+                    ORDER BY strftime('%Y-%m', SessionStartTime) DESC";
                 var dt = new DataTable();
                 using var adapter = new SQLiteDataAdapter(new SQLiteCommand(sql, conn));
                 adapter.Fill(dt);
@@ -309,12 +313,12 @@ namespace GamesClub_DataAL.Repositories
             {
                 using var conn = OpenConnection();
                 const string sql = @"
-                    SELECT t.TableName AS 'Table',
-                           COUNT(s.Id) AS 'Sessions',
-                           ROUND(SUM(s.NetAmount), 2) AS 'Total Revenue',
-                           ROUND(AVG(s.NetAmount), 2) AS 'Avg/Session',
-                           ROUND(AVG(s.DurationSeconds) / 60.0, 1) AS 'Avg Minutes',
-                           MAX(s.PlayerName) AS 'Last Player'
+                    SELECT t.TableName AS 'الطاولة',
+                           COUNT(s.Id) AS 'الجلسات',
+                           ROUND(SUM(s.NetAmount), 2) AS 'الإيراد',
+                           ROUND(AVG(s.NetAmount), 2) AS 'متوسط الجلسة',
+                           ROUND(AVG(s.DurationSeconds) / 60.0, 1) AS 'متوسط الدقائق',
+                           MAX(s.PlayerName) AS 'آخر لاعب'
                     FROM Sessions s
                     INNER JOIN GameTables t ON s.GameTableId = t.Id
                     WHERE s.IsCancelled = 0 AND s.PaymentStatus = 'Paid'
@@ -534,12 +538,16 @@ namespace GamesClub_DataAL.Repositories
                 var dt = new DataTable();
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-                    SELECT s.Id, s.PlayerName, s.SessionStartTime, s.SessionEndTime,
-                           s.DurationSeconds, s.HourlyRate, s.TotalFees, s.DiscountAmount,
-                           s.NetAmount, s.PaymentStatus, t.TableName, gt.Name AS GameType
+                    SELECT s.Id AS 'رقم الجلسة', s.PlayerName AS 'اللاعب',
+                           s.SessionStartTime AS 'البداية', s.SessionEndTime AS 'النهاية',
+                           s.DurationSeconds AS 'المدة بالثواني', s.HourlyRate AS 'سعر الساعة',
+                           s.TotalFees AS 'الإجمالي', s.DiscountAmount AS 'الخصم',
+                           s.NetAmount AS 'الصافي', s.PaymentStatus AS 'حالة الدفع',
+                           COALESCE(t.TableName, '') AS 'الطاولة',
+                           COALESCE(gt.Name, 'غير مصنف') AS 'اللعبة'
                     FROM Sessions s
-                    INNER JOIN GameTables t ON s.GameTableId = t.Id
-                    INNER JOIN GameTypes gt ON t.GameTypeId = gt.Id
+                    LEFT JOIN GameTables t ON s.GameTableId = t.Id
+                    LEFT JOIN GameTypes gt ON t.GameTypeId = gt.Id
                     WHERE DATE(s.SessionStartTime) BETWEEN DATE(@from) AND DATE(@to)
                     ORDER BY s.SessionStartTime DESC";
 
@@ -639,16 +647,16 @@ namespace GamesClub_DataAL.Repositories
             {
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-                    SELECT gt.Name AS 'Game',
-                           COUNT(s.Id) AS 'Sessions',
-                           ROUND(SUM(s.NetAmount), 2) AS 'Revenue (EGP)',
-                           ROUND(AVG(s.NetAmount), 2) AS 'Avg/Session'
-                    FROM Sessions s
-                    INNER JOIN GameTables t ON s.GameTableId = t.Id
-                    INNER JOIN GameTypes gt ON t.GameTypeId = gt.Id
-                    WHERE s.IsCancelled = 0 AND s.PaymentStatus = 'Paid'
-                    GROUP BY gt.Name
-                    ORDER BY SUM(s.NetAmount) DESC";
+                                    SELECT COALESCE(gt.Name, 'غير مصنف') AS 'اللعبة',
+                                           COUNT(s.Id) AS 'الجلسات',
+                                           ROUND(SUM(s.NetAmount), 2) AS 'الإيراد',
+                                           ROUND(AVG(s.NetAmount), 2) AS 'متوسط الجلسة'
+                                    FROM Sessions s
+                                    LEFT JOIN GameTables t ON s.GameTableId = t.Id
+                                    LEFT JOIN GameTypes gt ON t.GameTypeId = gt.Id
+                                    WHERE s.IsCancelled = 0 AND s.PaymentStatus = 'Paid'
+                                    GROUP BY COALESCE(gt.Name, 'غير مصنف')
+                                    ORDER BY SUM(s.NetAmount) DESC";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 var dt = new DataTable();
@@ -673,9 +681,9 @@ namespace GamesClub_DataAL.Repositories
             {
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-                                    SELECT DATE(SessionStartTime) AS 'Date',
-                                           COUNT(*) AS 'Sessions',
-                                           ROUND(SUM(NetAmount), 2) AS 'Revenue (EGP)'
+                                    SELECT DATE(SessionStartTime) AS 'التاريخ',
+                                           COUNT(*) AS 'الجلسات',
+                                           ROUND(SUM(NetAmount), 2) AS 'الإيراد'
                                     FROM Sessions
                                     WHERE SessionStartTime >= DATE('now', @offset, 'localtime')
                                       AND IsCancelled = 0
@@ -706,14 +714,14 @@ namespace GamesClub_DataAL.Repositories
             {
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-                    SELECT strftime('%Y-%m', SessionStartTime) AS 'Month',
-                           COUNT(*) AS 'Sessions',
-                           ROUND(SUM(NetAmount), 2) AS 'Revenue (EGP)',
-                           ROUND(AVG(NetAmount), 2) AS 'Avg/Session'
+                    SELECT strftime('%Y-%m', SessionStartTime) AS 'الشهر',
+                           COUNT(*) AS 'الجلسات',
+                           ROUND(SUM(NetAmount), 2) AS 'الإيراد',
+                           ROUND(AVG(NetAmount), 2) AS 'متوسط الجلسة'
                     FROM Sessions
                     WHERE IsCancelled = 0 AND PaymentStatus = 'Paid'
                     GROUP BY strftime('%Y-%m', SessionStartTime)
-                    ORDER BY Month DESC";
+                    ORDER BY strftime('%Y-%m', SessionStartTime) DESC";
                 using var cmd = new SQLiteCommand(sql, conn);
                 var dt = new DataTable();
                 using var reader = await cmd.ExecuteReaderAsync(ct);
@@ -735,12 +743,12 @@ namespace GamesClub_DataAL.Repositories
             {
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-                    SELECT t.TableName AS 'Table',
-                           COUNT(s.Id) AS 'Sessions',
-                           ROUND(SUM(s.NetAmount), 2) AS 'Total Revenue',
-                           ROUND(AVG(s.NetAmount), 2) AS 'Avg/Session',
-                           ROUND(AVG(s.DurationSeconds) / 60.0, 1) AS 'Avg Minutes',
-                           MAX(s.PlayerName) AS 'Last Player'
+                    SELECT t.TableName AS 'الطاولة',
+                           COUNT(s.Id) AS 'الجلسات',
+                           ROUND(SUM(s.NetAmount), 2) AS 'الإيراد',
+                           ROUND(AVG(s.NetAmount), 2) AS 'متوسط الجلسة',
+                           ROUND(AVG(s.DurationSeconds) / 60.0, 1) AS 'متوسط الدقائق',
+                           MAX(s.PlayerName) AS 'آخر لاعب'
                     FROM Sessions s
                     INNER JOIN GameTables t ON s.GameTableId = t.Id
                     WHERE s.IsCancelled = 0 AND s.PaymentStatus = 'Paid'

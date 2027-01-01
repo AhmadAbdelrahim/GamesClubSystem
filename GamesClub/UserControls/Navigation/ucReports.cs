@@ -32,10 +32,17 @@ namespace GamesClub
             IReportRepository reportRepo = new Reports_DA();
             _reportsBL = new Reports_BL(reportRepo);
 
+            btnFilter.Click += btnFilter_Click;
+
+            //foreach (var grid in new[] { dgvSessions, dgvByGame, dgvDaily })
+            //    grid.DataBindingComplete += (_, _) =>
+            //    {
+            //        foreach (DataGridViewColumn col in grid.Columns)
+            //            col.MinimumWidth = 110;
+            //    };
+           
             LoadTodaySummary();
         }
-
-        public event Action<string> OnExportRequested;
 
         private async void LoadTodaySummary()
         {
@@ -44,11 +51,26 @@ namespace GamesClub
                 lblTodayRevenue.Text = $"{await _reportsBL.GetTodayRevenueAsync():F2} EGP";
                 lblTotalRevenue.Text = $"{await _reportsBL.GetTotalRevenueAsync():F2} EGP";
                 lblSessionsCount.Text = $"{await _sessionsBL.GetSessionsCountAsync()}";
+                lblAvgSession.Text = $"{_reportsBL.GetAverageSessionDuration() / 60} دقيقة";
 
                 dtpFrom.Value = DateTime.Today.AddDays(-30);
                 dtpTo.Value = DateTime.Today;
 
                 dgvSessions.DataSource = await _sessionsBL.GetRecentSessionsAsync(50);
+                var headers = new Dictionary<string, string>
+                {
+                    ["Id"] = "رقم الجلسة",
+                    ["GameTableId"] = "رقم الطاولة",
+                    ["PlayerName"] = "اللاعب",
+                    ["SessionStartTime"] = "البداية",
+                    ["SessionEndTime"] = "النهاية",
+                    ["DurationSeconds"] = "المدة بالثواني",
+                    ["TotalFees"] = "الإجمالي",
+                    ["NetAmount"] = "الصافي",
+                    ["PaymentStatus"] = "حالة الدفع"
+                };
+                foreach (DataGridViewColumn col in dgvSessions.Columns)
+                    if (headers.TryGetValue(col.Name, out var text)) col.HeaderText = text;
                 dgvByGame.DataSource = await _reportsBL.GetRevenueByGameTypeAsync();
                 dgvDaily.DataSource = await _reportsBL.GetDailyRevenueAsync(30);
             }
@@ -65,14 +87,25 @@ namespace GamesClub
             ExcelSaver.Save(await _sessionsBL.GetRecentSessionsAsync(10000), "Sessions");
         }
 
-        private void uiTableLayoutPanel3_Paint(object sender, PaintEventArgs e)
+        private async void btnFilter_Click(object? sender, EventArgs e)
         {
-
+            try
+            {
+                var from = dtpFrom.Value.Date;
+                var to = dtpTo.Value.Date.AddDays(1).AddSeconds(-1);
+                var table = await _reportsBL.GetSessionsByDateRangeAsync(from, to);
+                dgvSessions.DataSource = table;
+                decimal total = 0;
+                foreach (System.Data.DataRow row in table.Rows)
+                    if (row["الصافي"] != DBNull.Value)
+                        total += Convert.ToDecimal(row["الصافي"]);
+                lblFooter.Text = $"إجمالي النطاق: {total:F2} EGP — {table.Rows.Count} جلسة";
+            }
+            catch (Exception ex)
+            {
+                Logger.Log(ex, "btnFilter_Click");
+                MessageBox.Show("تعذر تطبيق الفلتر. حاول مرة أخرى.");
+            }
         }
-
-        private void pnlRegularCount_Click(object sender, EventArgs e)
-        {
-
-        }       
     }
 }

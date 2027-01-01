@@ -111,7 +111,7 @@ namespace GamesClub
             btnFilter.FillColor = Color.FromArgb(12, 45, 107);
             btnFilter.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnFilter.ForeColor = Color.FromArgb(88, 166, 255);
-            btnFilter.Location = new Point(508, 7);
+            btnFilter.Location = new Point(503, 7);
             btnFilter.MinimumSize = new Size(1, 1);
             btnFilter.Name = "btnFilter";
             btnFilter.Radius = 20;
@@ -127,11 +127,11 @@ namespace GamesClub
             btnExcel.FillColor = Color.FromArgb(15, 45, 27);
             btnExcel.Font = new Font("Segoe UI", 11F);
             btnExcel.ForeColor = Color.FromArgb(63, 185, 80);
-            btnExcel.Location = new Point(167, 7);
+            btnExcel.Location = new Point(129, 7);
             btnExcel.MinimumSize = new Size(1, 1);
             btnExcel.Name = "btnExcel";
             btnExcel.Radius = 20;
-            btnExcel.Size = new Size(124, 33);
+            btnExcel.Size = new Size(144, 33);
             btnExcel.TabIndex = 14;
             btnExcel.Text = "Excel تصدير 📊";
             btnExcel.TipsFont = new Font("Microsoft Sans Serif", 9F);
@@ -146,7 +146,7 @@ namespace GamesClub
             btnPrint.MinimumSize = new Size(1, 1);
             btnPrint.Name = "btnPrint";
             btnPrint.Radius = 20;
-            btnPrint.Size = new Size(112, 33);
+            btnPrint.Size = new Size(108, 33);
             btnPrint.TabIndex = 14;
             btnPrint.Text = "طباعة 🖨️";
             btnPrint.TipsFont = new Font("Microsoft Sans Serif", 9F);
@@ -170,9 +170,9 @@ namespace GamesClub
             uiLabel1.Dock = DockStyle.Fill;
             uiLabel1.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             uiLabel1.ForeColor = Color.White;
-            uiLabel1.Location = new Point(1018, 4);
+            uiLabel1.Location = new Point(1012, 4);
             uiLabel1.Name = "uiLabel1";
-            uiLabel1.Size = new Size(28, 39);
+            uiLabel1.Size = new Size(34, 39);
             uiLabel1.TabIndex = 0;
             uiLabel1.Text = "من";
             uiLabel1.TextAlign = ContentAlignment.TopCenter;
@@ -184,9 +184,9 @@ namespace GamesClub
             uiLabel2.Dock = DockStyle.Fill;
             uiLabel2.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             uiLabel2.ForeColor = Color.White;
-            uiLabel2.Location = new Point(822, 4);
+            uiLabel2.Location = new Point(812, 4);
             uiLabel2.Name = "uiLabel2";
-            uiLabel2.Size = new Size(30, 39);
+            uiLabel2.Size = new Size(34, 39);
             uiLabel2.TabIndex = 0;
             uiLabel2.Text = "إلى";
             // 
@@ -269,7 +269,7 @@ namespace GamesClub
             dtpFrom.Dock = DockStyle.Fill;
             dtpFrom.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dtpFrom.Format = DateTimePickerFormat.Short;
-            dtpFrom.Location = new Point(858, 7);
+            dtpFrom.Location = new Point(852, 7);
             dtpFrom.Name = "dtpFrom";
             dtpFrom.RightToLeft = RightToLeft.Yes;
             dtpFrom.RightToLeftLayout = true;
@@ -357,7 +357,7 @@ namespace GamesClub
             uiDatePicker1.FillColor = Color.FromArgb(22, 26, 33);
             uiDatePicker1.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             uiDatePicker1.ForeColor = Color.White;
-            uiDatePicker1.Location = new Point(351, 9);
+            uiDatePicker1.Location = new Point(346, 9);
             uiDatePicker1.Margin = new Padding(4, 5, 4, 5);
             uiDatePicker1.MaxLength = 10;
             uiDatePicker1.MinimumSize = new Size(63, 0);
@@ -399,7 +399,7 @@ namespace GamesClub
             uiLabel11.RightToLeft = RightToLeft.Yes;
             uiLabel11.Size = new Size(205, 16);
             uiLabel11.TabIndex = 0;
-            uiLabel11.Text = "هذا الشهر";
+            uiLabel11.Text = "منذ البداية";
             uiLabel11.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lbl4
@@ -439,7 +439,6 @@ namespace GamesClub
             uiLabel8.RightToLeft = RightToLeft.Yes;
             uiLabel8.Size = new Size(203, 16);
             uiLabel8.TabIndex = 0;
-            uiLabel8.Text = "متوسط 50 دقيقة";
             uiLabel8.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lbl3
@@ -453,7 +452,7 @@ namespace GamesClub
             lbl3.Name = "lbl3";
             lbl3.Size = new Size(203, 24);
             lbl3.TabIndex = 0;
-            lbl3.Text = "جلسات اليوم";
+            lbl3.Text = "إجمالي الجلسات";
             // 
             // lblSessionsCount
             // 
@@ -564,7 +563,6 @@ namespace GamesClub
             uiLabel3.RightToLeft = RightToLeft.Yes;
             uiLabel3.Size = new Size(203, 16);
             uiLabel3.TabIndex = 0;
-            uiLabel3.Text = "+12% عن أمس";
             uiLabel3.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lbl1
@@ -621,17 +619,18 @@ namespace GamesClub
             // uiTableLayoutPanel2
             // 
             uiTableLayoutPanel2.ColumnCount = 7;
-            uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 249F));
+            uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 15F));
-            uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 249F));
+            uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 15F));
-            uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 249F));
+            uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 15F));
-            uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 249F));
+            uiTableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             uiTableLayoutPanel2.Controls.Add(pnlTotalCount, 0, 0);
             uiTableLayoutPanel2.Controls.Add(uiPanel3, 2, 0);
             uiTableLayoutPanel2.Controls.Add(uiPanel4, 4, 0);
             uiTableLayoutPanel2.Controls.Add(uiPanel5, 6, 0);
+            uiTableLayoutPanel2.Dock = DockStyle.Fill;
             uiTableLayoutPanel2.Location = new Point(23, 23);
             uiTableLayoutPanel2.Name = "uiTableLayoutPanel2";
             uiTableLayoutPanel2.RowCount = 1;
@@ -763,15 +762,15 @@ namespace GamesClub
             // uiTableLayoutPanel3
             // 
             uiTableLayoutPanel3.ColumnCount = 10;
-            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 4.588271F));
-            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 21.3682346F));
-            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 4.85045767F));
-            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 21.23714F));
-            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 2.49077559F));
+            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 40F));
+            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 160F));
+            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 40F));
+            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 160F));
+            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 12F));
             uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 137F));
-            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 28.2085552F));
-            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 17.3796787F));
-            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 46F));
+            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150F));
+            uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 12F));
             uiTableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 114F));
             uiTableLayoutPanel3.Controls.Add(uiDatePicker1, 6, 0);
             uiTableLayoutPanel3.Controls.Add(uiLabel1, 0, 0);
@@ -793,18 +792,17 @@ namespace GamesClub
             uiTableLayoutPanel3.Style = Sunny.UI.UIStyle.Custom;
             uiTableLayoutPanel3.TabIndex = 1;
             uiTableLayoutPanel3.TagString = null;
-            uiTableLayoutPanel3.Paint += uiTableLayoutPanel3_Paint;
             // 
             // dtpTo
             // 
             dtpTo.Dock = DockStyle.Fill;
             dtpTo.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dtpTo.Format = DateTimePickerFormat.Short;
-            dtpTo.Location = new Point(663, 7);
+            dtpTo.Location = new Point(652, 7);
             dtpTo.Name = "dtpTo";
             dtpTo.RightToLeft = RightToLeft.Yes;
             dtpTo.RightToLeftLayout = true;
-            dtpTo.Size = new Size(153, 29);
+            dtpTo.Size = new Size(154, 29);
             dtpTo.TabIndex = 1;
             // 
             // uiTableLayoutPanel4
