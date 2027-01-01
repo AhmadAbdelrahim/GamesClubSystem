@@ -39,15 +39,17 @@ namespace GamesClub
             label4 = new Label();
             btnReset = new Sunny.UI.UIButton();
             btnCancel = new Sunny.UI.UIButton();
+            chkShow = new CheckBox();
             SuspendLayout();
             // 
             // txtbRecoveryCode
             // 
             txtbRecoveryCode.Location = new Point(172, 34);
             txtbRecoveryCode.Name = "txtbRecoveryCode";
-            txtbRecoveryCode.RightToLeft = RightToLeft.Yes;
+            txtbRecoveryCode.RightToLeft = RightToLeft.No;
             txtbRecoveryCode.Size = new Size(317, 29);
             txtbRecoveryCode.TabIndex = 0;
+            txtbRecoveryCode.UseSystemPasswordChar = true;
             // 
             // txtbUsername
             // 
@@ -64,6 +66,7 @@ namespace GamesClub
             txtbNewPassword.RightToLeft = RightToLeft.Yes;
             txtbNewPassword.Size = new Size(317, 29);
             txtbNewPassword.TabIndex = 2;
+            txtbNewPassword.UseSystemPasswordChar = true;
             // 
             // txtbConfirm
             // 
@@ -72,6 +75,7 @@ namespace GamesClub
             txtbConfirm.RightToLeft = RightToLeft.Yes;
             txtbConfirm.Size = new Size(317, 29);
             txtbConfirm.TabIndex = 3;
+            txtbConfirm.UseSystemPasswordChar = true;
             // 
             // label1
             // 
@@ -118,7 +122,7 @@ namespace GamesClub
             // btnReset
             // 
             btnReset.Font = new Font("Microsoft Sans Serif", 12F);
-            btnReset.Location = new Point(172, 205);
+            btnReset.Location = new Point(172, 225);
             btnReset.MinimumSize = new Size(1, 1);
             btnReset.Name = "btnReset";
             btnReset.Size = new Size(100, 35);
@@ -130,7 +134,7 @@ namespace GamesClub
             // btnCancel
             // 
             btnCancel.Font = new Font("Microsoft Sans Serif", 12F);
-            btnCancel.Location = new Point(389, 205);
+            btnCancel.Location = new Point(389, 225);
             btnCancel.MinimumSize = new Size(1, 1);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(100, 35);
@@ -139,12 +143,25 @@ namespace GamesClub
             btnCancel.TipsFont = new Font("Microsoft Sans Serif", 9F);
             btnCancel.Click += btnCancel_Click;
             // 
+            // chkShow
+            // 
+            chkShow.AutoSize = true;
+            chkShow.Location = new Point(422, 182);
+            chkShow.Name = "chkShow";
+            chkShow.RightToLeft = RightToLeft.No;
+            chkShow.Size = new Size(65, 25);
+            chkShow.TabIndex = 6;
+            chkShow.Text = "إظهار";
+            chkShow.UseVisualStyleBackColor = true;
+            chkShow.CheckedChanged += chkShow_CheckedChanged;
+            // 
             // frmResetPassword
             // 
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnCancel;
-            ClientSize = new Size(533, 274);
+            ClientSize = new Size(533, 294);
+            Controls.Add(chkShow);
             Controls.Add(btnCancel);
             Controls.Add(btnReset);
             Controls.Add(label4);
@@ -180,5 +197,6 @@ namespace GamesClub
         private Label label4;
         private Sunny.UI.UIButton btnReset;
         private Sunny.UI.UIButton btnCancel;
+        private CheckBox chkShow;
     }
 }

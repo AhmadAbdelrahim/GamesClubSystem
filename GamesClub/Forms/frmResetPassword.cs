@@ -18,7 +18,7 @@ namespace GamesClub
 
         public frmResetPassword()
         {
-            InitializeComponent();
+            InitializeComponent();          
 
             IUsersRepository _userRepo = new USERS_DA();
             _usersBL = new USERS_BL(_userRepo);
@@ -34,7 +34,7 @@ namespace GamesClub
             // ✅ تحقق من الكود السري أولاً
             if (!RecoveryCodeStore.Verify(code))
             {
-                MessageBox.Show("Invalid recovery code.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("كود الاستعادة غير صحيح.", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 txtbRecoveryCode.Clear();
                 txtbRecoveryCode.Focus();
                 return;
@@ -42,19 +42,19 @@ namespace GamesClub
 
             if (string.IsNullOrWhiteSpace(username))
             {
-                MessageBox.Show("Enter username.", "Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("اكتب اسم المستخدم.", "مطلوب", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (newPass.Length < 8)
             {
-                MessageBox.Show("Password must be 8+ characters.", "Weak Password", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("كلمة السر لازم تكون 8 حروف على الأقل.", "كلمة سر ضعيفة", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (newPass != confirm)
             {
-                MessageBox.Show("Passwords don't match.", "Mismatch", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("كلمتا السر غير متطابقتين.", "عدم تطابق", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -63,19 +63,26 @@ namespace GamesClub
             if (done)
             {
                 MessageBox.Show(
-                                $"Password for '{username}' has been reset.\n" +
-                                "Please log in with your new password.",
-                                "Success", MessageBoxButtons.OK,
+                                $"تم تغيير كلمة سر '{username}'.\n" +
+                                "سجل الدخول بكلمة السر الجديدة.",
+                                "تم", MessageBoxButtons.OK,
                                 MessageBoxIcon.Information);
                 DialogResult = DialogResult.OK;
                 Close();
             }
             else
             {
-                MessageBox.Show($"Username '{username}' not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"اسم المستخدم '{username}' غير موجود.", "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void btnCancel_Click(object sender, EventArgs e) => Close();
+
+        private void chkShow_CheckedChanged(object sender, EventArgs e)
+        {
+            txtbRecoveryCode.UseSystemPasswordChar = !chkShow.Checked;
+            txtbNewPassword.UseSystemPasswordChar = !chkShow.Checked;
+            txtbConfirm.UseSystemPasswordChar = !chkShow.Checked;
+        }
     }
 }
