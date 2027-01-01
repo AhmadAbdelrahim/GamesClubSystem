@@ -29,30 +29,20 @@ namespace GamesClub
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle16 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle26 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle27 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle28 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle17 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle18 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle19 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle20 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle21 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle22 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle23 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle24 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle25 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
             dgvMembers = new Sunny.UI.UIDataGridView();
-            colIndex = new DataGridViewTextBoxColumn();
-            colMember = new DataGridViewTextBoxColumn();
-            colPhone = new DataGridViewTextBoxColumn();
-            colSessions = new DataGridViewTextBoxColumn();
-            colSpent = new DataGridViewTextBoxColumn();
-            colGame = new DataGridViewTextBoxColumn();
-            colLastSession = new DataGridViewTextBoxColumn();
-            colStatus = new DataGridViewTextBoxColumn();
-            colActions = new DataGridViewTextBoxColumn();
             lblFooter = new Sunny.UI.UILabel();
             txtbSearch = new Sunny.UI.UITextBox();
             pnlTotalCount = new Sunny.UI.UIPanel();
@@ -105,6 +95,16 @@ namespace GamesClub
             btnPage2 = new Sunny.UI.UIButton();
             uiPanel11 = new Sunny.UI.UIPanel();
             uiPanel10 = new Sunny.UI.UIPanel();
+            colIndex = new DataGridViewTextBoxColumn();
+            colMember = new DataGridViewTextBoxColumn();
+            colPhone = new DataGridViewTextBoxColumn();
+            colSessions = new DataGridViewTextBoxColumn();
+            colSpent = new DataGridViewTextBoxColumn();
+            colGame = new DataGridViewTextBoxColumn();
+            colLastSession = new DataGridViewTextBoxColumn();
+            colStatus = new DataGridViewTextBoxColumn();
+            colEdit = new DataGridViewButtonColumn();
+            colDelete = new DataGridViewButtonColumn();
             ((System.ComponentModel.ISupportInitialize)dgvMembers).BeginInit();
             pnlTotalCount.SuspendLayout();
             uiTableLayoutPanel4.SuspendLayout();
@@ -136,33 +136,33 @@ namespace GamesClub
             dgvMembers.AllowUserToAddRows = false;
             dgvMembers.AllowUserToDeleteRows = false;
             dgvMembers.AllowUserToOrderColumns = true;
-            dataGridViewCellStyle15.BackColor = Color.FromArgb(22, 27, 34);
-            dataGridViewCellStyle15.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dgvMembers.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(22, 27, 34);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dgvMembers.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvMembers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvMembers.BackgroundColor = Color.FromArgb(13, 17, 23);
             dgvMembers.BorderStyle = BorderStyle.None;
             dgvMembers.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvMembers.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle16.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle16.BackColor = Color.FromArgb(22, 27, 34);
-            dataGridViewCellStyle16.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle16.ForeColor = Color.White;
-            dataGridViewCellStyle16.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle16.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle16.WrapMode = DataGridViewTriState.True;
-            dgvMembers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(22, 27, 34);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvMembers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvMembers.ColumnHeadersHeight = 42;
             dgvMembers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvMembers.Columns.AddRange(new DataGridViewColumn[] { colIndex, colMember, colPhone, colSessions, colSpent, colGame, colLastSession, colStatus, colActions });
-            dataGridViewCellStyle26.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle26.BackColor = Color.FromArgb(13, 17, 23);
-            dataGridViewCellStyle26.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle26.ForeColor = Color.FromArgb(48, 48, 48);
-            dataGridViewCellStyle26.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle26.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle26.WrapMode = DataGridViewTriState.False;
-            dgvMembers.DefaultCellStyle = dataGridViewCellStyle26;
+            dgvMembers.Columns.AddRange(new DataGridViewColumn[] { colIndex, colMember, colPhone, colSessions, colSpent, colGame, colLastSession, colStatus, colEdit, colDelete });
+            dataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle11.BackColor = Color.FromArgb(13, 17, 23);
+            dataGridViewCellStyle11.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle11.ForeColor = Color.FromArgb(48, 48, 48);
+            dataGridViewCellStyle11.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle11.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle11.WrapMode = DataGridViewTriState.False;
+            dgvMembers.DefaultCellStyle = dataGridViewCellStyle11;
             dgvMembers.Dock = DockStyle.Fill;
             dgvMembers.EnableHeadersVisualStyles = false;
             dgvMembers.Font = new Font("Microsoft Sans Serif", 12F);
@@ -172,137 +172,24 @@ namespace GamesClub
             dgvMembers.Name = "dgvMembers";
             dgvMembers.ReadOnly = true;
             dgvMembers.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle27.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle27.BackColor = Color.FromArgb(235, 243, 255);
-            dataGridViewCellStyle27.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle27.ForeColor = Color.FromArgb(48, 48, 48);
-            dataGridViewCellStyle27.SelectionBackColor = Color.FromArgb(80, 160, 255);
-            dataGridViewCellStyle27.SelectionForeColor = Color.White;
-            dataGridViewCellStyle27.WrapMode = DataGridViewTriState.True;
-            dgvMembers.RowHeadersDefaultCellStyle = dataGridViewCellStyle27;
+            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle12.BackColor = Color.FromArgb(235, 243, 255);
+            dataGridViewCellStyle12.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle12.ForeColor = Color.FromArgb(48, 48, 48);
+            dataGridViewCellStyle12.SelectionBackColor = Color.FromArgb(80, 160, 255);
+            dataGridViewCellStyle12.SelectionForeColor = Color.White;
+            dataGridViewCellStyle12.WrapMode = DataGridViewTriState.True;
+            dgvMembers.RowHeadersDefaultCellStyle = dataGridViewCellStyle12;
             dgvMembers.RowHeadersVisible = false;
-            dataGridViewCellStyle28.BackColor = Color.White;
-            dataGridViewCellStyle28.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dgvMembers.RowsDefaultCellStyle = dataGridViewCellStyle28;
+            dataGridViewCellStyle13.BackColor = Color.White;
+            dataGridViewCellStyle13.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dgvMembers.RowsDefaultCellStyle = dataGridViewCellStyle13;
             dgvMembers.RowTemplate.Height = 48;
             dgvMembers.SelectedIndex = -1;
             dgvMembers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvMembers.Size = new Size(1049, 416);
             dgvMembers.StripeOddColor = Color.FromArgb(22, 27, 34);
             dgvMembers.TabIndex = 0;
-            // 
-            // colIndex
-            // 
-            colIndex.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            colIndex.DataPropertyName = "PlayerId";
-            dataGridViewCellStyle17.ForeColor = Color.FromArgb(72, 79, 88);
-            colIndex.DefaultCellStyle = dataGridViewCellStyle17;
-            colIndex.FillWeight = 0.05036272F;
-            colIndex.HeaderText = "م";
-            colIndex.Name = "colIndex";
-            colIndex.ReadOnly = true;
-            colIndex.Width = 36;
-            // 
-            // colMember
-            // 
-            colMember.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            colMember.DataPropertyName = "PlayerName";
-            dataGridViewCellStyle18.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            colMember.DefaultCellStyle = dataGridViewCellStyle18;
-            colMember.FillWeight = 717.259033F;
-            colMember.HeaderText = "اسم العضو";
-            colMember.Name = "colMember";
-            colMember.ReadOnly = true;
-            colMember.Width = 200;
-            // 
-            // colPhone
-            // 
-            colPhone.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            colPhone.DataPropertyName = "PhoneNumber";
-            dataGridViewCellStyle19.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle19.ForeColor = Color.FromArgb(139, 148, 158);
-            colPhone.DefaultCellStyle = dataGridViewCellStyle19;
-            colPhone.FillWeight = 1.85532081F;
-            colPhone.HeaderText = "الهاتف";
-            colPhone.Name = "colPhone";
-            colPhone.ReadOnly = true;
-            colPhone.Width = 120;
-            // 
-            // colSessions
-            // 
-            colSessions.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            colSessions.DataPropertyName = "TotalSessions";
-            dataGridViewCellStyle20.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            colSessions.DefaultCellStyle = dataGridViewCellStyle20;
-            colSessions.FillWeight = 1.85512161F;
-            colSessions.HeaderText = "الجلسات";
-            colSessions.Name = "colSessions";
-            colSessions.ReadOnly = true;
-            colSessions.Width = 75;
-            // 
-            // colSpent
-            // 
-            colSpent.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            colSpent.DataPropertyName = "TotalSpent";
-            dataGridViewCellStyle21.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle21.ForeColor = Color.FromArgb(63, 185, 80);
-            dataGridViewCellStyle21.Format = "EGP #,##0";
-            dataGridViewCellStyle21.NullValue = null;
-            colSpent.DefaultCellStyle = dataGridViewCellStyle21;
-            colSpent.FillWeight = 4.99446535F;
-            colSpent.HeaderText = "الإنفاق";
-            colSpent.Name = "colSpent";
-            colSpent.ReadOnly = true;
-            // 
-            // colGame
-            // 
-            colGame.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            colGame.DataPropertyName = "PreferredGameType";
-            dataGridViewCellStyle22.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            colGame.DefaultCellStyle = dataGridViewCellStyle22;
-            colGame.FillWeight = 15.2897825F;
-            colGame.HeaderText = "اللعبة المفضلة";
-            colGame.Name = "colGame";
-            colGame.ReadOnly = true;
-            colGame.Width = 120;
-            // 
-            // colLastSession
-            // 
-            colLastSession.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            colLastSession.DataPropertyName = "LastSessionDate";
-            dataGridViewCellStyle23.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle23.ForeColor = Color.FromArgb(72, 79, 88);
-            dataGridViewCellStyle23.Format = "dd/MM/yyyy";
-            dataGridViewCellStyle23.NullValue = null;
-            colLastSession.DefaultCellStyle = dataGridViewCellStyle23;
-            colLastSession.FillWeight = 31.7009468F;
-            colLastSession.HeaderText = "آخر جلسة";
-            colLastSession.Name = "colLastSession";
-            colLastSession.ReadOnly = true;
-            colLastSession.Width = 110;
-            // 
-            // colStatus
-            // 
-            colStatus.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            colStatus.DataPropertyName = "IsActive";
-            dataGridViewCellStyle24.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            colStatus.DefaultCellStyle = dataGridViewCellStyle24;
-            colStatus.FillWeight = 43.06568F;
-            colStatus.HeaderText = "الحالة";
-            colStatus.Name = "colStatus";
-            colStatus.ReadOnly = true;
-            colStatus.Width = 85;
-            // 
-            // colActions
-            // 
-            colActions.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-            dataGridViewCellStyle25.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            colActions.DefaultCellStyle = dataGridViewCellStyle25;
-            colActions.FillWeight = 83.9295349F;
-            colActions.HeaderText = "إجراءات";
-            colActions.Name = "colActions";
-            colActions.ReadOnly = true;
-            colActions.Width = 105;
             // 
             // lblFooter
             // 
@@ -386,7 +273,6 @@ namespace GamesClub
             uiLabel3.Padding = new Padding(2);
             uiLabel3.Size = new Size(237, 40);
             uiLabel3.TabIndex = 0;
-            uiLabel3.Text = "+3 هذا الشهر";
             uiLabel3.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblTotalCount
@@ -674,7 +560,6 @@ namespace GamesClub
             uiLabel2.Padding = new Padding(2);
             uiLabel2.Size = new Size(237, 40);
             uiLabel2.TabIndex = 0;
-            uiLabel2.Text = "73% من الإجمالي";
             uiLabel2.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblActiveCount
@@ -801,7 +686,6 @@ namespace GamesClub
             uiLabel9.Padding = new Padding(2);
             uiLabel9.Size = new Size(237, 40);
             uiLabel9.TabIndex = 0;
-            uiLabel9.Text = "خصم مفعل";
             uiLabel9.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblRegularCount
@@ -928,7 +812,6 @@ namespace GamesClub
             uiLabel14.Padding = new Padding(2);
             uiLabel14.Size = new Size(241, 40);
             uiLabel14.TabIndex = 0;
-            uiLabel14.Text = "أكثر من 30 يوم";
             uiLabel14.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblInactiveCount
@@ -1186,6 +1069,121 @@ namespace GamesClub
             uiPanel10.Text = null;
             uiPanel10.TextAlignment = ContentAlignment.MiddleCenter;
             // 
+            // colIndex
+            // 
+            colIndex.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colIndex.DataPropertyName = "PlayerId";
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(72, 79, 88);
+            colIndex.DefaultCellStyle = dataGridViewCellStyle3;
+            colIndex.FillWeight = 5F;
+            colIndex.HeaderText = "م";
+            colIndex.Name = "colIndex";
+            colIndex.ReadOnly = true;
+            // 
+            // colMember
+            // 
+            colMember.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colMember.DataPropertyName = "PlayerName";
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            colMember.DefaultCellStyle = dataGridViewCellStyle4;
+            colMember.FillWeight = 25F;
+            colMember.HeaderText = "اسم العضو";
+            colMember.Name = "colMember";
+            colMember.ReadOnly = true;
+            // 
+            // colPhone
+            // 
+            colPhone.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colPhone.DataPropertyName = "PhoneNumber";
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle5.ForeColor = Color.FromArgb(139, 148, 158);
+            colPhone.DefaultCellStyle = dataGridViewCellStyle5;
+            colPhone.FillWeight = 15F;
+            colPhone.HeaderText = "الهاتف";
+            colPhone.Name = "colPhone";
+            colPhone.ReadOnly = true;
+            // 
+            // colSessions
+            // 
+            colSessions.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colSessions.DataPropertyName = "TotalSessions";
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            colSessions.DefaultCellStyle = dataGridViewCellStyle6;
+            colSessions.FillWeight = 8F;
+            colSessions.HeaderText = "الجلسات";
+            colSessions.Name = "colSessions";
+            colSessions.ReadOnly = true;
+            // 
+            // colSpent
+            // 
+            colSpent.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colSpent.DataPropertyName = "TotalSpent";
+            dataGridViewCellStyle7.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle7.ForeColor = Color.FromArgb(63, 185, 80);
+            dataGridViewCellStyle7.Format = "EGP #,##0";
+            dataGridViewCellStyle7.NullValue = null;
+            colSpent.DefaultCellStyle = dataGridViewCellStyle7;
+            colSpent.FillWeight = 10F;
+            colSpent.HeaderText = "الإنفاق";
+            colSpent.Name = "colSpent";
+            colSpent.ReadOnly = true;
+            // 
+            // colGame
+            // 
+            colGame.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colGame.DataPropertyName = "PreferredGameType";
+            dataGridViewCellStyle8.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            colGame.DefaultCellStyle = dataGridViewCellStyle8;
+            colGame.FillWeight = 12F;
+            colGame.HeaderText = "اللعبة المفضلة";
+            colGame.Name = "colGame";
+            colGame.ReadOnly = true;
+            // 
+            // colLastSession
+            // 
+            colLastSession.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colLastSession.DataPropertyName = "LastSessionDate";
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle9.ForeColor = Color.FromArgb(72, 79, 88);
+            dataGridViewCellStyle9.Format = "dd/MM/yyyy";
+            dataGridViewCellStyle9.NullValue = null;
+            colLastSession.DefaultCellStyle = dataGridViewCellStyle9;
+            colLastSession.FillWeight = 10F;
+            colLastSession.HeaderText = "آخر جلسة";
+            colLastSession.Name = "colLastSession";
+            colLastSession.ReadOnly = true;
+            // 
+            // colStatus
+            // 
+            colStatus.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colStatus.DataPropertyName = "Status";
+            dataGridViewCellStyle10.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            colStatus.DefaultCellStyle = dataGridViewCellStyle10;
+            colStatus.FillWeight = 8F;
+            colStatus.HeaderText = "الحالة";
+            colStatus.Name = "colStatus";
+            colStatus.ReadOnly = true;
+            // 
+            // colEdit
+            // 
+            colEdit.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colEdit.FillWeight = 7F;
+            colEdit.HeaderText = "إجراءات";
+            colEdit.Name = "colEdit";
+            colEdit.ReadOnly = true;
+            colEdit.Text = "تعديل";
+            colEdit.UseColumnTextForButtonValue = true;
+            // 
+            // colDelete
+            // 
+            colDelete.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colDelete.FillWeight = 7F;
+            colDelete.HeaderText = "";
+            colDelete.Name = "colDelete";
+            colDelete.ReadOnly = true;
+            colDelete.Text = "حذف";
+            colDelete.UseColumnTextForButtonValue = true;
+            // 
             // ucMembers
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -1291,6 +1289,7 @@ namespace GamesClub
         private DataGridViewTextBoxColumn colGame;
         private DataGridViewTextBoxColumn colLastSession;
         private DataGridViewTextBoxColumn colStatus;
-        private DataGridViewTextBoxColumn colActions;
+        private DataGridViewButtonColumn colEdit;
+        private DataGridViewButtonColumn colDelete;
     }
 }

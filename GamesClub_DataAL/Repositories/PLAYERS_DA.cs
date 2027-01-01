@@ -182,13 +182,15 @@ namespace GamesClub_DataAL.Repositories
             {
                 var dt = new DataTable();
                 using var conn = OpenConnection();
-                const string sql = @" SELECT PlayerId, PlayerName, PhoneNumber, Email,
-                                           TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
-                                           PreferredGameTypeId, PreferredTableId, IsActive,
-                                           CreatedAt, LastSessionDate, UpdatedAt, Notes, ProfileImage,
-                                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
-                                    FROM Players
-                                    ORDER BY PlayerName";
+                const string sql = @" SELECT p.PlayerId, p.PlayerName, p.PhoneNumber, p.Email,
+                                   p.TotalSessions, p.TotalSpent, p.IsRegular, p.DiscountPercentage,
+                                   p.PreferredGameTypeId, p.PreferredTableId, p.IsActive,
+                                   p.CreatedAt, p.LastSessionDate, p.UpdatedAt, p.Notes, p.ProfileImage,
+                                   gt.Name AS PreferredGameType,
+                                   CASE p.IsActive WHEN 1 THEN 'نشط' ELSE 'غير نشط' END AS Status
+                            FROM Players p
+                            LEFT JOIN GameTypes gt ON gt.Id = p.PreferredGameTypeId
+                            ORDER BY p.PlayerName";
 
                 using var adapter = new SQLiteDataAdapter(new SQLiteCommand(sql, conn));
                 adapter.Fill(dt);
@@ -276,13 +278,15 @@ namespace GamesClub_DataAL.Repositories
             {
                 var dt = new DataTable();
                 using var conn = await OpenConnectionAsync(ct);
-                const string sql = @" SELECT PlayerId, PlayerName, PhoneNumber, Email,
-                                           TotalSessions, TotalSpent, IsRegular, DiscountPercentage,
-                                           PreferredGameTypeId, PreferredTableId, IsActive,
-                                           CreatedAt, LastSessionDate, UpdatedAt, Notes, ProfileImage,
-                                           CASE IsActive WHEN 1 THEN 'Active' ELSE 'Inactive' END AS Status
-                                    FROM Players
-                                    ORDER BY PlayerName";
+                const string sql = @" SELECT p.PlayerId, p.PlayerName, p.PhoneNumber, p.Email,
+                                   p.TotalSessions, p.TotalSpent, p.IsRegular, p.DiscountPercentage,
+                                   p.PreferredGameTypeId, p.PreferredTableId, p.IsActive,
+                                   p.CreatedAt, p.LastSessionDate, p.UpdatedAt, p.Notes, p.ProfileImage,
+                                   gt.Name AS PreferredGameType,
+                                   CASE p.IsActive WHEN 1 THEN 'نشط' ELSE 'غير نشط' END AS Status
+                            FROM Players p
+                            LEFT JOIN GameTypes gt ON gt.Id = p.PreferredGameTypeId
+                            ORDER BY p.PlayerName";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 using var reader = await cmd.ExecuteReaderAsync(ct);

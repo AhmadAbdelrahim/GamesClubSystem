@@ -41,6 +41,8 @@ namespace GamesClub
             ClientSize = new Size(392, 825);
             FormBorderStyle = FormBorderStyle.None;
             Name = "frmAddMember";
+            RightToLeft = RightToLeft.Yes;
+            RightToLeftLayout = true;
             StartPosition = FormStartPosition.CenterScreen;
             Text = "frmAddMember";
             ResumeLayout(false);

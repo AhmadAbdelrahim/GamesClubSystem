@@ -41,7 +41,7 @@ namespace GamesClub
 
         private void SetupFormProperties()
         {
-            this.Text = "بيانات العضو الجديد";
+            this.Text = _playerBL.Mode == GamesClubShared.Enums.enMode.Update? "تعديل بيانات العضو" : "بيانات العضو الجديد";
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;

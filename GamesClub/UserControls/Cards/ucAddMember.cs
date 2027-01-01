@@ -35,6 +35,7 @@ namespace GamesClub.UserControls.Cards
             // تهيئة الحقول الافتراضية وفق التصميم
             _initializeDefaults();
             _loadDataSources();
+            _loadPlayerValues();
         }
 
         private void _initializeDefaults()
@@ -42,6 +43,24 @@ namespace GamesClub.UserControls.Cards
             dtpJoinDate.MaxDate = DateTime.Today;
             dtpJoinDate.Value = DateTime.Today;
             schActive.Active = true;         // العضو نشط افتراضياً
+        }
+
+        private void _loadPlayerValues()
+        {
+            if (_playerBL.Mode != GamesClubShared.Enums.enMode.Update) return;
+
+            uiLabel5.Text = "تعديل بيانات العضو";
+
+            txtbPlayerName.Text = _playerBL.PlayerName;
+            txtbPhone.Text = _playerBL.PhoneNumber ?? "";
+            txtbEmail.Text = _playerBL.Email ?? "";
+            dtpJoinDate.Value = _playerBL.CreatedAt;
+            cmbMembershipType.SelectedItem = _playerBL.IsRegular ? "دائم" : "عادي";
+            if (_playerBL.PreferredGameTypeId.HasValue)
+                cmbGameType.SelectedValue = _playerBL.PreferredGameTypeId.Value;
+            schActive.Active = _playerBL.IsActive;
+            txtbNotes.Text = _playerBL.Notes ?? "";
+            _profileImageBytes = _playerBL.ProfileImage;
         }
 
         private void picProfile_Click(object sender, EventArgs e)
@@ -198,7 +217,8 @@ namespace GamesClub.UserControls.Cards
                 _playerBL.CreatedAt = dtpJoinDate.Value; // تاريخ الانضمام
                 _playerBL.IsRegular = cmbMembershipType.SelectedItem?.ToString() == "دائم";
                 _playerBL.PreferredGameTypeId = cmbGameType.SelectedValue is int gameTypeId ? gameTypeId : null;
-                _playerBL.TotalSpent = 0;
+                if (_playerBL.Mode == GamesClubShared.Enums.enMode.AddNew)
+                    _playerBL.TotalSpent = 0;
                 _playerBL.IsActive = schActive.Active;
                 _playerBL.Notes = string.IsNullOrWhiteSpace(txtbNotes.Text) ? null : txtbNotes.Text.Trim();
                 _playerBL.ProfileImage = _profileImageBytes;

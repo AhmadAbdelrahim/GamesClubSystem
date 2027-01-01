@@ -45,6 +45,9 @@ namespace GamesClub
             cmbStatusFilter.SelectedIndexChanged += Filter_Changed;
             cmbGameFilter.SelectedIndexChanged += Filter_Changed;
 
+            dgvMembers.CellPainting += _paintActionsHeader;
+            dgvMembers.CellClick += _memberActionClick;
+
             // ✅ تجميد الـ Layout أثناء الإعداد الأولي
             SuspendLayout();
             try
@@ -98,9 +101,10 @@ namespace GamesClub
                     System.Reflection.BindingFlags.Instance)
                 ?.SetValue(dgvMembers, true);
 
+            dgvMembers.AutoGenerateColumns = false;
             dgvMembers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvMembers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None; // أسرع من Fill
-            dgvMembers.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
+            dgvMembers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvMembers.RowHeadersVisible = false;
         }
 
         // ✅ تطبيق الثيم مرة واحدة بعد الإنشاء
@@ -140,7 +144,7 @@ namespace GamesClub
 
             lblFooter.Text = $"إجمالي الأعضاء: {_dtAll.Rows.Count}";
 
-            StyleColumns();
+            //StyleColumns();
             UpdateStats();
             ApplyFilter();
         }      
@@ -215,8 +219,8 @@ namespace GamesClub
 
             // أعمدة مخفية
             foreach (string col in new[] { "PlayerId", "IsRegular", "DiscountPercentage",
-                                           "PreferredGameTypeId", "PreferredTableId",
-                                           "UpdatedAt", "Notes" })
+                               "PreferredGameTypeId", "PreferredTableId",
+                               "UpdatedAt", "Notes", "IsActive" })
             {
                 if (dgvMembers.Columns.Contains(col))
                     dgvMembers.Columns[col].Visible = false;
@@ -231,7 +235,7 @@ namespace GamesClub
                 ["TotalSessions"] = ("الجلسات", 50, false),
                 ["TotalSpent"] = ("الإنفاق", 50, false),
                 ["PreferredGameType"] = ("اللعبة المفضلة", 90, false),
-                ["IsActive"] = ("الحالة", 50, false),
+                ["ProfileImage"] = ("الصورة", 60, false),
                 ["CreatedAt"] = ("تاريخ التسجيل", 130, false),
                 ["LastSessionDate"] = ("آخر جلسة", 110, false),
                 ["Status"] = ("الحالة", 50, false),
@@ -271,6 +275,63 @@ namespace GamesClub
             {
                 LoadMembers(); // تحديث الشبكة بعد الإضافة الناجحة
             }        
+        }
+
+        private void _paintActionsHeader(object? sender, DataGridViewCellPaintingEventArgs e)
+        {
+            if (e.RowIndex != -1) return;
+            if (e.ColumnIndex < 0) return;
+
+            string name = dgvMembers.Columns[e.ColumnIndex].Name;
+            if (name != "colEdit" && name != "colDelete") return;
+
+            e.Handled = true;
+            if (name == "colEdit") return;
+
+            Rectangle editRect = dgvMembers.GetCellDisplayRectangle(
+                dgvMembers.Columns["colEdit"].Index, -1, true);
+            Rectangle rect = Rectangle.Union(editRect, e.CellBounds);
+
+            using var back = new SolidBrush(e.CellStyle.BackColor);
+            e.Graphics.FillRectangle(back, rect);
+            TextRenderer.DrawText(e.Graphics, "الإجـــراءات", e.CellStyle.Font, rect,
+                e.CellStyle.ForeColor,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+        }
+
+        private void _memberActionClick(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            string name = dgvMembers.Columns[e.ColumnIndex].Name;
+            if (name != "colEdit" && name != "colDelete") return;
+
+            int playerId = Convert.ToInt32(
+                dgvMembers.Rows[e.RowIndex].Cells["colIndex"].Value);
+            string playerName = dgvMembers.Rows[e.RowIndex]
+                .Cells["colMember"].Value?.ToString() ?? "";
+
+            if (name == "colDelete")
+            {
+                var answer = MessageBox.Show(
+                    $"حذف العضو {playerName} نهائيًا؟", "تأكيد الحذف",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (answer != DialogResult.Yes) return;
+
+                if (_playerBL.DeletePlayer(playerId))
+                    LoadMembers();
+                else
+                    MessageBox.Show("فشل حذف العضو.", "خطأ",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            var player = _playerBL.Find(playerId);
+            if (player == null) return;
+
+            using var dlg = new frmAddMember(player, _gameTypesBL);
+            if (dlg.ShowDialog() == DialogResult.OK)
+                LoadMembers();
         }
     }
 }
