@@ -25,11 +25,8 @@ namespace GamesClub
         {
             InitializeComponent();
 
-            // جيب آخر سعر محفوظ من Settings
-            decimal savedRate = ReadLastRate();
-
             txtbPlayerName.Text = currentPlayer;
-            numHourlyRate.Value = savedRate > 0 ? savedRate : currentRate;
+            numHourlyRate.Value = currentRate;
 
             // حدد كل النص عند الفتح — يوفر وقت المستخدم
             txtbPlayerName.SelectAll();

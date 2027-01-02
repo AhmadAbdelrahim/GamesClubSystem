@@ -77,7 +77,7 @@ namespace GamesClub
             // cmbRole
             // 
             cmbRole.FormattingEnabled = true;
-            cmbRole.Items.AddRange(new object[] { "Admin", "Cashier1", "Cashier2", "Cashier3", "Cashier4" });
+            cmbRole.Items.AddRange(new object[] { "Admin", "Cashier", "Manager" });
             cmbRole.Location = new Point(94, 78);
             cmbRole.Name = "cmbRole";
             cmbRole.Size = new Size(285, 28);

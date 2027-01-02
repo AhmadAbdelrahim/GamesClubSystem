@@ -14,11 +14,6 @@ namespace GamesClubShared.Interfaces.Repositories
         bool SaveSession(SessionCompletedEventArgs session);
 
         /// <summary>
-        /// حفظ جلسة منتهية (نسخة غير متزامنة)
-        /// </summary>
-        Task<bool> SaveSessionAsync(SessionCompletedEventArgs session, CancellationToken ct = default);
-
-        /// <summary>
         /// جلب آخر N جلسة (للـ Dashboard أو التقارير السريعة)
         /// </summary>
         DataTable GetRecentSessions(int count = 100);

@@ -101,6 +101,12 @@ namespace GamesClub_BeL.Entities
             return _repository.UpdateUser(user);
         }
 
+        public void ResetForAdd()
+        {
+            UserId = 0;
+            mode = enMode.AddNew;
+        }
+
         // ★ دالة Save المصححة (باستخدام Switch)
         public bool Save()
         {

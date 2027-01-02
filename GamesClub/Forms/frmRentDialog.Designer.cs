@@ -57,10 +57,12 @@
             // 
             // numHourlyRate
             // 
+            numHourlyRate.DecimalPlaces = 2;
             numHourlyRate.Location = new Point(190, 143);
+            numHourlyRate.Maximum = new decimal(new int[] { 10000, 0, 0, 0 });
             numHourlyRate.Name = "numHourlyRate";
             numHourlyRate.RightToLeft = RightToLeft.Yes;
-            numHourlyRate.Size = new Size(63, 29);
+            numHourlyRate.Size = new Size(87, 29);
             numHourlyRate.TabIndex = 1;
             numHourlyRate.TextAlign = HorizontalAlignment.Center;
             numHourlyRate.UpDownAlign = LeftRightAlignment.Left;

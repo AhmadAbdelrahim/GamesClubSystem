@@ -135,12 +135,7 @@ namespace GamesClub_BeL.Entities
         public bool DeleteSession(int id) => _repository.DeleteSession(id);
 
         public bool DeleteAllSessions() => _repository.DeleteAllSessions();
-
-        /// <summary>
-        /// حفظ جلسة منتهية (غير متزامن)
-        /// </summary>
-        public async Task<bool> SaveSessionAsync(SessionCompletedEventArgs session, CancellationToken ct = default) => await _repository.SaveSessionAsync(session, ct);
-
+               
         /// <summary>
         /// جلب آخر N جلسة
         /// </summary>

@@ -46,11 +46,12 @@ namespace GamesClub
                 return;
             }
 
-            if (password.Length < 6)
+            if (password.Length < 8)
             {
-                MessageBox.Show("كلمة المرور يجب أن تكون 6 أحرف على الأقل.", "كلمة مرور ضعيفة", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("كلمة المرور يجب أن تكون 8 أحرف على الأقل.", "كلمة مرور ضعيفة", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+            _usersBl.ResetForAdd();
 
             // تعبئة خصائص الـ BL
             _usersBl.Username = username;
