@@ -376,6 +376,7 @@ namespace GamesClub
             {
                 btn.Click += (_, _) =>
                 {
+                    if (screen == enScreenType.Settings && !UserSession.RequireAdmin()) return;
                     _navigator?.ClearHistory();
                     NavigateTo(screen);
                 };

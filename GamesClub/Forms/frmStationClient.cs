@@ -232,6 +232,7 @@ namespace GamesClub
         private void HideLockScreen()
         {
             if (_lockScreen == null) return;
+            _lockScreen.AllowClose = true;
             _lockScreen.Close();
             _lockScreen = null;
         }

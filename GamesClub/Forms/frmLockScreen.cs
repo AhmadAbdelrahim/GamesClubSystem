@@ -23,16 +23,26 @@ namespace GamesClub
             var timer = new System.Windows.Forms.Timer { Interval = 1000 };
             timer.Tick += (s, e) => lblTime.Text = DateTime.Now.ToString("hh:mm:ss tt");
             timer.Start();
+
+
+            this.Bounds = Screen.PrimaryScreen.Bounds;
+            this.ShowInTaskbar = false;
+            this.Resize += (s, e) =>
+            {
+                if (this.WindowState == FormWindowState.Minimized)
+                    this.WindowState = FormWindowState.Maximized;
+            };
         }
 
         // ✅ منع الإغلاق بـ Alt+F4
-        //protected override void OnFormClosing(FormClosingEventArgs e)
-        //{
-        //    if (e.CloseReason == CloseReason.UserClosing)
-        //        e.Cancel = true;
-        //    base.OnFormClosing(e);
-        //}
+        public bool AllowClose { get; set; }
 
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (!AllowClose && e.CloseReason == CloseReason.UserClosing)
+                e.Cancel = true;
+            base.OnFormClosing(e);
+        }
         // ✅ الإغلاق فقط بأمر من المسؤول
     }
     

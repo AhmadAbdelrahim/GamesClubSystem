@@ -370,7 +370,7 @@ namespace GamesClub_DataAL.Repositories
             catch (Exception ex)
             {
                 Logger.Log($"❌ HasAnyUser: {ex.Message}");
-                return false;
+                throw;
             }
         }
 
@@ -386,8 +386,8 @@ namespace GamesClub_DataAL.Repositories
             }
             catch (Exception ex)
             {
-                Logger.Log($"❌ HasAnyUserAsync: {ex.Message}");
-                return false;
+                Logger.Log($"❌ HasAnyUser: {ex.Message}");
+                throw;
             }
         }
 
