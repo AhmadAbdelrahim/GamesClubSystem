@@ -806,11 +806,10 @@ namespace GamesClub_DataAL.Repositories
                 var dt = new DataTable();
                 using var conn = await OpenConnectionAsync(ct);
                 const string sql = @"
-            SELECT Id, GameTableId, PlayerName, SessionStartTime, SessionEndTime,
-                   DurationSeconds, TotalFees, NetAmount, PaymentStatus
-            FROM Sessions
-            ORDER BY Id DESC
-            LIMIT @count";
+                                    SELECT Id AS SessionId, GameTableId, PlayerName, SessionStartTime, SessionEndTime, DurationSeconds, TotalFees, NetAmount, PaymentStatus
+                                    FROM Sessions
+                                    ORDER BY Id DESC
+                                    LIMIT @count";
 
                 using var cmd = new SQLiteCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@count", count);

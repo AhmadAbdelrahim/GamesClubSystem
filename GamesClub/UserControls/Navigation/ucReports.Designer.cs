@@ -863,7 +863,7 @@ namespace GamesClub
             dataGridViewCellStyle12.WrapMode = DataGridViewTriState.True;
             dgvSessions.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle12;
             dgvSessions.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle13.BackColor = SystemColors.Window;
             dataGridViewCellStyle13.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dataGridViewCellStyle13.ForeColor = Color.FromArgb(48, 48, 48);
@@ -876,6 +876,7 @@ namespace GamesClub
             dgvSessions.Font = new Font("Microsoft Sans Serif", 12F);
             dgvSessions.GridColor = Color.FromArgb(48, 54, 61);
             dgvSessions.Location = new Point(15, 15);
+            dgvSessions.Margin = new Padding(0);
             dgvSessions.Name = "dgvSessions";
             dgvSessions.ReadOnly = true;
             dgvSessions.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;

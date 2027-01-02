@@ -76,9 +76,22 @@ namespace GamesClub
             if (_repository.TryGet(e.StationId, out var room))
             {
                 room.IsOnline = false;
+                if (room.IsRunning && room.Seconds > 0 &&
+                    _sessions.GetTableByStation(e.StationId) is { } table)
+                {
+                    string externalId = Guid.NewGuid().ToString("N");
+                    string player = string.IsNullOrWhiteSpace(room.PlayerName) ? "زائر" : room.PlayerName;
+                    if (_sessionManager.SaveSession(e.StationId, room.Seconds, table.HourlyRate,
+                                                    player, room.GameType, externalId))
+                    {
+                        room.IsRunning = false;
+                        room.ResetSeconds();
+                        if (_lblConnected.IsHandleCreated)
+                            _lblConnected.BeginInvoke(() => AskToCollect(externalId));
+                    }
+                }
                 _repository.NotifyChanged(room);
             }
-            // تحديث العداد (يجب أن يتم بخيط الـ UI)
             UpdateConnectedCount();
         }
 

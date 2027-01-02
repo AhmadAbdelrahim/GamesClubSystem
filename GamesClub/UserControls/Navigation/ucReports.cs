@@ -59,7 +59,7 @@ namespace GamesClub
                 dgvSessions.DataSource = await _sessionsBL.GetRecentSessionsAsync(50);
                 var headers = new Dictionary<string, string>
                 {
-                    ["Id"] = "رقم الجلسة",
+                    ["SessionId"] = "رقم الجلسة",
                     ["GameTableId"] = "رقم الطاولة",
                     ["PlayerName"] = "اللاعب",
                     ["SessionStartTime"] = "البداية",
@@ -70,7 +70,20 @@ namespace GamesClub
                     ["PaymentStatus"] = "حالة الدفع"
                 };
                 foreach (DataGridViewColumn col in dgvSessions.Columns)
+                {
                     if (headers.TryGetValue(col.Name, out var text)) col.HeaderText = text;
+                    col.Visible = true;
+                    if (col.Width < 80) col.Width = 80;
+                }
+
+                if (dgvSessions.DataSource is System.Data.DataTable table)
+                {
+                    decimal total = 0;
+                    foreach (System.Data.DataRow row in table.Rows)
+                        total += Convert.ToDecimal(row["NetAmount"]);
+                    lblFooter.Text = $"إجمالي آخر {table.Rows.Count} جلسة: {total:N2} جنيه";
+                }
+
                 dgvByGame.DataSource = await _reportsBL.GetRevenueByGameTypeAsync();
                 dgvDaily.DataSource = await _reportsBL.GetDailyRevenueAsync(30);
             }
